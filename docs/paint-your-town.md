@@ -18,7 +18,9 @@ For a navigation experiment, put **one** fence post on the path directly above A
 | Layer | Brushes | What happens |
 | --- | --- | --- |
 | Ground | Grass, dirt path, sand, water, asphalt, wood decking | Only water blocks movement. Erasing returns to grass. Paint straight roads three squares wide for automatic kerbs and a dashed line. |
-| Garden | Tree, fence, hydrangea, wild grass | Only the tree's base square and the fence block movement. Fences connect horizontally. Each square holds one garden brush, independent of its ground. Erase at the trunk or foot, not the leaves. |
+| Garden | Tree, fence, hydrangea, wild grass | Only the tree's base square and the fence block movement. Each square holds one garden brush, independent of its ground. Erase at the trunk or foot, not the leaves. |
+
+**Fencing a garden:** Use the second Garden brush for every direction. Draw along a row, then straight up or down from the last square. Corners, ends, T-junctions and crossings appear automatically. Diagonally touching squares stay separate. Right-click one square to open a gap for a path; the neighbouring ends will cap themselves.
 
 The brush layers store **what** you painted. The artwork above them is generated, so toggling a layer's eye isn't a way to erase its contents. Use the eraser. Keep the layer names, transforms and TileSets intact. The game uses square collision cells even where the shore looks curved. Water is impassable sea, **not** a decorative puddle.
 

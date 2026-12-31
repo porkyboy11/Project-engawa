@@ -75,7 +75,34 @@ func aki_detour() -> void:
 	scene.queue_free()
 	await process_frame
 
+func fence_connections() -> void:
+	# Change only the neighbours, not the centre. This exercises the editor's
+	# incremental refresh on painting, erasure and replacing a fence with a bush.
+	var town: Node = load("res://world/town.tscn").instantiate()
+	var garden := town.get_node("Garden") as TileMapLayer
+	garden.clear()
+	garden.set_cell(EAST, 0, Vector2i(1, 0))
+	garden.set_cell(EAST + Vector2i.ONE, 0, Vector2i(1, 0)) # diagonal must not connect
+	root.add_child(town)
+	var sides := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+	for step in 17:
+		var mask := step % 16
+		for i in 4:
+			var p: Vector2i = EAST + sides[i]
+			if mask & (1 << i): garden.set_cell(p, 0, Vector2i(1, 0))
+			elif step == 16: garden.set_cell(p, 0, Vector2i(2, 0))
+			else: garden.erase_cell(p)
+		town._refresh()
+		var sprite: Sprite2D = town._plants[EAST]
+		var rect := Rect2((mask % 4) * 64, (3 + (mask >> 2)) * 80, 64, 80)
+		check(sprite.region_rect == rect, "Fence must redraw for neighbour mask %d" % mask)
+		check(Rect2(Vector2.ZERO, sprite.texture.get_size()).encloses(rect), "Fence art exists")
+		await process_frame
+	town.queue_free()
+	await process_frame
+
 func run() -> void:
+	await fence_connections()
 	await paint_and_walk("Ground", 3, "W", true)
 	await paint_and_walk("Garden", 0, "T", true)
 	await paint_and_walk("Garden", 1, "F", true)

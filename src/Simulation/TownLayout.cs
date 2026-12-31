@@ -4,7 +4,7 @@ public sealed record CottageSite(string RoomId, GridPosition Origin);
 
 /// <summary>
 /// Authored town grid. Ground characters: G grass, P path, S sand, W water, R road, D decking.
-/// Prop characters: . empty, T tree, F horizontal fence, B hydrangea bush, L grass tuft.
+/// Prop characters: . empty, T tree, F fence, B hydrangea bush, L grass tuft.
 /// </summary>
 public sealed record TownLayout(
     string[] Ground,

@@ -2,8 +2,8 @@
 
 Rebuild and verify:  python art/source/garden.py
 
-Writes src/Game/assets/original/seaside/garden.png: a 4 x 4 atlas of 64 x 80 RGBA
-cells (256 x 320 px). Every cell shares the foot pivot (32, 72) - the centre of the
+Writes src/Game/assets/original/seaside/garden.png: a 4 x 7 atlas of 64 x 80 RGBA
+cells (256 x 560 px). Every cell shares the foot pivot (32, 72) - the centre of the
 16 px source tile an object stands on. All pixels are drawn 1:1, nothing is scaled up.
 
   row 0  four original deciduous tree variants: lush layered deep greens, sun-kissed
@@ -11,9 +11,8 @@ cells (256 x 320 px). Every cell shares the foot pivot (32, 72) - the centre of 
   row 1  four hydrangea bushes, about 36 x 23 px (purple, lavender, blue, twilight).
          Walk-through decoration.
   row 2  four wild grass tufts / flower scatter clusters. Walk-through decoration.
-  row 3  cedar picket-and-rail fence, exactly 16 px wide and aligned to the tile:
-         col 0 isolated, col 1 joins the cell on its left, col 2 joins the cell on
-         its right, col 3 joins both. Solid.
+  rows 3..6  cedar fence: column = left + 2*right, row = 3 + up + 2*down.
+             Row 3 preserves the original horizontal panels and brush icon.
 """
 from pathlib import Path
 import math
@@ -22,7 +21,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'src/Game/assets/original/seaside/garden.png'
-COLS, ROWS, CW, CH = 4, 4, 64, 80
+COLS, ROWS, CW, CH = 4, 7, 64, 80
 PIVOT = (32, 72)
 TILE = 16
 
@@ -1018,7 +1017,7 @@ FENCE_COLS = (
 )
 
 
-def build_fence(col):
+def build_panel(col):
     cell = Cell()
     name, left_post, right_post = FENCE_COLS[col]
     # soft ground shadow: identical across through sides so runs join invisibly,
@@ -1065,10 +1064,68 @@ def build_fence(col):
     return cell
 
 
+def build_fence(mask):
+    """Side-on rails recede up the screen. The front tile overlaps the back
+    tile, just as the upright posts overlap the horizontal rails."""
+    if mask < 4:
+        return build_panel(mask)
+    cell = Cell()
+    left, right, north, south = (mask & bit for bit in (1, 2, 4, 8))
+    # Half a front-facing panel on each connected side of a corner post.
+    panel = build_panel(3).img
+    for arm, x in ((left, 24), (right, 32)):
+        if arm:
+            cell.img.paste(panel.crop((x, 0, x + 8, CH)), (x, 0))
+
+    def stripe(y, pattern):
+        # Seven pixels across: bright top grain to the left, dark return to
+        # the right. A dot leaves the underlying rail or picket untouched.
+        for i, tone in enumerate(pattern):
+            if tone != '.':
+                cell.opaque(28 + i, y, CEDAR[int(tone)])
+
+    # Each half-span shows one foreshortened picket and the top of the rail.
+    # The seam halfway between posts is at y=48 (y=64 in the tile behind).
+    for y in range(64 if north else 72, 79 if south else 77):
+        for x, alpha in [(28, 46), (34, 96), (35, 66), (36, 27)]:
+            cell.over(x, y, FENCE_SHADOW, alpha)
+    if north:
+        for y in range(48, 74):
+            stripe(y, '.05320.' if y < 56 else '.04210.')
+        stripe(48, '.06540.')
+        stripe(49, '.04320.')
+        stripe(50, '.02110.')
+    if mask == 12:  # an unbroken run, seen along its narrow edge
+        for y in range(51, 64):
+            stripe(y, '.05320.')
+        stripe(54, '.04210.')
+        stripe(55, '.06430.')
+        stripe(56, '.06540.')
+        stripe(57, '.04320.')
+        stripe(58, '.02110.')
+    else:
+        for y, tones in POSTS['left'].items():
+            for dx, colour in enumerate(tones):
+                cell.opaque(29 + dx, y, colour)
+        stripe(51, '.00000.')
+        stripe(52, '0666550')
+        stripe(53, '0655540')
+        stripe(54, '0433320')
+        stripe(55, '.01110.')
+        stripe(59, '..61...')
+        stripe(67, '..41...')
+    if south:
+        for y in range(59, 64):
+            stripe(y, '.05320.')
+        stripe(62, '.04210.')
+        stripe(63, '.06430.')
+    return cell
+
+
 # --------------------------------------------------------------------------- sheet
 def build_sheet():
     cells = [build_tree(t) for t in TREES] + [build_bush(b) for b in BUSHES] + \
-            [build_grass(g) for g in GRASSES] + [build_fence(c) for c in range(COLS)]
+            [build_grass(g) for g in GRASSES] + [build_fence(mask) for mask in range(16)]
     sheet = Image.new('RGBA', (COLS * CW, ROWS * CH), (0, 0, 0, 0))
     for i, cell in enumerate(cells):
         sheet.paste(cell.img, ((i % COLS) * CW, (i // COLS) * CH))
@@ -1284,12 +1341,22 @@ def verify(sheet=None):
         check(all(rp[x, row][3] == 255 for x in range(run_w)), f'fence run rail row {row} has a gap')
     print(f'  canonical run col2+col3+col3+col1 body runs (row {body_row}): {runs}')
 
+    for mask in range(4, 16):
+        tile = cells[mask % 4, 3 + mask // 4]
+        alpha = tile.getchannel('A')
+        for side, x in ((1, 24), (2, 39)):
+            for y in RAIL_ROWS:
+                check((alpha.getpixel((x, y)) == 255) == bool(mask & side), f'fence {mask}: wrong arm at {x},{y}')
+        check((alpha.getpixel((31, 48)) == 255) == bool(mask & 4), f'fence {mask}: wrong north edge')
+        if mask & 8:
+            check(all(alpha.getpixel((31, y)) == 255 for y in range(52, 64)), f'fence {mask}: gap before next tile')
+
     if failures:
         print('\nVERIFY FAILED:')
         for f in failures:
             print('  -', f)
         raise SystemExit(1)
-    print('\nall 16 cells verified: 256x320 RGBA, pivot (32,72), fence joins seamlessly')
+    print(f'\nall {COLS * ROWS} cells verified: {sheet.width}x{sheet.height} RGBA, pivot (32,72)')
 
 
 if __name__ == '__main__':

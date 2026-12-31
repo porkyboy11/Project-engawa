@@ -8,6 +8,7 @@ const GROUND := "GPSWRD"
 const GARDEN := "TFBL"
 const TERRAIN := preload("res://assets/original/seaside/terrain.png")
 const PLANTS := preload("res://assets/original/seaside/garden.png")
+const FENCE_SIDES := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 const CORNERS := [Vector2i(-1, -1), Vector2i.UP, Vector2i.LEFT, Vector2i.ZERO]
 
 ## In tiles. Unpainted cells inside this rectangle are grass.
@@ -167,12 +168,17 @@ func _garden(p: Vector2i) -> void:
 	if not _plants.has(p):
 		_plants[p] = _sprite(PLANTS)
 	var sprite: Sprite2D = _plants[p]
-	var variant := _variant(p, 4)
+	var tile := Vector2i(_variant(p, 4), [0, 3, 1, 2][kind])
 	if kind == 1:
-		variant = int($Garden.get_cell_atlas_coords(p + Vector2i.LEFT).x == 1)
-		variant += 2 * int($Garden.get_cell_atlas_coords(p + Vector2i.RIGHT).x == 1)
+		# Fence atlas: left/right select the column, up/down select the row.
+		var mask := 0
+		for i in 4:
+			var next: Vector2i = p + FENCE_SIDES[i]
+			if Rect2i(Vector2i.ZERO, map_size).has_point(next) and $Garden.get_cell_atlas_coords(next).x == 1:
+				mask |= 1 << i
+		tile = Vector2i(mask & 3, 3 + (mask >> 2))
 	sprite.region_enabled = true
-	sprite.region_rect = Rect2(variant * 64, [0, 3, 1, 2][kind] * 80, 64, 80)
+	sprite.region_rect = Rect2(tile * Vector2i(64, 80), Vector2i(64, 80))
 	var foot := p * CELL + Vector2i(16, 16)
 	sprite.position = foot - Vector2i(64, 144)
 	sprite.z_index = foot.y >> 3
@@ -203,8 +209,9 @@ func _refresh() -> void:
 			if not resized and old.get(p) == cells.get(p):
 				continue
 			if layer == $Garden:
-				for dx in [-1, 0, 1]:
-					garden[p + Vector2i(dx, 0)] = true
+				garden[p] = true
+				for offset in FENCE_SIDES:
+					garden[p + offset] = true
 			elif not resized:
 				for offset in CORNERS:
 					dirty[p - offset] = true
