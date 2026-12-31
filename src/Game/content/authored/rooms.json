@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "rooms": [
+    {
+      "id": "engawa_cottage_kitchen",
+      "width": 8,
+      "height": 6,
+      "objects": [
+        {
+          "id": "kitchen_sink",
+          "position": { "x": 5, "y": 2 },
+          "interactionPoint": { "x": 4, "y": 2 },
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ]
+}

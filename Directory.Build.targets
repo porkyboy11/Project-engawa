@@ -1,0 +1,5 @@
+<Project>
+  <Target Name="EngawaRepositoryInfo" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Message Importance="Low" Text="Project Engawa — $(MSBuildProjectName) — $(TargetFramework)" />
+  </Target>
+</Project>

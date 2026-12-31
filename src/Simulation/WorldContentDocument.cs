@@ -1,0 +1,60 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace ProjectEngawa.Simulation;
+
+public sealed record WorldContentDocument(
+    int SchemaVersion,
+    IReadOnlyList<RoomDefinition?> Rooms)
+{
+    public IReadOnlyList<string> Validate()
+    {
+        var errors = new List<string>();
+        if (SchemaVersion != 1) errors.Add($"Unsupported world content schema version: {SchemaVersion}.");
+        if (Rooms is null || Rooms.Count == 0) errors.Add("World content must contain at least one room.");
+        else
+        {
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            for (var index = 0; index < Rooms.Count; index++)
+            {
+                var room = Rooms[index];
+                if (room is null)
+                {
+                    errors.Add($"World content contains a null room at index {index}.");
+                    continue;
+                }
+                if (!ids.Add(room.Id)) errors.Add($"World content contains duplicate room id '{room.Id}'.");
+                errors.AddRange(room.Validate());
+            }
+        }
+
+        return errors;
+    }
+}
+
+public static class WorldContentJson
+{
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = true,
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    public static WorldContentDocument Read(string json)
+    {
+        var document = JsonSerializer.Deserialize<WorldContentDocument>(json, Options)
+            ?? throw new InvalidDataException("World content JSON is empty.");
+        var errors = document.Validate();
+        if (errors.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, errors));
+        return document;
+    }
+
+    public static string Write(WorldContentDocument document)
+    {
+        var errors = document.Validate();
+        if (errors.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, errors));
+        return JsonSerializer.Serialize(document, Options);
+    }
+}
