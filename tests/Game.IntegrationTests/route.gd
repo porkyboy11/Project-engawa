@@ -30,6 +30,8 @@ func press(event: InputEventKey) -> void:
 
 func run() -> void:
 	scene = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	# Always exercise the portable fallback, even when optional art is installed.
+	scene.set("PlayerAppearance", 0)
 	root.add_child(scene)
 	await process_frame
 	await process_frame
@@ -39,6 +41,7 @@ func run() -> void:
 	var camera := scene.get_node("Camera") as Camera2D
 	var clock := scene.find_child("Clock", true, false) as Label
 	var start := player.position
+	check(player.hframes == 1 and player.vframes == 1 and start == Vector2(464, 440), "Fallback feet at spawn")
 	var escape := InputEventKey.new()
 	escape.keycode = KEY_ESCAPE
 	escape.physical_keycode = KEY_ESCAPE
@@ -74,13 +77,13 @@ func run() -> void:
 	check(clock.text.ends_with("08:01"), "8x speed advances the visible clock")
 	key("speed_1")
 	await walk("walk_up", 8)
-	check(!cottage.visible and neighbour.visible and player.position.y == 160, "Enter cottage and stop at back wall")
+	check(!cottage.visible and neighbour.visible and player.position.y == 184, "Enter cottage and stop at back wall")
 	await walk("walk_down", 20)
-	check(cottage.visible and player.position.y == 736, "Reach beach and stop at water")
+	check(cottage.visible and player.position.y == 760, "Reach beach and stop at water")
 	await walk("walk_up", 10)
 	await walk("walk_right", 16)
 	await walk("walk_up", 4)
-	check(!neighbour.visible and player.position == Vector2(976, 288), "Enter neighbour's house")
+	check(!neighbour.visible and player.position == Vector2(976, 312), "Enter neighbour's house")
 	var here := player.position
 	var old_camera := camera.position
 	key("observe")

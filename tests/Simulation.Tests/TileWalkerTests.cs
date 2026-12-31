@@ -27,6 +27,8 @@ public sealed class TileWalkerTests
         Assert.Equal(3, walker.X);
         Assert.Equal(5, walker.Y);
         Assert.False(walker.Moving);
+        Assert.Equal(0.0, walker.DistanceTravelled);
+        Assert.Equal(new GridPosition(0, 0), walker.LastDirection);
         Assert.Equal(0, calls);
     }
 
@@ -48,6 +50,8 @@ public sealed class TileWalkerTests
         Assert.True(walker.Moving);
         Assert.Equal(0.5, walker.X, 12);
         Assert.Equal(0.0, walker.Y, 12);
+        Assert.Equal(0.5, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
 
         walker.Advance(0.125, 1, 0);
 
@@ -56,6 +60,7 @@ public sealed class TileWalkerTests
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
         Assert.Equal(0.0, walker.Y, 12);
+        Assert.Equal(1.0, walker.DistanceTravelled, 12);
     }
 
     [Fact]
@@ -70,6 +75,8 @@ public sealed class TileWalkerTests
         Assert.True(walker.Moving);
         Assert.Equal(2.4, walker.X, 12);
         Assert.Equal(0.0, walker.Y, 12);
+        Assert.Equal(2.4, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
 
         walker.Advance(0.3, 1, 0);
 
@@ -77,6 +84,7 @@ public sealed class TileWalkerTests
         Assert.Equal(new GridPosition(4, 0), walker.Target);
         Assert.True(walker.Moving);
         Assert.Equal(3.6, walker.X, 12);
+        Assert.Equal(3.6, walker.DistanceTravelled, 12);
     }
 
     [Fact]
@@ -91,6 +99,7 @@ public sealed class TileWalkerTests
         Assert.False(walker.Moving);
         Assert.Equal(0.0, walker.X, 12);
         Assert.Equal(4.0, walker.Y, 12);
+        Assert.Equal(4.0, walker.DistanceTravelled, 12);
     }
 
     [Fact]
@@ -121,6 +130,7 @@ public sealed class TileWalkerTests
         Assert.Equal(new GridPosition(1, 0), walker.Target);
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
+        Assert.Equal(1.0, walker.DistanceTravelled, 12);
     }
 
     [Fact]
@@ -141,6 +151,8 @@ public sealed class TileWalkerTests
 
         var distance = Math.Sqrt(walker.X * walker.X + walker.Y * walker.Y);
         Assert.Equal(1.0, distance, 12);
+        Assert.Equal(1.0, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 1), walker.LastDirection);
 
         walker.Advance(DiagonalStepSeconds - 0.25, 1, 1);
 
@@ -149,6 +161,7 @@ public sealed class TileWalkerTests
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
         Assert.Equal(1.0, walker.Y, 12);
+        Assert.Equal(Math.Sqrt(2.0), walker.DistanceTravelled, 12);
     }
 
     [Fact]
@@ -212,6 +225,8 @@ public sealed class TileWalkerTests
         Assert.False(walker.Moving);
         Assert.Equal(0.0, walker.X, 12);
         Assert.Equal(0.0, walker.Y, 12);
+        Assert.Equal(0.0, walker.DistanceTravelled);
+        Assert.Equal(new GridPosition(0, 0), walker.LastDirection);
     }
 
     [Fact]
@@ -249,12 +264,16 @@ public sealed class TileWalkerTests
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
         Assert.Equal(0.0, walker.Y, 12);
+        Assert.Equal(1.0, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
 
         walker.Advance(0.5, 1, 0);
 
         Assert.Equal(new GridPosition(1, 0), walker.Tile);
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
+        Assert.Equal(1.0, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
     }
 
     [Fact]
@@ -265,6 +284,7 @@ public sealed class TileWalkerTests
         walker.Advance(0.1, 1, 0);
         Assert.True(walker.Moving);
         Assert.Equal(0.4, walker.X, 12);
+        Assert.Equal(0.4, walker.DistanceTravelled, 12);
 
         walker.Advance(0.01, 0, 0);
         Assert.True(walker.Moving);
@@ -276,6 +296,8 @@ public sealed class TileWalkerTests
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
         Assert.Equal(0.0, walker.Y, 12);
+        Assert.Equal(1.0, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
     }
 
     [Fact]
@@ -321,6 +343,7 @@ public sealed class TileWalkerTests
         Assert.Equal(new GridPosition(2, 0), walker.Target);
         Assert.True(walker.Moving);
         Assert.Equal(1.5, walker.X, 12);
+        Assert.Equal(1.5, walker.DistanceTravelled, 12);
 
         walker.Stop();
 
@@ -329,17 +352,22 @@ public sealed class TileWalkerTests
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
         Assert.Equal(0.0, walker.Y, 12);
+        Assert.Equal(1.5, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
 
         // The cancelled step must not complete later.
         walker.Advance(0.25, 0, 0);
         Assert.Equal(new GridPosition(1, 0), walker.Tile);
         Assert.False(walker.Moving);
         Assert.Equal(1.0, walker.X, 12);
+        Assert.Equal(1.5, walker.DistanceTravelled, 12);
 
         // Walking resumes from the tile we snapped back to.
         walker.Advance(0.25, 1, 0);
         Assert.Equal(new GridPosition(2, 0), walker.Tile);
         Assert.Equal(2.0, walker.X, 12);
+        Assert.Equal(2.5, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
     }
 
     [Fact]
@@ -425,5 +453,54 @@ public sealed class TileWalkerTests
         Assert.Equal(new GridPosition(1, 0), walker.Target);
         Assert.True(walker.Moving);
         Assert.Equal(0.4, walker.X, 12);
+        Assert.Equal(0.4, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
+    }
+
+    [Fact]
+    public void Telemetry_TurnMidStep_KeepsActualDirectionAndCountsLeftover()
+    {
+        var walker = new TileWalker(new GridPosition(0, 0), OpenGrid());
+        walker.Advance(0.1, 1, 0);
+        walker.Advance(0.05, 0, 1);
+
+        Assert.Equal(0.6, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), walker.LastDirection);
+
+        walker.Advance(0.3, 0, 1);
+
+        Assert.Equal(new GridPosition(1, 0), walker.Tile);
+        Assert.Equal(new GridPosition(1, 1), walker.Target);
+        Assert.Equal(0.8, walker.Y, 12);
+        Assert.Equal(1.8, walker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(0, 1), walker.LastDirection);
+
+        walker.Advance(0.05, 0, 1);
+
+        Assert.False(walker.Moving);
+        Assert.Equal(2.0, walker.DistanceTravelled, 12);
+    }
+
+    [Fact]
+    public void Telemetry_FrameRateAndExactBoundaries_MatchSingleAdvance()
+    {
+        var frameWalker = new TileWalker(new GridPosition(0, 0), OpenGrid());
+        var singleWalker = new TileWalker(new GridPosition(0, 0), OpenGrid());
+
+        for (var i = 0; i < 60; i++)
+        {
+            frameWalker.Advance(1.0 / 60.0, 1, 0);
+        }
+
+        singleWalker.Advance(1.0, 1, 0);
+
+        Assert.False(frameWalker.Moving);
+        Assert.Equal(4.0, frameWalker.DistanceTravelled, 12);
+        Assert.Equal(singleWalker.DistanceTravelled, frameWalker.DistanceTravelled, 12);
+
+        frameWalker.Advance(0.0, -1, 0);
+
+        Assert.Equal(4.0, frameWalker.DistanceTravelled, 12);
+        Assert.Equal(new GridPosition(1, 0), frameWalker.LastDirection);
     }
 }

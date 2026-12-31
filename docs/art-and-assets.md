@@ -13,6 +13,14 @@ Back up ignored folders separately; they are not in a clone. Keep the original a
 
 [Memao Home Decor](https://memao.itch.io/memao-home-decor-asset-pack): keep any purchased files outside AI workflows. Its terms prohibit submitting assets for AI use and standalone redistribution. Keep these outside the workspace unless manually importing for your own use; don't share the files, previews or captures with agents. Before any distributable build review the bundled licence and export contents.
 
+## Local character preview
+
+The sandbox defaults to appearance **1**. To try the optional [Memao Fantasy Character Sprite Pack](https://sleeping-robot-games.itch.io/fantasy-character-sprite-pack), manually place the numbered files `001.png` through `010.png` in `src/Game/assets/third_party/memao/characters/` and let Godot import them. You only need the sheets you want to use. Keep the pack outside `assets/original/`. See [third-party notices](../THIRD_PARTY_NOTICES.md) for licence restrictions, including no use in generative AI tools. Do not submit the sheets, previews or game captures containing them to agents.
+
+In `movement_sandbox.tscn`, select the root node and change **Character Preview → Player Appearance** to 1–10, then run. Choose 0 to use the built-in traveller. Do not drag a local-only texture onto the scene: that would save a dependency in Git. The optional **Player Sheet Override** takes priority and is for compatible original artwork or generated test fixtures.
+
+The prototype reads a row-major grid of eight 48×48 cells per row. Start at frame 0: down, up, left, right with four idle frames each, then the same order with six walking frames each. Walking crosses row boundaries. The foot anchor is (24, 41) within each cell. Diagonals use the side-facing animation. This is a test format, not a commitment to use flattened characters for the finished game.
+
 ## Current recommendation
 
 Use simple original placeholder art for Milestone 1 while the physical architecture is being tested. Pivxel is a strong collaborative tool for exact pixel-grid drawing, previews, linting, sprite sheets and CLI/MCP automation. Pixelorama and Photoshop remain good manual editors; Photoshop is already installed. Blender is not part of the 2D prototype workflow.

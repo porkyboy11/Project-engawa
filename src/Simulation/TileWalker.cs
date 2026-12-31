@@ -15,6 +15,7 @@ public sealed class TileWalker
     private readonly Func<GridPosition, bool> canEnter;
     private double stepElapsed;
     private double stepDuration;
+    private double completedDistance;
 
     public TileWalker(GridPosition start, Func<GridPosition, bool> canEnter)
     {
@@ -40,6 +41,17 @@ public sealed class TileWalker
     public double Y { get; private set; }
 
     public bool Moving { get; private set; }
+
+    /// <summary>
+    /// Path length in tiles, including partial steps but never a snap-back via Stop.
+    /// </summary>
+    public double DistanceTravelled => completedDistance + stepElapsed * TilesPerSecond;
+
+    /// <summary>
+    /// Direction of the most recent step that actually started. Starts at
+    /// (0, 0) and persists while idle, blocked or stopped.
+    /// </summary>
+    public GridPosition LastDirection { get; private set; }
 
     /// <summary>
     /// Advances the walker by <paramref name="seconds"/> while input
@@ -107,6 +119,7 @@ public sealed class TileWalker
     /// </summary>
     public void Stop()
     {
+        completedDistance = DistanceTravelled;
         Moving = false;
         Target = Tile;
         stepElapsed = 0;
@@ -136,12 +149,14 @@ public sealed class TileWalker
 
         Target = destination;
         Moving = true;
+        LastDirection = new GridPosition(dx, dy);
         stepDuration = diagonal ? DiagonalStepSeconds : CardinalStepSeconds;
         return true;
     }
 
     private void CompleteStep()
     {
+        completedDistance += stepDuration * TilesPerSecond;
         Tile = Target;
         X = Tile.X;
         Y = Tile.Y;

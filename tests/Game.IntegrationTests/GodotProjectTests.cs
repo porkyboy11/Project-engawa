@@ -17,7 +17,8 @@ public sealed class GodotProjectTests
 
     [Theory]
     [InlineData("health check passed", "res://scenes/health_check.tscn")]
-    [InlineData("Engawa route passed", "--script")]
+    [InlineData("Engawa route passed", "route.gd")]
+    [InlineData("Engawa character passed", "character.gd")]
     public async Task GodotSceneSmokeTest(string expected, string mode)
     {
         var root = FindRepositoryRoot();
@@ -36,14 +37,16 @@ public sealed class GodotProjectTests
             UseShellExecute = false,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            ArgumentList = { "--headless", "--path", Path.Combine(root, "src", "Game"), "--fixed-fps", "20", "--quit-after", "500", mode }
+            ArgumentList = { "--headless", "--path", Path.Combine(root, "src", "Game"), "--fixed-fps", "20", "--quit-after", "500" }
         };
-        if (mode == "--script")
+        if (mode.EndsWith(".gd", StringComparison.Ordinal))
         {
-            info.ArgumentList.Add(Path.Combine(root, "tests", "Game.IntegrationTests", "route.gd"));
+            info.ArgumentList.Add("--script");
+            info.ArgumentList.Add(Path.Combine(root, "tests", "Game.IntegrationTests", mode));
             info.ArgumentList.Add("--");
             info.ArgumentList.Add("--check-bindings");
         }
+        else info.ArgumentList.Add(mode);
         using var process = Process.Start(info);
         Assert.NotNull(process);
         var output = process.StandardOutput.ReadToEndAsync();

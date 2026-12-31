@@ -137,7 +137,9 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 
 ### 1 — A cottage by the sea
 
-- [ ] Build a beach, road, furnished cottage and neighbouring building with entrances, cutaways and collision. Add smooth eight-way movement, follow/free cameras, clock, speed controls and editable bindings.
+- [x] Build a beach, road, furnished cottage and neighbouring building with entrances, cutaways and collision. Add smooth eight-way movement, follow/free cameras, clock, speed controls and editable bindings.
+- [x] Preview optional four-direction character sheets with distance-based walking and directional idle poses. Keep the original traveller available without external art.
+- **Later art direction:** male and female base dolls with clothing drawn over the body, sharing a foot pivot and pose timing. Flattened sheets are temporary. Character generation and any authoring tool are deferred.
 - **Pass:** walk from bed to beach to another interior without a load or crossing a wall. Confirm saved keybindings, diagonal speed, pause, clock and camera return. Observation mode cannot move or interact through the player, and returning requires fresh movement input.
 
 ### 2 — The physical world

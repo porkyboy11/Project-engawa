@@ -5,6 +5,10 @@ namespace ProjectEngawa.Game;
 
 public partial class MovementSandbox : Node2D
 {
+    [ExportGroup("Character preview")]
+    [Export(PropertyHint.Range, "0,10,1")] public int PlayerAppearance { get; set; } = 1;
+    [Export] public Texture2D? PlayerSheetOverride { get; set; }
+
     private const int TileSize = 32;
     private static readonly Vector2 Bounds = new(CoastalMap.Width * TileSize, CoastalMap.Height * TileSize);
     private readonly SimulationClock clock = new(initialTicks: 8 * 60 * SimulationClock.DefaultTicksPerGameMinute);
@@ -18,7 +22,7 @@ public partial class MovementSandbox : Node2D
     private Sprite2D player = null!;
     private TileWalker walker = null!;
     private bool observing, waitForRelease;
-    private double walkPhase;
+    private CharacterSprite character = null!;
 
     public override void _Ready()
     {
@@ -68,8 +72,8 @@ public partial class MovementSandbox : Node2D
         foreach (var tree in map.Trees)
             Sprite("tree", Centre(tree.X, tree.Y) - new Vector2(56, 124), tree.Y * TileSize + 16);
         player = Sprite("traveller", Vector2.Zero, 0);
-        player.Centered = true;
         player.Name = "Traveller";
+        character = new(player, PlayerAppearance, PlayerSheetOverride);
     }
 
     public override void _Process(double delta)
@@ -84,9 +88,8 @@ public partial class MovementSandbox : Node2D
         {
             // Keep player controls comfortable even while fast-forwarding the calendar.
             walker.Advance(delta, dx, dy);
-            if (dx != 0) player.FlipH = dx < 0;
-            walkPhase = walker.Moving ? walkPhase + delta * 22 : 0;
         }
+        if (!clock.IsPaused) character.Advance(walker, delta);
         UpdateView();
     }
 
@@ -96,10 +99,10 @@ public partial class MovementSandbox : Node2D
 
     private void UpdateView()
     {
-        var feet = Centre(walker.X, walker.Y);
-        player.Position = (feet - new Vector2(0, 16 + (float)Math.Abs(Math.Sin(walkPhase)) * 3)).Round();
-        player.ZIndex = (int)feet.Y;
-        if (!observing) camera.Position = feet;
+        var centre = Centre(walker.X, walker.Y);
+        player.Position = (centre + Vector2.Down * (TileSize / 4)).Round();
+        player.ZIndex = (int)player.Position.Y;
+        if (!observing) camera.Position = centre;
         var half = GetViewportRect().Size / (2 * camera.Zoom.X);
         camera.Position = camera.Position.Clamp(half, Bounds - half);
         foreach (var (house, roof) in roofs)
@@ -119,7 +122,7 @@ public partial class MovementSandbox : Node2D
     {
         observing = enabled;
         walker.Stop();
-        walkPhase = 0;
+        character.Advance(walker, 0);
         waitForRelease = true;
         camera.PositionSmoothingEnabled = !enabled;
         UpdateView();
