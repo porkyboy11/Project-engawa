@@ -1,5 +1,18 @@
 # Engawa art and asset workflow
 
+## Where to put things (relative to the repository root)
+
+| What | Folder | Git |
+| --- | --- | --- |
+| Your own editable art (`.pvx`, `.pxo`, `.psd`) | `art/source/` | Can be committed |
+| Your own exported PNGs for the game | `src/Game/assets/original/` (`res://assets/original/`) | Can be committed |
+| Found packs, ZIPs and licences awaiting review | `art/inbox/<pack>/` | Ignored, outside Godot |
+| Locally imported third-party files for manual use | `src/Game/assets/third_party/<pack>/` | Ignored, visible to Godot |
+
+Back up ignored folders separately; they are not in a clone. Keep the original archive and licence in your own library. Git ignore is **not** an access control or an export filter. Never depend on local-only art in tracked scenes; keep an original fallback. New clones can create the ignored folders as needed. For original game assets use lowercase filenames, transparent PNG at native resolution, no smoothing or baked-in backdrop. Keep sprite dimensions and the intended foot pivot in a note alongside source sheets. Trial grid: 32 px tiles, not a restriction on how tall a sprite can be.
+
+[Memao Home Decor](https://memao.itch.io/memao-home-decor-asset-pack): keep any purchased files outside AI workflows. Its terms prohibit submitting assets for AI use and standalone redistribution. Keep these outside the workspace unless manually importing for your own use; don't share the files, previews or captures with agents. Before any distributable build review the bundled licence and export contents.
+
 ## Current recommendation
 
 Use simple original placeholder art for Milestone 1 while the physical architecture is being tested. Pivxel is a strong collaborative tool for exact pixel-grid drawing, previews, linting, sprite sheets and CLI/MCP automation. Pixelorama and Photoshop remain good manual editors; Photoshop is already installed. Blender is not part of the 2D prototype workflow.

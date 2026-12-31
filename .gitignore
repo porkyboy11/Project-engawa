@@ -11,6 +11,8 @@ coverage/
 export_credentials.cfg
 
 # Local exports and signing material
+/src/Game/assets/third_party/
+/art/inbox/
 /build/
 /exports/
 *.keystore

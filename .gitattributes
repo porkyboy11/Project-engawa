@@ -5,6 +5,9 @@
 *.tres text eol=lf
 *.uid text eol=lf
 *.png binary
+*.psd binary
+*.pxo binary
+*.pvx binary
 *.aseprite binary
 *.webp binary
 *.ogg binary
