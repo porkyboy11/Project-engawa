@@ -5,7 +5,8 @@ namespace ProjectEngawa.Simulation;
 
 public sealed record WorldContentDocument(
     int SchemaVersion,
-    IReadOnlyList<RoomDefinition?> Rooms)
+    IReadOnlyList<RoomDefinition?> Rooms,
+    PhysicalContent? Supplies = null)
 {
     public IReadOnlyList<string> Validate()
     {
@@ -27,6 +28,7 @@ public sealed record WorldContentDocument(
                 errors.AddRange(room.Validate());
             }
         }
+        if (Supplies is not null) errors.AddRange(Supplies.Validate(Rooms));
 
         return errors;
     }
@@ -49,6 +51,15 @@ public static class WorldContentJson
         var errors = document.Validate();
         if (errors.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, errors));
         return document;
+    }
+
+    public static PhysicalContent ReadSupplies(string json)
+    {
+        var supplies = JsonSerializer.Deserialize<PhysicalContent>(json, Options)
+            ?? throw new InvalidDataException("Supplies JSON is empty.");
+        var errors = supplies.Validate();
+        if (errors.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, errors));
+        return supplies;
     }
 
     public static string Write(WorldContentDocument document)

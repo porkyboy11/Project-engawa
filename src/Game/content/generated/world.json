@@ -119,5 +119,158 @@
         }
       ]
     }
-  ]
+  ],
+  "supplies": {
+    "definitions": [
+      {
+        "id": "cup",
+        "name": "Blue cup",
+        "art": "cup_blue",
+        "capacityMl": 250,
+        "edible": false,
+        "wear": null
+      },
+      {
+        "id": "mug",
+        "name": "Coral mug",
+        "art": "cup_coral",
+        "capacityMl": 180,
+        "edible": false,
+        "wear": null
+      },
+      {
+        "id": "onigiri",
+        "name": "Onigiri",
+        "art": "onigiri",
+        "capacityMl": 0,
+        "edible": true,
+        "wear": null
+      },
+      {
+        "id": "straw_hat",
+        "name": "Straw hat",
+        "art": "hat",
+        "capacityMl": 0,
+        "edible": false,
+        "wear": "Head"
+      }
+    ],
+    "fixtures": [
+      {
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "table",
+        "name": "Table",
+        "surfaceSlots": 4,
+        "storageSlots": 0,
+        "tap": false
+      },
+      {
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "kitchen_sink",
+        "name": "Kitchen sink",
+        "surfaceSlots": 0,
+        "storageSlots": 4,
+        "tap": true
+      },
+      {
+        "roomId": "next_door",
+        "objectId": "table",
+        "name": "Table",
+        "surfaceSlots": 4,
+        "storageSlots": 0,
+        "tap": false
+      },
+      {
+        "roomId": "next_door",
+        "objectId": "kitchen_sink",
+        "name": "Kitchen sink",
+        "surfaceSlots": 0,
+        "storageSlots": 4,
+        "tap": true
+      }
+    ],
+    "items": [
+      {
+        "id": "blue_cup",
+        "definitionId": "cup",
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "table",
+        "slot": 0,
+        "stored": false,
+        "owner": "traveller"
+      },
+      {
+        "id": "coral_cup",
+        "definitionId": "mug",
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "table",
+        "slot": 1,
+        "stored": false,
+        "owner": "traveller"
+      },
+      {
+        "id": "rice_ball",
+        "definitionId": "onigiri",
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "table",
+        "slot": 2,
+        "stored": false,
+        "owner": "traveller"
+      },
+      {
+        "id": "straw_hat",
+        "definitionId": "straw_hat",
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "kitchen_sink",
+        "slot": 0,
+        "stored": true,
+        "owner": "traveller"
+      },
+      {
+        "id": "stored_onigiri",
+        "definitionId": "onigiri",
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "kitchen_sink",
+        "slot": 1,
+        "stored": true,
+        "owner": "traveller"
+      },
+      {
+        "id": "stored_cup",
+        "definitionId": "cup",
+        "roomId": "engawa_cottage_kitchen",
+        "objectId": "kitchen_sink",
+        "slot": 2,
+        "stored": true,
+        "owner": "traveller"
+      },
+      {
+        "id": "neighbour_cup",
+        "definitionId": "mug",
+        "roomId": "next_door",
+        "objectId": "table",
+        "slot": 0,
+        "stored": false,
+        "owner": "neighbour"
+      },
+      {
+        "id": "neighbour_onigiri",
+        "definitionId": "onigiri",
+        "roomId": "next_door",
+        "objectId": "table",
+        "slot": 1,
+        "stored": false,
+        "owner": "neighbour"
+      },
+      {
+        "id": "neighbour_hat",
+        "definitionId": "straw_hat",
+        "roomId": "next_door",
+        "objectId": "kitchen_sink",
+        "slot": 0,
+        "stored": true,
+        "owner": "neighbour"
+      }
+    ]
+  }
 }

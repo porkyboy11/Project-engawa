@@ -16,4 +16,9 @@ var document = WorldContentJson.Read(File.ReadAllText(generatedPath));
 Console.WriteLine("Project Engawa foundation runner");
 Console.WriteLine($"Clock sample: {pausedAt.Hour:00}:{pausedAt.Minute:00} before paused interval; preserved={pausePreserved}.");
 Console.WriteLine($"Validated generated world: {document.Rooms.Count} room(s), {document.Rooms.Sum(room => room?.Objects.Count ?? 0)} interactive object(s)");
+if (document.Supplies is { } supplies)
+{
+    var world = new PhysicalWorld(new CoastalMap(document), supplies);
+    Console.WriteLine($"Physical world: {world.Items.Count()} individual items across {world.Stations.Count} fixtures.");
+}
 if (!pausePreserved) Environment.ExitCode = 1;

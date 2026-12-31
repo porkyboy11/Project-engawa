@@ -10,6 +10,11 @@ var outputPath = args.Length > 1
 
 var authored = File.ReadAllText(inputPath);
 var document = WorldContentJson.Read(authored);
+var suppliesPath = Path.Combine(Path.GetDirectoryName(inputPath)!, "supplies.json");
+if (File.Exists(suppliesPath))
+{
+    document = document with { Supplies = WorldContentJson.ReadSupplies(File.ReadAllText(suppliesPath)) };
+}
 Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
 // The tracked content must be identical on Windows and on Unix checkouts.
 File.WriteAllText(outputPath, WorldContentJson.Write(document).ReplaceLineEndings("\n") + "\n");
