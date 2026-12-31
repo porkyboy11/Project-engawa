@@ -1,0 +1,45 @@
+name: Project Engawa CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore ProjectEngawa.sln -p:NuGetAudit=false
+
+      - name: Build
+        run: dotnet build ProjectEngawa.sln --no-restore --configuration Release -p:NuGetAudit=false
+
+      - name: Test
+        run: dotnet test ProjectEngawa.sln --no-build --configuration Release --logger "trx;LogFileName=test-results.trx" -p:NuGetAudit=false
+
+      - name: Validate generated content
+        run: dotnet run --project src/ContentCompiler/ContentCompiler.csproj --no-build --configuration Release
+
+      - name: Run headless simulation
+        run: dotnet run --project src/SimulationRunner/SimulationRunner.csproj --no-build --configuration Release
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-test-results
+          path: '**/TestResults/*.trx'
+          if-no-files-found: ignore

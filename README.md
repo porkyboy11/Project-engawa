@@ -2,11 +2,11 @@
 
 Project Engawa is a small technical prototype for a living contemporary Japanese coastal town. You inherit a cottage by the beach and live alongside twenty residents whose needs, commitments, possessions, knowledge and relationships continue without you.
 
-**Status:** Milestone 0 planning and foundation scaffold. No town or playable simulation exists yet. Read [the prototype action plan](docs/Project-Engawa.md) for scope, decisions and acceptance checks. The earlier medieval-fantasy design and timber experiment remain in [the design brief](docs/design.md).
+**Status:** Milestone 0 complete; Milestone 1 has not started. No town or playable simulation exists yet. Read [the prototype action plan](docs/Project-Engawa.md) for scope, decisions and acceptance checks. The earlier medieval-fantasy design and timber experiment remain in [the design brief](docs/design.md).
 
 ## Local setup
 
-Use Godot 4.8 stable .NET, .NET SDK 10 and Git. Open the repository root as a Godot project. The project is intentionally still a foundation: it has a headless runner and a health-check scene, not a finished game.
+Use Godot 4.8 stable .NET, .NET SDK 10 and Git. Import `src/Game` as the Godot project; the repository root is the .NET solution and documentation root. The project is intentionally still a foundation: it has a headless runner and a health-check scene, not a finished game.
 
 From the repository root, run the core tests and runner:
 
@@ -14,11 +14,12 @@ From the repository root, run the core tests and runner:
 dotnet test ProjectEngawa.sln
 dotnet run --project src/ContentCompiler/ContentCompiler.csproj
 dotnet run --project src/SimulationRunner/SimulationRunner.csproj
+pwsh -File tools/verify-foundation.ps1
 ```
 
-To launch the Godot health-check scene, use the Godot .NET editor or the executable installed on your machine. If the executable is not on PATH, the default local path is `C:\Godot\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64.exe`.
+To launch the Godot health-check scene directly, run `pwsh -File tools/run-godot.ps1`. The script finds Godot through `ENGAWA_GODOT_PATH`, PATH, or the default installation path. You can also use the Godot .NET editor and import `src/Game`.
 
-The first foundation pass will add a documented launcher so this path is not hard-coded into the game.
+The health-check is deliberately not gameplay. It proves the Godot client can load the standalone Simulation core and generated room content.
 
 ## Working conventions
 

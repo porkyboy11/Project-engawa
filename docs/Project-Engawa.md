@@ -1,6 +1,6 @@
 # Project Engawa — prototype action plan
 
-**Baseline:** 2026-12-31 · Draft 0.1 · Planning only, no playable build yet.
+**Baseline:** 2026-12-31 · Draft 0.2 · Milestone 0 complete; no playable town yet.
 
 This is the current prototype brief. The [earlier timber-route idea](design.md) and its experiment concern a possible future medieval fantasy game, not the first playable milestone. Keep them for reference. The working title is **Project Engawa**; the town name is undecided.
 
@@ -131,8 +131,8 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 
 ### 0 — Engineering foundation
 
-- [ ] Reconcile earlier files without losing the timber experiment. Set up solution, SDK/runtime policy, Godot client, core, runner, tests and documented launch commands.
-- [ ] Configure Git exclusions, formatting, a headless content conversion/validation fixture and a minimal repeatable test fixture. Verify package restoration and record the first implementation baseline.
+- [x] Reconcile earlier files without losing the timber experiment. Set up solution, SDK/runtime policy, Godot client, core, runner, tests and documented launch commands.
+- [x] Configure Git exclusions, formatting, a headless content conversion/validation fixture and a minimal repeatable test fixture. Verify package restoration and record the first implementation baseline.
 - **Pass:** a clean checkout builds, runs tests, validates one authored room with an object and interaction points, and launches a graphical client and headless runner using the same generated world data.
 
 ### 1 — A cottage by the sea
@@ -197,8 +197,8 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 
 ## 6. Tool audit and deferred work
 
-On 2026-12-31 a disposable Godot 4.8 .NET project compiled against a separate .NET 10 library and ran headlessly and graphically. Synthetic W input reached Godot; a rendered PNG was captured and inspected. This verifies a toolchain, not the game. SDK 10.0.405 is installed alongside 8 and 11. Godot was launched via its full executable path. Git works locally. The VS Code C# extension and Obsidian are installed.
+On 2026-12-31 a disposable Godot 4.8 .NET project compiled against a separate .NET 10 library and ran headlessly and graphically. Synthetic W input reached Godot; a rendered PNG was captured and inspected. The permanent client now also launches headlessly and graphically, and the generated room file is consumed by both client and runner. This verifies a toolchain, not the game. SDK 10.0.405 is installed alongside 8 and 11. Godot was launched via its full executable path. Git works locally. The VS Code C# extension and Obsidian are installed.
 
-Still to verify at setup: restore and run actual xUnit tests, execute the permanent client/runner from a clean checkout and validate content conversion. Install matching .NET export templates before producing a distributable build. Photoshop is sufficient; no separate pixel editor or Blender integration is required.
+Foundation verification is now scripted in `tools/verify-foundation.ps1` and covered by xUnit, including a local Godot headless smoke test when Godot is installed. CI runs the engine-independent build, tests, content compiler and runner. Install matching .NET export templates before producing a distributable build. Photoshop is sufficient; no separate pixel editor or Blender integration is required.
 
 Deferred: combat (eventual preference: turn-based), multiple floors, mouse pathing, shelf fullness artwork, detailed plumbing/fluids, general furniture disassembly, generational history, large-scale trade, settlement construction and the wider fantasy setting. Revisit them after evidence from the town prototype.
