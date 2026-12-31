@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/MovementSandbox.cs" id="1_movement"]
+[ext_resource type="PackedScene" path="res://world/town.tscn" id="2_town"]
 
 [node name="MovementSandbox" type="Node2D"]
 script = ExtResource("1_movement")
+
+[node name="Town" parent="." instance=ExtResource("2_town")]

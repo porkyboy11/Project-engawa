@@ -21,6 +21,7 @@ public sealed class GodotProjectTests
     [InlineData("Engawa character passed", "character.gd")]
     [InlineData("Engawa kitchen passed", "kitchen.gd")]
     [InlineData("Engawa resident passed", "resident.gd")]
+    [InlineData("Engawa town passed", "town.gd")]
     public async Task GodotSceneSmokeTest(string expected, string mode)
     {
         var root = FindRepositoryRoot();

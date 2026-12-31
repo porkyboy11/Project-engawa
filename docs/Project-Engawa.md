@@ -1,10 +1,10 @@
 # Project Engawa — prototype action plan
 
-**Baseline:** 2026-12-31 · Draft 0.3 · Milestone 3 resident sandbox; no full town yet.
+**Baseline:** 2026-12-31 · Draft 0.4 · Milestone 3.5A editable coast; no full town yet.
 
 This is the current prototype brief. The [earlier timber-route idea](design.md) and its experiment concern a possible future medieval fantasy game, not the first playable milestone. Keep them for reference. The working title is **Project Engawa**; the town name is undecided.
 
-**Current work:** Milestone 3 resident playtest. See [Aki and the missing mug](../README.md#aki-and-the-missing-mug), the [kitchen walkthrough](../README.md#try-the-kitchen) and the [art folder guide](art-and-assets.md). The map is assembled at runtime; movement, doors and cutaways are a first pass, not the final town editor.
+**Current work:** [Paint the coast in Godot](paint-your-town.md). See [Aki and the missing mug](../README.md#aki-and-the-missing-mug), the [kitchen walkthrough](../README.md#try-the-kitchen) and the [art folder guide](art-and-assets.md).
 
 ## 1. What we are testing
 
@@ -154,6 +154,13 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 - [x] Add one NPC, navigation, interaction points, hunger, thirst, perception, basic planning, failed-plan recovery, NPC camera follow and a decision inspector.
 - **First pass:** Aki starts at the beach with memories of the items initially on the home table. Inspection is deliberate and requires reach; stored items also require an open cupboard. The routine selects a need and tries at most two places, with a game-hour cooldown after failure. No continuous sight, attribution, social reaction, broader town search or save/load yet. A* respects static obstacles; Aki can detour or hesitate for the player and then pass rather than permanently block a doorway. Inspecting the world with the camera does not affect memory.
 - **Pass:** move the resident's cup unseen. They check the expected location, visibly communicate confusion, discover it missing and seek a viable alternative without magically knowing where it went. Remove every available cup and run for several hours: no endless search loop or magical solution.
+
+### 3.5A — A paintable coast
+
+- [x] Author ground and garden in `world/town.tscn`. Preview dual-grid edges for grass, dirt and water; use rectilinear roads and decking. Keep the square cells authoritative for collision and pathfinding. Export a portable snapshot for the independent runner. Move the two cottages and start markers in the Inspector.
+- **Pass:** paint a tree or water on the player's route and movement stops; replace with hydrangeas and walk through. Block the middle of Aki's fence opening and he can take a detour. Check undo/redo updates coast edges and saves no transient visuals.
+- **Visual direction, not implemented effects:** *Hydrangeas at Dusk*. Group flowers near buildings and leave open lawn and clear routes. Favour a little movement over filling every tile. Aim for warm windows, dappled shadows, drifting banks of coastal morning mist and shallow reflective puddles after rain. Puddles should not change a path into impassable water.
+- **Scope:** keep one physical floor and two simple cottage shells for gameplay tests. Longer-term aim: stacked physical floors connected by stairs, with independent camera cutaways, eventually player construction. No floor routing, modular building tools or in-game editing in this pass.
 
 ### 4 — A living household
 

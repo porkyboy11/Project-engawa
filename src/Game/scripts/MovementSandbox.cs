@@ -14,13 +14,13 @@ public partial class MovementSandbox : Node2D
     [Export(PropertyHint.Range, "1,8,0.25")] public double WalkingSpeed { get; set; } = 4;
 
     internal const int TileSize = 32;
-    private static readonly Vector2 Bounds = new(CoastalMap.Width * TileSize, CoastalMap.Height * TileSize);
+    private Vector2 bounds;
     private readonly SimulationClock clock = new(initialTicks: 8 * 60 * SimulationClock.DefaultTicksPerGameMinute);
-    private readonly List<(House House, Sprite2D Roof)> roofs = [];
-    private readonly Camera2D camera = new() { Name = "Camera", PositionSmoothingEnabled = true, PositionSmoothingSpeed = 18, Zoom = Vector2.One * .75f };
-    private readonly KeySettings settings = new();
+    private readonly List<(House House, Sprite2D Roof, Sprite2D Floor)> roofs = [];
+    private Camera2D camera = null!;
+    private KeySettings settings = null!;
     private readonly CanvasLayer hud = new();
-    private readonly Label time = new(), hint = new();
+    private Label time = null!, hint = null!;
     private readonly Dictionary<int, Button> speeds = [];
     private Button pause = null!;
     private Sprite2D player = null!;
@@ -36,13 +36,40 @@ public partial class MovementSandbox : Node2D
 
     public override void _Ready()
     {
-        var content = WorldContentJson.Read(Godot.FileAccess.GetFileAsString("res://content/generated/world.json"));
-        var map = new CoastalMap(content);
-        walker = new(CoastalMap.Spawn, map.CanEnter, WalkingSpeed);
+        // The scene is authoritative even before the next headless export.
+        // Only room contents and supplies come from the compiled snapshot here.
+        CoastalMap map;
+        try
+        {
+            var content = WorldContentJson.Read(Godot.FileAccess.GetFileAsString("res://content/generated/world.json"));
+            var scene = GetNode("Town");
+            var warnings = scene.Call("paint_warnings").AsStringArray();
+            if (warnings.Length > 0) throw new InvalidDataException(warnings[0]);
+            var town = WorldContentJson.ReadTown(Json.Stringify(scene.Call("snapshot")));
+            map = new CoastalMap(content with { Town = town });
+            world = new(map, content.Supplies ?? new([], [], []));
+        }
+        catch (InvalidDataException error)
+        {
+            SetProcess(false);
+            SetProcessUnhandledInput(false);
+            AddChild(hud);
+            var panel = Panel(35, 50);
+            hud.AddChild(panel);
+            panel.AddChild(new Label
+            {
+                Name = "TownError", CustomMinimumSize = new(840, 0), AutowrapMode = TextServer.AutowrapMode.WordSmart,
+                Text = "Check world/town.tscn before playing  ·  Stop with F8\n\n" + string.Join("\n", error.Message.Split('\n').Take(4))
+            });
+            GD.Print("Invalid town: " + error.Message);
+            return;
+        }
+        bounds = new(map.Width * TileSize, map.Height * TileSize);
+        walker = new(map.Spawn, map.CanEnter, WalkingSpeed);
         traveller = new("traveller", walker) { Needs = new(hunger: 30, thirst: 35) };
-        world = new(map, content.Supplies ?? new([], [], []));
         resident = new(map, world, traveller);
         BuildWorld(map);
+        camera = new() { Name = "Camera", PositionSmoothingEnabled = true, PositionSmoothingSpeed = 18, Zoom = Vector2.One * .75f };
         AddChild(camera);
         AddChild(hud);
         interactions = new(this, hud, world, traveller, clock);
@@ -50,14 +77,15 @@ public partial class MovementSandbox : Node2D
         BuildHud();
         UpdateView();
         camera.ResetSmoothing();
-        GD.Print("Project Engawa Milestone 3 sandbox loaded");
+        GD.Print($"Project Engawa town loaded: {map.Width} × {map.Height}");
     }
 
-    private static Vector2 Centre(double x, double y) => new((float)(x + .5) * TileSize, (float)(y + .5) * TileSize);
+    // Keep depths in the canvas range even on a 512-row town.
+    internal static int Depth(float footY) => Math.Clamp((int)(footY / 8), 0, 4095);
 
     private GridPosition? DoorInReach()
     {
-        foreach (var (house, _) in roofs)
+        foreach (var (house, _, _) in roofs)
             if (walker.Tile.X == house.Door.X && Math.Abs(walker.Tile.Y - house.Door.Y) == 1)
                 return house.Door;
         return null;
@@ -76,24 +104,21 @@ public partial class MovementSandbox : Node2D
 
     private void BuildWorld(CoastalMap map)
     {
-        Sprite("coast", Vector2.Zero, -5);
         foreach (var house in map.Houses)
         {
             var top = new Vector2(house.Origin.X, house.Origin.Y) * TileSize;
-            Sprite("inside", top, -3);
+            var floor = Sprite("inside", top, -3);
             foreach (var item in house.Room.Objects.OfType<InteractiveObjectDefinition>())
             {
                 var at = house.World(item.Position);
                 var prop = Sprite(item.Id == "kitchen_sink" ? "sink" : item.Id, Vector2.Zero, -2);
                 prop.Position = new Vector2(at.X, at.Y + item.Height) * TileSize - Vector2.Down * prop.Texture.GetHeight() * 2;
             }
-            var facade = house == map.Houses[0] ? "cottage" : "neighbour";
-            var roof = Sprite(facade, top - new Vector2(16, 32), (house.Door.Y + 1) * TileSize);
+            var facade = house.Room.Id == "next_door" ? "neighbour" : "cottage";
+            var roof = Sprite(facade, top - new Vector2(16, 32), Depth((house.Door.Y + 1) * TileSize));
             roof.Name = facade;
-            roofs.Add((house, roof));
+            roofs.Add((house, roof, floor));
         }
-        foreach (var tree in map.Trees)
-            Sprite("tree", Centre(tree.X, tree.Y) - new Vector2(56, 124), tree.Y * TileSize + 16);
         player = Sprite("traveller", Vector2.Zero, 0);
         player.Name = "Traveller";
         character = new(player, PlayerAppearance, PlayerSheetOverride);
@@ -145,18 +170,20 @@ public partial class MovementSandbox : Node2D
     {
         var centre = new Vector2((float)walker.X, (float)walker.Y) * TileSize;
         player.Position = (centre + Vector2.Down * (float)(TileSize * FreeWalker.HalfSize)).Round();
-        player.ZIndex = (int)player.Position.Y;
+        player.ZIndex = Depth(player.Position.Y);
         var hidden = false;
-        foreach (var (house, roof) in roofs)
+        foreach (var (house, roof, floor) in roofs)
         {
             roof.Visible = !observing && !house.Contains(walker.Tile);
+            floor.Visible = !roof.Visible;
             if (roof.Visible && house.Contains(resident.Actor.Body.Tile)) hidden = true;
         }
         residentView.Update(clock, traveller, elapsed, !hidden);
         if (!observing) camera.Position = centre;
         else if (residentView.Following) camera.Position = residentView.Centre;
         var half = GetViewportRect().Size / (2 * camera.Zoom.X);
-        camera.Position = camera.Position.Clamp(half, Bounds - half);
+        var margin = half.Min(bounds / 2);
+        camera.Position = camera.Position.Clamp(margin, bounds - margin);
 
         var t = clock.Current;
         time.Text = $"DAY {t.TotalGameMinutes / 1440 + 1}    {t.Hour:00}:{t.Minute:00}";
@@ -245,6 +272,9 @@ public partial class MovementSandbox : Node2D
 
     private void BuildHud()
     {
+        settings = new();
+        time = new();
+        hint = new();
         var bar = Panel(16, 16);
         var row = new HBoxContainer();
         hud.AddChild(bar);

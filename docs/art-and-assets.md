@@ -23,6 +23,8 @@ The prototype reads a row-major grid of eight 48×48 cells per row. Start at fra
 
 ## Current recommendation
 
+The playable coast uses [two editable Godot layers](paint-your-town.md), not `coast.png`. Keep the old blockout as reference. Original terrain and garden art can be rebuilt with Pillow: `python art/source/terrain.py`, `python art/source/garden.py`, then `python art/source/brushes.py`. The last script derives only the palette icons. Terrain is 16 px at source, displayed at 32 px. In `terrain.png`, rows 0–4 are material variants, 5–7 are grass/path/water masks (NW=1, NE=2, SW=4, SE=8), 8 is road trim. Each 64 × 80 cell in `garden.png` uses the same (32,72) pivot. Keep material/brush order stable: the scene stores brush coordinates.
+
 Use simple original placeholder art for Milestone 1 while the physical architecture is being tested. Pivxel is a strong collaborative tool for exact pixel-grid drawing, previews, linting, sprite sheets and CLI/MCP automation. Pixelorama and Photoshop remain good manual editors; Photoshop is already installed. Blender is not part of the 2D prototype workflow.
 
 Pivxel and Pixelorama were both tested locally on 2026-12-31. A small Pivxel neko was created, previewed and exported as PNG; Pixelorama opened the PNG headlessly. The test output lives outside the repository and is not game content.

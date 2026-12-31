@@ -281,5 +281,91 @@
         "owner": "neighbour"
       }
     ]
+  },
+  "town": {
+    "ground": [
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
+      "SSSGGGGGGGGGSSPSGSSSSSGGGGGGSSPSGSSSSSSGGGGG",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "WWWSSSSSSSSSSSSSSSWWWWWSSSSSSSSSSSSSSSSSWWWW",
+      "WWWWWWSSSSSWWWWWWWWWWWWWWWWSSSSSSSSWWWWWWWWW",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    ],
+    "props": [
+      "............................................",
+      "..TL....T....LL.TL..........LL...T........L.",
+      ".......L..LT.T....TL.LL..T..T....L.T....T...",
+      "....T...............T.B..L.....T............",
+      "LT.L.B..T...........L.......................",
+      "......................TL............LB...TL.",
+      ".....LT.............L.................T.B...",
+      "..L.....................T...................",
+      "..T.....L..............L.L..................",
+      "..B.....LL.............B...............T....",
+      ".......T.............T.................LL..L",
+      ".L....B..B..........L.................B.....",
+      "L.T.T.L...B.B.....B.B..TLB.B.....B.B.T.L..TL",
+      "..L....LL.L.L.....LL...L....L.....L......B..",
+      ".....L.......................L..L..L.L......",
+      "............................................",
+      "............................................",
+      "............................................",
+      "...T.B.L.LB.L.....B..L...T...L....B.L.LB..T.",
+      "FFFFFFFFFFFF...L.FFFFFFFFFFF.....FFFFFFFFFFF",
+      "...L......................L.....L...........",
+      "............................................",
+      "............................................",
+      "............................................",
+      "............................................",
+      "............................................",
+      "............................................",
+      "............................................"
+    ],
+    "spawn": {
+      "x": 14,
+      "y": 13
+    },
+    "beach": {
+      "x": 30,
+      "y": 22
+    },
+    "cottages": [
+      {
+        "roomId": "engawa_cottage_kitchen",
+        "origin": {
+          "x": 10,
+          "y": 4
+        }
+      },
+      {
+        "roomId": "next_door",
+        "origin": {
+          "x": 26,
+          "y": 4
+        }
+      }
+    ]
   }
 }

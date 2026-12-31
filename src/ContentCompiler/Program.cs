@@ -15,6 +15,11 @@ if (File.Exists(suppliesPath))
 {
     document = document with { Supplies = WorldContentJson.ReadSupplies(File.ReadAllText(suppliesPath)) };
 }
+var townPath = Path.Combine(Path.GetDirectoryName(inputPath)!, "town.json");
+if (File.Exists(townPath))
+{
+    document = document with { Town = WorldContentJson.ReadTown(File.ReadAllText(townPath)) };
+}
 Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
 // The tracked content must be identical on Windows and on Unix checkouts.
 File.WriteAllText(outputPath, WorldContentJson.Write(document).ReplaceLineEndings("\n") + "\n");

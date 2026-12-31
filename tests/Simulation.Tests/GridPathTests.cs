@@ -120,7 +120,7 @@ public sealed class GridPathTests
     [Fact]
     public void Find_RealCoastalMap_RoutesFromBeachThroughDoorToCottage()
     {
-        var contentPath = Path.Combine(FindRepositoryRoot(), "src", "Game", "content", "authored", "rooms.json");
+        var contentPath = Path.Combine(FindRepositoryRoot(), "src", "Game", "content", "generated", "world.json");
         var map = new CoastalMap(WorldContentJson.Read(File.ReadAllText(contentPath)));
         var start = new GridPosition(30, 22);
         var goal = new GridPosition(30, 7);

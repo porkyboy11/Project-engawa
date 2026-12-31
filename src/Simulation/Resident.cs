@@ -7,7 +7,6 @@ public sealed class Resident
     private enum Task { Rest, Inspect, Take, Fill, Drink, Eat, PutAway, Stroll }
     private const int Minute = SimulationClock.DefaultTicksPerGameMinute;
     private const int Second = SimulationClock.DefaultTicksPerRealSecond;
-    private static readonly GridPosition Beach = new(30, 22);
     private readonly PhysicalWorld world;
     private readonly CoastalMap map;
     private readonly Person? player;
@@ -48,7 +47,7 @@ public sealed class Resident
         this.map = map;
         this.world = world;
         this.player = player;
-        Actor = new("neighbour", new(Beach, map.CanEnter, 2.8)) { Needs = new(hunger: 54, thirst: 55) };
+        Actor = new("neighbour", new(map.Beach, map.CanEnter, 2.8)) { Needs = new(hunger: 54, thirst: 55) };
         PreviousX = Actor.Body.X;
         PreviousY = Actor.Body.Y;
         table = world.Stations.Single(s => s.House.Room.Id == "next_door" && s.Definition.SurfaceSlots > 0);
@@ -246,7 +245,7 @@ public sealed class Resident
     {
         destination = null;
         Goal = "Enjoy the sea";
-        if (Actor.Body.Tile != Beach && TravelTo(Beach)) Wait(Task.Stroll, 2 * Second);
+        if (Actor.Body.Tile != map.Beach && TravelTo(map.Beach)) Wait(Task.Stroll, 2 * Second);
         else Wait(Task.Rest);
     }
 

@@ -86,7 +86,7 @@ internal sealed class ResidentView
         var x = Mathf.Lerp(resident.PreviousX, body.X, clock.TickFraction);
         var y = Mathf.Lerp(resident.PreviousY, body.Y, clock.TickFraction);
         sprite.Position = (new Vector2((float)x, (float)y) * MovementSandbox.TileSize + Vector2.Down * 8).Round();
-        sprite.ZIndex = (int)sprite.Position.Y;
+        sprite.ZIndex = MovementSandbox.Depth(sprite.Position.Y);
         bubble.Visible = visibleToCamera && resident.Bubble.Length != 0;
         if (bubble.Visible)
         {

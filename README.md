@@ -2,11 +2,11 @@
 
 Project Engawa is a small technical prototype for a living contemporary Japanese coastal town. You inherit a cottage by the beach and live alongside twenty residents whose needs, commitments, possessions, knowledge and relationships continue without you.
 
-**Status:** Milestone 3 prototype. Two furnished cottages, a beach, working kitchens and one autonomous neighbour, Aki. Hunger and thirst are active; saves and the rest of the town are still to come. Read the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
+**Status:** Milestone 3.5A. [Paint your own coastline and garden in Godot](docs/paint-your-town.md). Two furnished cottages, working kitchens and one autonomous neighbour, Aki. Hunger and thirst are active; saves and the rest of the town are still to come. Read the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
 
 ## Local setup
 
-Use Godot 4.8 stable .NET, .NET SDK 10 and Git. Import `src/Game/project.godot`, build and press **F5**. The map is assembled at runtime; an empty 2D editor view is expected.
+Use Godot 4.8 stable .NET, .NET SDK 10 and Git. Import `src/Game/project.godot`, build, double-click `world/town.tscn` in FileSystem and press **F5**. Edit that scene directly, not its instance under `movement_sandbox.tscn`. **F6** runs only the open scene, so it won't load the player or the simulation when editing the town.
 
 From the repository root, build, import, test and launch:
 

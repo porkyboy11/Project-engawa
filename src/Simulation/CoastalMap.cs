@@ -12,27 +12,46 @@ public sealed record House(GridPosition Origin, RoomDefinition Room)
 
 public sealed class CoastalMap
 {
-    public const int Width = 44, Height = 28;
-    public static readonly GridPosition Spawn = new(14, 13);
+    public int Width { get; }
+    public int Height { get; }
+    public GridPosition Spawn { get; }
+    public GridPosition Beach { get; }
+    public TownLayout Layout { get; }
     public IReadOnlyList<House> Houses { get; }
-    public IReadOnlyList<GridPosition> Trees { get; } = [
-        new(1,4), new(4,3), new(8,4), new(6,6), new(2,8), new(7,10), new(4,12),
-        new(13,2), new(18,2), new(22,5), new(24,7), new(21,10), new(23,12),
-        new(28,2), new(35,2), new(38,6), new(41,5), new(39,9), new(37,12), new(42,12),
-        new(3,19), new(8,19), new(20,19), new(25,19), new(37,19), new(42,19)];
+    public IReadOnlyList<GridPosition> Trees { get; }
     private readonly HashSet<GridPosition> blocked = [];
 
     public CoastalMap(WorldContentDocument content)
     {
-        var rooms = content.Rooms.ToDictionary(r => r!.Id, r => r!);
-        Houses = [new(new(10, 4), rooms["engawa_cottage_kitchen"]), new(new(26, 4), rooms["next_door"])];
-        blocked.UnionWith(Trees);
-        for (int x = 0; x < Width; x++)
-            if (x is < 12 or (>= 17 and < 28) or >= 33) blocked.Add(new(x, 19));
+        ArgumentNullException.ThrowIfNull(content);
+        if (content.Town is not { } layout)
+        {
+            throw new InvalidDataException("World content has no town layout. Add a 'town' section (generated from town.json) before creating the coastal map.");
+        }
+        var errors = layout.Validate(content.Rooms);
+        if (errors.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, errors));
+
+        Layout = layout;
+        Width = layout.Ground[0].Length;
+        Height = layout.Ground.Length;
+        Spawn = layout.Spawn;
+        Beach = layout.Beach;
+
+        var rooms = content.Rooms.OfType<RoomDefinition>().ToDictionary(room => room.Id, StringComparer.Ordinal);
+        Houses = layout.Cottages.Select(site => new House(site.Origin, rooms[site.RoomId])).ToArray();
+
+        var trees = new List<GridPosition>();
+        for (var y = 0; y < Height; y++)
+        for (var x = 0; x < Width; x++)
+        {
+            var p = new GridPosition(x, y);
+            if (layout.BlocksWalking(x, y)) blocked.Add(p);
+            if (layout.Props[y][x] == 'T') trees.Add(p);
+        }
+        Trees = trees;
 
         foreach (var house in Houses)
         {
-            if (house.Room is not { Width: 8, Height: 6 }) throw new InvalidDataException("House art requires an 8×6 floor.");
             for (int y = 0; y < house.Room.Height + 2; y++)
             for (int x = 0; x < house.Room.Width + 2; x++)
             {
@@ -48,5 +67,5 @@ public sealed class CoastalMap
         }
     }
 
-    public bool CanEnter(GridPosition p) => p.X >= 0 && p.X < Width && p.Y is >= 0 and < 24 && !blocked.Contains(p);
+    public bool CanEnter(GridPosition p) => p.X >= 0 && p.X < Width && p.Y >= 0 && p.Y < Height && !blocked.Contains(p);
 }
