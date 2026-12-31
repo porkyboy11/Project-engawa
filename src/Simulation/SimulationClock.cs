@@ -52,6 +52,7 @@ public sealed class SimulationClock
 
     public int TicksPerGameMinute { get; }
     public long Ticks { get; private set; }
+    public double TickFraction => fractionalTicks;
     public int SpeedMultiplier { get; private set; } = 1;
     public bool IsPaused => pauseReasons.Count > 0;
 	public IReadOnlySet<PauseReason> PauseReasons => pauseReasons.ToHashSet();

@@ -18,7 +18,34 @@ Console.WriteLine($"Clock sample: {pausedAt.Hour:00}:{pausedAt.Minute:00} before
 Console.WriteLine($"Validated generated world: {document.Rooms.Count} room(s), {document.Rooms.Sum(room => room?.Objects.Count ?? 0)} interactive object(s)");
 if (document.Supplies is { } supplies)
 {
-    var world = new PhysicalWorld(new CoastalMap(document), supplies);
+    var map = new CoastalMap(document);
+    var world = new PhysicalWorld(map, supplies);
     Console.WriteLine($"Physical world: {world.Items.Count()} individual items across {world.Stations.Count} fixtures.");
+    foreach (var scenario in new[] { "normal", "missing mug", "no cups" })
+    {
+        var morning = new PhysicalWorld(map, supplies);
+        var resident = new Resident(map, morning);
+        if (scenario != "normal")
+        {
+            var home = morning.Stations.Where(s => s.House.Room.Id == "next_door").ToArray();
+            var table = home.Single(s => s.Definition.SurfaceSlots > 0);
+            var sink = home.Single(s => s.Definition.Tap);
+            void Perform(Station at, Command command)
+            {
+                var player = new Person("traveller", new(at.House.World(at.Furniture.InteractionPoint), map.CanEnter));
+                var result = morning.Execute(player, command);
+                if (!result.Success) throw new InvalidOperationException(result.Message);
+            }
+            Perform(table, new(Verb.Take, Hand.Left, "neighbour_cup", table));
+            if (scenario == "no cups")
+            {
+                Perform(sink, new(Verb.Open, Hand.Right, Station: sink));
+                Perform(sink, new(Verb.Take, Hand.Right, "neighbour_spare", sink));
+            }
+        }
+        resident.Advance(360 * SimulationClock.DefaultTicksPerGameMinute);
+        Console.WriteLine($"Aki after six hours ({scenario}): drinks={resident.Drinks}, meals={resident.Meals}, " +
+            $"surprises={resident.Surprises}, checks={resident.Inspections}.");
+    }
 }
 if (!pausePreserved) Environment.ExitCode = 1;

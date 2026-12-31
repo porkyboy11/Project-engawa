@@ -3,7 +3,10 @@ namespace ProjectEngawa.Simulation;
 public enum Hand { Left, Right }
 public enum Verb { Take, Place, Store, Open, Close, SwitchHand, Fill, Drink, Empty, Pour, Eat, Wear, Remove }
 
-public sealed record Person(string Id, FreeWalker Body);
+public sealed record Person(string Id, FreeWalker Body)
+{
+    public Needs Needs { get; init; } = new();
+}
 public sealed record Station(FixtureDefinition Definition, House House, InteractiveObjectDefinition Furniture)
 {
     public GridPosition Origin => House.World(Furniture.Position);
@@ -40,6 +43,9 @@ public sealed class PhysicalWorld
     private readonly CoastalMap map;
     public IReadOnlyList<Station> Stations { get; }
     public IEnumerable<PhysicalItem> Items => items.Values;
+    public long Revision { get; private set; }
+    // Initial household knowledge is authored, not a scan of the current world.
+    internal IReadOnlyList<Sighting> InitialSurfaces { get; }
 
     public PhysicalWorld(CoastalMap map, PhysicalContent content)
     {
@@ -60,6 +66,8 @@ public sealed class PhysicalWorld
             items.Add(seed.Id, new(seed.Id, definition, seed.Owner, place,
                 definition.CapacityMl > 0 ? new Vessel(definition.CapacityMl) : null));
         }
+        InitialSurfaces = items.Values.Where(i => i.Place is Placed { Stored: false })
+            .Select(i => new Sighting(i.Id, i.Definition, ((Placed)i.Place).Station, false, 0)).ToArray();
     }
 
     public PhysicalItem? At(ItemPlace place) => items.Values.FirstOrDefault(i => i.Place == place);
@@ -81,7 +89,12 @@ public sealed class PhysicalWorld
     }
 
     public Outcome Preview(Person actor, Command command) => Apply(actor, command, false);
-    public Outcome Execute(Person actor, Command command) => Apply(actor, command, true);
+    public Outcome Execute(Person actor, Command command)
+    {
+        var result = Apply(actor, command, true);
+        if (result.Success) Revision++;
+        return result;
+    }
 
     private Outcome Apply(Person actor, Command command, bool commit)
     {
@@ -158,7 +171,11 @@ public sealed class PhysicalWorld
                 return Change(item with { Place = worn }, $"Put on {name}.");
             case Verb.Eat:
                 if (!item.Definition.Edible) return Fail("Not food.");
-                if (commit) items.Remove(item.Id);
+                if (commit)
+                {
+                    items.Remove(item.Id);
+                    actor.Needs.Eat();
+                }
                 return Ok($"Ate {name}.");
         }
 
@@ -177,6 +194,7 @@ public sealed class PhysicalWorld
         if (verb == Verb.Drink)
         {
             var after = vessel.Remove(amount);
+            if (commit) actor.Needs.Drink(vessel.VolumeMl - after.VolumeMl);
             return Change(item with { Contents = after }, $"Drank {vessel.VolumeMl - after.VolumeMl} ml of water.");
         }
         if (verb != Verb.Pour || second?.Contents is not { } into || second.Id != target)

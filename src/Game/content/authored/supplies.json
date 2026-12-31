@@ -20,6 +20,7 @@
     { "id": "stored_cup", "definitionId": "cup", "roomId": "engawa_cottage_kitchen", "objectId": "kitchen_sink", "slot": 2, "stored": true, "owner": "traveller" },
     { "id": "neighbour_cup", "definitionId": "mug", "roomId": "next_door", "objectId": "table", "slot": 0, "owner": "neighbour" },
     { "id": "neighbour_onigiri", "definitionId": "onigiri", "roomId": "next_door", "objectId": "table", "slot": 1, "owner": "neighbour" },
-    { "id": "neighbour_hat", "definitionId": "straw_hat", "roomId": "next_door", "objectId": "kitchen_sink", "slot": 0, "stored": true, "owner": "neighbour" }
+    { "id": "neighbour_hat", "definitionId": "straw_hat", "roomId": "next_door", "objectId": "kitchen_sink", "slot": 0, "stored": true, "owner": "neighbour" },
+    { "id": "neighbour_spare", "definitionId": "cup", "roomId": "next_door", "objectId": "kitchen_sink", "slot": 1, "stored": true, "owner": "neighbour" }
   ]
 }

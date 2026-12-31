@@ -270,6 +270,15 @@
         "slot": 0,
         "stored": true,
         "owner": "neighbour"
+      },
+      {
+        "id": "neighbour_spare",
+        "definitionId": "cup",
+        "roomId": "next_door",
+        "objectId": "kitchen_sink",
+        "slot": 1,
+        "stored": true,
+        "owner": "neighbour"
       }
     ]
   }
