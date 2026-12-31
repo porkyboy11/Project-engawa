@@ -19,6 +19,7 @@ public sealed class GodotProjectTests
     [InlineData("health check passed", "res://scenes/health_check.tscn")]
     [InlineData("Engawa route passed", "route.gd")]
     [InlineData("Engawa character passed", "character.gd")]
+    [InlineData("Engawa kitchen passed", "kitchen.gd")]
     public async Task GodotSceneSmokeTest(string expected, string mode)
     {
         var root = FindRepositoryRoot();

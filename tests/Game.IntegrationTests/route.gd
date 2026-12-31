@@ -29,6 +29,13 @@ func press(event: InputEventKey) -> void:
 	root.push_input(event)
 
 func run() -> void:
+	var path := "user://test-keys-%d.cfg" % OS.get_process_id()
+	if OS.get_cmdline_user_args().has("--check-bindings"):
+		# Simulate a pre-hands save that already assigned Q and R.
+		var legacy := ConfigFile.new()
+		legacy.set_value("bindings", "observe", KEY_Q)
+		legacy.set_value("bindings", "interact", KEY_R)
+		check(legacy.save(path) == OK, "Write temporary old bindings")
 	scene = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	# Always exercise the portable fallback, even when optional art is installed.
 	scene.set("PlayerAppearance", 0)
@@ -50,7 +57,13 @@ func run() -> void:
 	var settings := scene.find_child("KeySettings", true, false) as Control
 	check(settings.visible and root.get_visible_rect().encloses(settings.get_global_rect()), "Controls must fit on screen")
 	if OS.get_cmdline_user_args().has("--check-bindings"):
-		var path := "user://test-keys-%d.cfg" % OS.get_process_id()
+		check(InputMap.action_get_events("observe")[0].physical_keycode == KEY_Q, "Keep old Q binding")
+		check(InputMap.action_get_events("interact")[0].physical_keycode == KEY_R, "Keep old R binding")
+		var keys := {}
+		for button in settings.find_children("KeyButton_*", "Button", true, false):
+			keys[button.text] = true
+			check(settings.get_global_rect().encloses(button.get_global_rect()), "Every key button must fit")
+		check(keys.size() == 14, "All bindings use distinct keys")
 		var button := settings.find_child("KeyButton_walk_up", true, false) as Button
 		button.pressed.emit()
 		key("walk_left")
@@ -63,6 +76,8 @@ func run() -> void:
 		check(InputMap.action_get_events("walk_up")[0].physical_keycode == KEY_I, "Apply remapped key")
 		settings.find_child("ResetButton", true, false).pressed.emit()
 		check(InputMap.action_get_events("walk_up")[0].physical_keycode == KEY_W, "Restore defaults")
+		check(InputMap.action_get_events("left_hand")[0].physical_keycode == KEY_Q, "Restore left hand")
+		check(InputMap.action_get_events("right_hand")[0].physical_keycode == KEY_R, "Restore right hand")
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	press(escape)
 	await process_frame
@@ -103,5 +118,15 @@ func run() -> void:
 	for frame in 6: await process_frame
 	check(player.position == here and cottage.visible, "Held movement must not bleed into player mode")
 	Input.action_release("walk_left")
+	await walk("walk_up", 1)
+	await key_and_wait("interact")
+	var menu := scene.find_child("ActionMenu", true, false) as Control
+	var mug := scene.get_node("Item_neighbour_cup") as Sprite2D
+	check(menu.visible and menu.find_child("Take_Left_neighbour_cup", true, false) != null, "Next door has separate items")
+	check(!menu.get_global_rect().has_point(mug.get_global_transform_with_canvas().origin), "Keep the table visible")
 	if not failed: print("Engawa route passed")
 	quit(1 if failed else 0)
+
+func key_and_wait(action: String) -> void:
+	key(action)
+	for frame in 4: await process_frame

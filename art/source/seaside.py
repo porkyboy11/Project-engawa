@@ -138,7 +138,10 @@ canvas(32,48);rim(0,0,32,48,wood);rim(2,3,28,42,cream);rim(5,5,22,10,'fffcdf','d
 for x in range(6,29,7):box(x,23,1,20,'6ab0a2')
 save('bed')
 canvas(32,32);rim(1,4,30,28,wood);rim(0,0,32,27,'b96843');rim(2,2,28,22,'db9557',wood)
-oval(10,8,10,9,wood);oval(10,7,10,8,cream);oval(12,8,6,5,'6e9559');oval(22,12,5,5,cream);save('table')
+# Keep the tabletop clear: its contents are individual, movable instances.
+for y in [9,16]: line(3,y,28,y,'cb804c')
+for x,y in [(5,5),(21,12),(12,20)]: line(x,y,x+4,y,'e7a463')
+save('table')
 canvas(16,16);rim(0,0,16,16,wood);rim(0,0,16,12,'ddd6ad');rim(2,2,12,8,'708e94');box(7,0,2,6,cream);save('sink')
 canvas(16,20);pot(8,19);save('pot')
 

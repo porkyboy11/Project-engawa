@@ -1,10 +1,10 @@
 # Project Engawa — prototype action plan
 
-**Baseline:** 2026-12-31 · Draft 0.3 · Milestone 1 movement sandbox in progress; no playable town yet.
+**Baseline:** 2026-12-31 · Draft 0.3 · Milestone 2 kitchen sandbox; no playable town yet.
 
 This is the current prototype brief. The [earlier timber-route idea](design.md) and its experiment concern a possible future medieval fantasy game, not the first playable milestone. Keep them for reference. The working title is **Project Engawa**; the town name is undecided.
 
-**Current work:** Milestone 1 coastal movement prototype. See the [art folder guide](art-and-assets.md) before adding new content. The map is assembled at runtime; movement, doors and cutaways are a first pass, not the final town editor.
+**Current work:** Milestone 2 physical interaction playtest. See the [kitchen walkthrough](../README.md#try-the-kitchen) and [art folder guide](art-and-assets.md). The map is assembled at runtime; movement, doors and cutaways are a first pass, not the final town editor.
 
 ## 1. What we are testing
 
@@ -145,7 +145,8 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 
 ### 2 — The physical world
 
-- [ ] Implement reusable object definitions, hands, equipment, storage, surface slots, context menus, food, cups, taps and liquid transfer.
+- [x] Implement reusable object definitions, hands, equipment, storage, surface slots, context menus, food, cups, taps and liquid transfer.
+- **First pass:** `PhysicalWorld` rechecks item identity, possession, reach and available slots on each immediate action. One free hand operates a tap or cupboard. Both hands may be occupied while drinking or pouring. Water is measured in integer millilitres. No automatic temporary placement, ground drops, nested containers, timed actions or dialogue queue yet. Worn items appear in the HUD. Actual hunger and thirst are part of Milestone 3.
 - **Pass:** take a cup, fill it, drink, pour and put it down. Verify remaining volume and identity. A person with both hands occupied can complete a hand-free or valid one-handed task without losing possessions; full surfaces fail gracefully. No third held object, duplication or unexplained loss.
 
 ### 3 — First autonomous resident

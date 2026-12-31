@@ -12,7 +12,7 @@ public partial class MovementSandbox : Node2D
     [ExportGroup("Movement")]
     [Export(PropertyHint.Range, "1,8,0.25")] public double WalkingSpeed { get; set; } = 4;
 
-    private const int TileSize = 32;
+    internal const int TileSize = 32;
     private static readonly Vector2 Bounds = new(CoastalMap.Width * TileSize, CoastalMap.Height * TileSize);
     private readonly SimulationClock clock = new(initialTicks: 8 * 60 * SimulationClock.DefaultTicksPerGameMinute);
     private readonly List<(House House, Sprite2D Roof)> roofs = [];
@@ -27,22 +27,36 @@ public partial class MovementSandbox : Node2D
     private GridPosition? threshold;
     private bool observing, waitForRelease;
     private CharacterSprite character = null!;
+    private InteractionHud interactions = null!;
+    private PhysicalWorld world = null!;
+    private Person traveller = null!;
 
     public override void _Ready()
     {
         var content = WorldContentJson.Read(Godot.FileAccess.GetFileAsString("res://content/generated/world.json"));
         var map = new CoastalMap(content);
         walker = new(CoastalMap.Spawn, map.CanEnter, WalkingSpeed);
+        traveller = new("traveller", walker);
+        world = new(map, content.Supplies ?? new([], [], []));
         BuildWorld(map);
         AddChild(camera);
         AddChild(hud);
+        interactions = new(this, hud, world, traveller, clock);
         BuildHud();
         UpdateView();
         camera.ResetSmoothing();
-        GD.Print("Project Engawa Milestone 1 sandbox loaded");
+        GD.Print("Project Engawa Milestone 2 sandbox loaded");
     }
 
     private static Vector2 Centre(double x, double y) => new((float)(x + .5) * TileSize, (float)(y + .5) * TileSize);
+
+    private GridPosition? DoorInReach()
+    {
+        foreach (var (house, _) in roofs)
+            if (walker.Tile.X == house.Door.X && Math.Abs(walker.Tile.Y - house.Door.Y) == 1)
+                return house.Door;
+        return null;
+    }
 
     private Sprite2D Sprite(string art, Vector2 topLeft, int depth)
     {
@@ -96,6 +110,7 @@ public partial class MovementSandbox : Node2D
             else walker.Advance(delta, dx, dy);
         }
         if (!clock.IsPaused) character.Advance(walker, delta);
+        interactions.Update(delta, dx != 0 || dy != 0);
         UpdateView();
     }
 
@@ -132,14 +147,18 @@ public partial class MovementSandbox : Node2D
         pause.Text = clock.IsPaused ? "Play" : "Pause";
         foreach (var (speed, button) in speeds)
             button.Modulate = speed == clock.SpeedMultiplier ? Colors.White : new Color("8fabad");
-        hint.Text = observing
-            ? $"OBSERVING    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
-            : $"{KeySettings.KeyLabel("walk_up")} {KeySettings.KeyLabel("walk_left")} {KeySettings.KeyLabel("walk_down")} {KeySettings.KeyLabel("walk_right")}   Walk     ·     {KeySettings.KeyLabel("observe")}   Observe     ·     Esc   Controls";
+        var target = interactions.Nearby();
+        hint.Text = observing ? $"OBSERVING    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
+            : interactions.IsOpen ? "Click an action   ·   Walk or Esc to close"
+            : DoorInReach() is not null ? $"{KeySettings.KeyLabel("interact")}   Step onto threshold"
+            : target is not null ? $"{KeySettings.KeyLabel("interact")}   {target.Definition.Name}   ·   Click to interact"
+            : $"{KeySettings.KeyLabel("walk_up")} {KeySettings.KeyLabel("walk_left")} {KeySettings.KeyLabel("walk_down")} {KeySettings.KeyLabel("walk_right")}   Walk   ·   {KeySettings.KeyLabel("interact")}   Interact   ·   {KeySettings.KeyLabel("observe")}   Observe   ·   Esc   Controls";
     }
 
     private void Observe(bool enabled)
     {
         observing = enabled;
+        interactions.SetObserving(enabled);
         threshold = null;
         character.Advance(walker, 0);
         waitForRelease = true;
@@ -155,22 +174,35 @@ public partial class MovementSandbox : Node2D
         if (settings.IsOpen) return;
         if (e is InputEventKey { Pressed: true, Echo: false } key)
         {
-            if (key.Keycode == Key.Escape) settings.Toggle();
+            if (key.Keycode == Key.Escape && interactions.IsOpen) interactions.Close();
+            else if (key.Keycode == Key.Escape) settings.Toggle();
             else if (e.IsActionPressed("observe")) Observe(!observing);
             else if (e.IsActionPressed("home_camera")) Observe(false);
             else if (e.IsActionPressed("pause_time")) TogglePause();
+            else if (!observing && !clock.IsPaused && (e.IsActionPressed("left_hand") || e.IsActionPressed("right_hand")))
+            {
+                threshold = null;
+                interactions.ShowHand(e.IsActionPressed("left_hand") ? Hand.Left : Hand.Right);
+            }
             else if (e.IsActionPressed("interact") && !observing && !clock.IsPaused && !AnyMovementHeld())
             {
-                // Step across an adjacent threshold; doors also open automatically when walking.
-                foreach (var (house, _) in roofs)
-                    if (walker.Tile.X == house.Door.X && Math.Abs(walker.Tile.Y - house.Door.Y) == 1)
-                        threshold = house.Door;
+                if (interactions.IsOpen) { interactions.Close(); return; }
+                var door = DoorInReach();
+                if (door is null) interactions.Interact(interactions.Nearby());
+                else if (world.HasFreeHand(traveller)) threshold = door;
+                else interactions.Notify(new(false, "Free a hand to use the doorway assist."));
             }
             else foreach (var speed in speeds.Keys)
                 if (e.IsActionPressed($"speed_{speed}")) clock.SetSpeed(speed);
         }
         if (e is InputEventMouseButton { Pressed: true } mouse)
         {
+            if (mouse.ButtonIndex is MouseButton.Left or MouseButton.Right && !clock.IsPaused && !observing)
+            {
+                threshold = null;
+                interactions.ClickWorld(GetCanvasTransform().AffineInverse() * mouse.Position);
+                return;
+            }
             var step = mouse.ButtonIndex switch { MouseButton.WheelUp => .25f, MouseButton.WheelDown => -.25f, _ => 0f };
             camera.Zoom = Vector2.One * Math.Clamp(camera.Zoom.X + step, .75f, 2f);
         }
@@ -178,7 +210,7 @@ public partial class MovementSandbox : Node2D
             camera.Position -= motion.Relative / camera.Zoom.X;
     }
 
-    private static PanelContainer Panel(float x, float y)
+    internal static PanelContainer Panel(float x, float y)
     {
         var style = new StyleBoxFlat { BgColor = new("132835ee"), ContentMarginLeft = 12, ContentMarginRight = 12,
             ContentMarginTop = 6, ContentMarginBottom = 6, BorderColor = new("729b90") };
@@ -220,6 +252,7 @@ public partial class MovementSandbox : Node2D
             shade.Visible = settings.IsOpen;
             threshold = null;
             clock.SetPaused(PauseReason.Menu, settings.IsOpen);
+            if (!settings.IsOpen) interactions.RefreshBindings();
             waitForRelease = true;
         };
     }

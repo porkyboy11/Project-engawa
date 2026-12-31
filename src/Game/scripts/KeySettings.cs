@@ -29,6 +29,15 @@ public partial class KeySettings : PanelContainer
         new("speed_4", Key.Key3, "Speed x4"),
         new("speed_8", Key.Key4, "Speed x8"),
         new("interact", Key.E, "Interact"),
+        new("left_hand", Key.Q, "Left hand"),
+        new("right_hand", Key.R, "Right hand"),
+    ];
+
+    // Fallbacks for saves that predate a new action whose default is already in use.
+    private static readonly Key[] SpareDefaultKeys =
+    [
+        Key.F, Key.G, Key.C, Key.V, Key.Z, Key.X, Key.T, Key.Y, Key.B, Key.H,
+        Key.I, Key.J, Key.K, Key.L, Key.M, Key.N, Key.P, Key.U,
     ];
 
     private static readonly Dictionary<string, BindingDefinition> DefinitionsByAction =
@@ -36,12 +45,12 @@ public partial class KeySettings : PanelContainer
 
     private static readonly string[] LeftColumnActions =
     [
-        "walk_up", "walk_down", "walk_left", "walk_right", "interact", "observe",
+        "walk_up", "walk_down", "walk_left", "walk_right", "interact", "left_hand", "right_hand",
     ];
 
     private static readonly string[] RightColumnActions =
     [
-        "home_camera", "pause_time", "speed_1", "speed_2", "speed_4", "speed_8",
+        "home_camera", "observe", "pause_time", "speed_1", "speed_2", "speed_4", "speed_8",
     ];
 
     // Initialised from disk so HUD KeyLabel() calls are correct even before _Ready runs.
@@ -434,6 +443,11 @@ public partial class KeySettings : PanelContainer
         var seen = new HashSet<Key>();
         foreach (var definition in Definitions)
         {
+            if (!config.HasSectionKey(SaveSection, definition.Action))
+            {
+                continue;
+            }
+
             var raw = config.GetValue(SaveSection, definition.Action, Variant.From((long)definition.DefaultKey));
             if (raw.VariantType != Variant.Type.Int)
             {
@@ -451,10 +465,30 @@ public partial class KeySettings : PanelContainer
 
         foreach (var definition in Definitions)
         {
-            loaded[definition.Action] = saved[definition.Action];
+            loaded[definition.Action] = saved.TryGetValue(definition.Action, out var key)
+                ? key
+                : AllocateUnusedDefaultKey(definition.DefaultKey, seen);
         }
 
         return loaded;
+    }
+
+    private static Key AllocateUnusedDefaultKey(Key preferred, HashSet<Key> used)
+    {
+        if (IsBindableKey(preferred) && used.Add(preferred))
+        {
+            return preferred;
+        }
+
+        foreach (var candidate in SpareDefaultKeys)
+        {
+            if (used.Add(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        return Key.None;
     }
 
     private static void ReloadBindings()
