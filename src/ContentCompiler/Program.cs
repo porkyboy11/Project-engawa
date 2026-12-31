@@ -11,7 +11,8 @@ var outputPath = args.Length > 1
 var authored = File.ReadAllText(inputPath);
 var document = WorldContentJson.Read(authored);
 Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
-File.WriteAllText(outputPath, WorldContentJson.Write(document));
+// The tracked content must be identical on Windows and on Unix checkouts.
+File.WriteAllText(outputPath, WorldContentJson.Write(document).ReplaceLineEndings("\n") + "\n");
 Console.WriteLine($"Validated and generated {document.Rooms.Count} room(s) from {inputPath} to {outputPath}.");
 
 static string FindRepositoryRoot()
