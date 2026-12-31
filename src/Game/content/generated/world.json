@@ -10,14 +10,112 @@
           "id": "kitchen_sink",
           "position": {
             "x": 5,
-            "y": 2
+            "y": 0
           },
           "interactionPoint": {
-            "x": 4,
-            "y": 2
+            "x": 5,
+            "y": 1
           },
           "width": 1,
           "height": 1
+        },
+        {
+          "id": "bed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "interactionPoint": {
+            "x": 2,
+            "y": 1
+          },
+          "width": 2,
+          "height": 3
+        },
+        {
+          "id": "table",
+          "position": {
+            "x": 4,
+            "y": 3
+          },
+          "interactionPoint": {
+            "x": 3,
+            "y": 3
+          },
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "pot",
+          "position": {
+            "x": 7,
+            "y": 0
+          },
+          "interactionPoint": {
+            "x": 7,
+            "y": 1
+          },
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "id": "next_door",
+      "width": 8,
+      "height": 6,
+      "objects": [
+        {
+          "id": "bed",
+          "position": {
+            "x": 6,
+            "y": 0
+          },
+          "interactionPoint": {
+            "x": 5,
+            "y": 1
+          },
+          "width": 2,
+          "height": 3
+        },
+        {
+          "id": "kitchen_sink",
+          "position": {
+            "x": 1,
+            "y": 0
+          },
+          "interactionPoint": {
+            "x": 1,
+            "y": 1
+          },
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "pot",
+          "position": {
+            "x": 0,
+            "y": 4
+          },
+          "interactionPoint": {
+            "x": 1,
+            "y": 4
+          },
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "table",
+          "position": {
+            "x": 1,
+            "y": 2
+          },
+          "interactionPoint": {
+            "x": 3,
+            "y": 2
+          },
+          "width": 2,
+          "height": 2
         }
       ]
     }

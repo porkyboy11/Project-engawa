@@ -5,18 +5,20 @@ namespace ProjectEngawa.Game.IntegrationTests;
 public sealed class GodotProjectTests
 {
     [Fact]
-    public void ClientProjectDeclaresHealthCheckScene()
+    public void ClientProjectDeclaresMovementScene()
     {
         var root = FindRepositoryRoot();
         var project = File.ReadAllText(Path.Combine(root, "src", "Game", "project.godot"));
 
-        Assert.Contains("run/main_scene=\"res://scenes/health_check.tscn\"", project);
-        Assert.True(File.Exists(Path.Combine(root, "src", "Game", "scenes", "health_check.tscn")));
+        Assert.Contains("run/main_scene=\"res://scenes/movement_sandbox.tscn\"", project);
+        Assert.True(File.Exists(Path.Combine(root, "src", "Game", "scenes", "movement_sandbox.tscn")));
         Assert.True(File.Exists(Path.Combine(root, "src", "Game", "content", "generated", "world.json")));
     }
 
-    [Fact]
-    public void GodotHeadlessHealthCheckLaunchesWhenInstalled()
+    [Theory]
+    [InlineData("health check passed", "res://scenes/health_check.tscn")]
+    [InlineData("Engawa route passed", "--script")]
+    public async Task GodotSceneSmokeTest(string expected, string mode)
     {
         var root = FindRepositoryRoot();
         var godot = FindGodot();
@@ -27,23 +29,30 @@ public sealed class GodotProjectTests
             return;
         }
 
-        using var process = Process.Start(new ProcessStartInfo
+        var info = new ProcessStartInfo
         {
             FileName = godot,
             WorkingDirectory = root,
             UseShellExecute = false,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            ArgumentList = { "--headless", "--path", Path.Combine(root, "src", "Game"), "--quit-after", "120" }
-        });
+            ArgumentList = { "--headless", "--path", Path.Combine(root, "src", "Game"), "--fixed-fps", "20", "--quit-after", "500", mode }
+        };
+        if (mode == "--script")
+        {
+            info.ArgumentList.Add(Path.Combine(root, "tests", "Game.IntegrationTests", "route.gd"));
+            info.ArgumentList.Add("--");
+            info.ArgumentList.Add("--check-bindings");
+        }
+        using var process = Process.Start(info);
         Assert.NotNull(process);
-        var stdout = process.StandardOutput.ReadToEnd();
-        var stderr = process.StandardError.ReadToEnd();
-        process.WaitForExit(30_000);
-
-        Assert.True(process.HasExited, $"Godot did not exit. stderr: {stderr}");
-        Assert.Equal(0, process.ExitCode);
-        Assert.Contains("health check passed", stdout, StringComparison.OrdinalIgnoreCase);
+        var output = process.StandardOutput.ReadToEndAsync();
+        var errors = process.StandardError.ReadToEndAsync();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        try { await process.WaitForExitAsync(timeout.Token); }
+        catch (OperationCanceledException) { process.Kill(true); throw; }
+        var log = await output + "\n" + await errors;
+        Assert.True(process.ExitCode == 0 && !log.Contains("ERROR:") && log.Contains(expected), log);
     }
 
     private static string FindRepositoryRoot()

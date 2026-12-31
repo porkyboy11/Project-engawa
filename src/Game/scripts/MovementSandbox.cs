@@ -1,0 +1,203 @@
+using Godot;
+using ProjectEngawa.Simulation;
+
+namespace ProjectEngawa.Game;
+
+public partial class MovementSandbox : Node2D
+{
+    private const int TileSize = 32;
+    private static readonly Vector2 Bounds = new(CoastalMap.Width * TileSize, CoastalMap.Height * TileSize);
+    private readonly SimulationClock clock = new(initialTicks: 8 * 60 * SimulationClock.DefaultTicksPerGameMinute);
+    private readonly List<(House House, Sprite2D Roof)> roofs = [];
+    private readonly Camera2D camera = new() { Name = "Camera", PositionSmoothingEnabled = true, PositionSmoothingSpeed = 10, Zoom = Vector2.One * .75f };
+    private readonly KeySettings settings = new();
+    private readonly CanvasLayer hud = new();
+    private readonly Label time = new(), hint = new();
+    private readonly Dictionary<int, Button> speeds = [];
+    private Button pause = null!;
+    private Sprite2D player = null!;
+    private TileWalker walker = null!;
+    private bool observing, waitForRelease;
+    private double walkPhase;
+
+    public override void _Ready()
+    {
+        var content = WorldContentJson.Read(Godot.FileAccess.GetFileAsString("res://content/generated/world.json"));
+        var map = new CoastalMap(content);
+        walker = new(CoastalMap.Spawn, map.CanEnter);
+        BuildWorld(map);
+        AddChild(camera);
+        AddChild(hud);
+        BuildHud();
+        UpdateView();
+        camera.ResetSmoothing();
+        GD.Print("Project Engawa Milestone 1 sandbox loaded");
+    }
+
+    private static Vector2 Centre(double x, double y) => new((float)(x + .5) * TileSize, (float)(y + .5) * TileSize);
+
+    private Sprite2D Sprite(string art, Vector2 topLeft, int depth)
+    {
+        var sprite = new Sprite2D
+        {
+            Texture = GD.Load<Texture2D>($"res://assets/original/seaside/{art}.png"),
+            Position = topLeft, Scale = Vector2.One * 2, Centered = false, ZIndex = depth
+        };
+        AddChild(sprite);
+        return sprite;
+    }
+
+    private void BuildWorld(CoastalMap map)
+    {
+        Sprite("coast", Vector2.Zero, -5);
+        foreach (var house in map.Houses)
+        {
+            var top = new Vector2(house.Origin.X, house.Origin.Y) * TileSize;
+            Sprite("inside", top, -3);
+            foreach (var item in house.Room.Objects.OfType<InteractiveObjectDefinition>())
+            {
+                var at = house.World(item.Position);
+                var prop = Sprite(item.Id == "kitchen_sink" ? "sink" : item.Id, Vector2.Zero, -2);
+                prop.Position = new Vector2(at.X, at.Y + item.Height) * TileSize - Vector2.Down * prop.Texture.GetHeight() * 2;
+            }
+            var facade = house == map.Houses[0] ? "cottage" : "neighbour";
+            var roof = Sprite(facade, top - new Vector2(16, 32), (house.Door.Y + 1) * TileSize);
+            roof.Name = facade;
+            roofs.Add((house, roof));
+        }
+        foreach (var tree in map.Trees)
+            Sprite("tree", Centre(tree.X, tree.Y) - new Vector2(56, 124), tree.Y * TileSize + 16);
+        player = Sprite("traveller", Vector2.Zero, 0);
+        player.Centered = true;
+        player.Name = "Traveller";
+    }
+
+    public override void _Process(double delta)
+    {
+        var dx = Axis("walk_left", "walk_right");
+        var dy = Axis("walk_up", "walk_down");
+        if (!AnyMovementHeld() && !settings.IsOpen) waitForRelease = false;
+        clock.AdvanceRealSeconds(delta);
+        if (observing && !settings.IsOpen)
+            camera.Position += new Vector2(dx, dy).Normalized() * (float)delta * 430 / camera.Zoom.X;
+        else if (!clock.IsPaused && !observing && !waitForRelease)
+        {
+            // Keep player controls comfortable even while fast-forwarding the calendar.
+            walker.Advance(delta, dx, dy);
+            if (dx != 0) player.FlipH = dx < 0;
+            walkPhase = walker.Moving ? walkPhase + delta * 22 : 0;
+        }
+        UpdateView();
+    }
+
+    private static bool AnyMovementHeld() => Input.IsActionPressed("walk_left") || Input.IsActionPressed("walk_right") ||
+        Input.IsActionPressed("walk_up") || Input.IsActionPressed("walk_down");
+    private static int Axis(string minus, string plus) => (Input.IsActionPressed(plus) ? 1 : 0) - (Input.IsActionPressed(minus) ? 1 : 0);
+
+    private void UpdateView()
+    {
+        var feet = Centre(walker.X, walker.Y);
+        player.Position = (feet - new Vector2(0, 16 + (float)Math.Abs(Math.Sin(walkPhase)) * 3)).Round();
+        player.ZIndex = (int)feet.Y;
+        if (!observing) camera.Position = feet;
+        var half = GetViewportRect().Size / (2 * camera.Zoom.X);
+        camera.Position = camera.Position.Clamp(half, Bounds - half);
+        foreach (var (house, roof) in roofs)
+            roof.Visible = !observing && !house.Contains(walker.Tile) && !house.Contains(walker.Target);
+
+        var t = clock.Current;
+        time.Text = $"DAY {t.TotalGameMinutes / 1440 + 1}    {t.Hour:00}:{t.Minute:00}";
+        pause.Text = clock.IsPaused ? "Play" : "Pause";
+        foreach (var (speed, button) in speeds)
+            button.Modulate = speed == clock.SpeedMultiplier ? Colors.White : new Color("8fabad");
+        hint.Text = observing
+            ? $"OBSERVING    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
+            : $"{KeySettings.KeyLabel("walk_up")} {KeySettings.KeyLabel("walk_left")} {KeySettings.KeyLabel("walk_down")} {KeySettings.KeyLabel("walk_right")}   Walk     ·     {KeySettings.KeyLabel("observe")}   Observe     ·     Esc   Controls";
+    }
+
+    private void Observe(bool enabled)
+    {
+        observing = enabled;
+        walker.Stop();
+        walkPhase = 0;
+        waitForRelease = true;
+        camera.PositionSmoothingEnabled = !enabled;
+        UpdateView();
+        camera.ResetSmoothing();
+    }
+
+    private void TogglePause() => clock.SetPaused(PauseReason.Manual, !clock.PauseReasons.Contains(PauseReason.Manual));
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (settings.IsOpen) return;
+        if (e is InputEventKey { Pressed: true, Echo: false } key)
+        {
+            if (key.Keycode == Key.Escape) settings.Toggle();
+            else if (e.IsActionPressed("observe")) Observe(!observing);
+            else if (e.IsActionPressed("home_camera")) Observe(false);
+            else if (e.IsActionPressed("pause_time")) TogglePause();
+            else if (e.IsActionPressed("interact") && !observing && !clock.IsPaused && !walker.Moving)
+            {
+                // Step across an adjacent threshold; doors also open automatically when walking.
+                foreach (var (house, _) in roofs)
+                    if (walker.Tile.X == house.Door.X && Math.Abs(walker.Tile.Y - house.Door.Y) == 1)
+                        walker.Advance(.001, 0, house.Door.Y - walker.Tile.Y);
+            }
+            else foreach (var speed in speeds.Keys)
+                if (e.IsActionPressed($"speed_{speed}")) clock.SetSpeed(speed);
+        }
+        if (e is InputEventMouseButton { Pressed: true } mouse)
+        {
+            var step = mouse.ButtonIndex switch { MouseButton.WheelUp => .25f, MouseButton.WheelDown => -.25f, _ => 0f };
+            camera.Zoom = Vector2.One * Math.Clamp(camera.Zoom.X + step, .75f, 2f);
+        }
+        if (observing && e is InputEventMouseMotion motion && motion.ButtonMask.HasFlag(MouseButtonMask.Middle))
+            camera.Position -= motion.Relative / camera.Zoom.X;
+    }
+
+    private static PanelContainer Panel(float x, float y)
+    {
+        var style = new StyleBoxFlat { BgColor = new("132835ee"), ContentMarginLeft = 12, ContentMarginRight = 12,
+            ContentMarginTop = 6, ContentMarginBottom = 6, BorderColor = new("729b90") };
+        style.SetCornerRadiusAll(8);
+        style.SetBorderWidthAll(1);
+        var panel = new PanelContainer { Position = new(x, y) };
+        panel.AddThemeStyleboxOverride("panel", style);
+        return panel;
+    }
+
+    private void BuildHud()
+    {
+        var bar = Panel(16, 16);
+        var row = new HBoxContainer();
+        hud.AddChild(bar);
+        bar.AddChild(row);
+        time.AddThemeColorOverride("font_color", new Color("ffdf99"));
+        time.Name = "Clock";
+        row.AddChild(time);
+        Button AddButton(string text, Action click)
+        {
+            var button = new Button { Text = text, Flat = true, FocusMode = Control.FocusModeEnum.None,
+                MouseDefaultCursorShape = Control.CursorShape.PointingHand };
+            button.Pressed += click;
+            row.AddChild(button);
+            return button;
+        }
+        pause = AddButton("Pause", TogglePause);
+        foreach (var speed in new[] { 1, 2, 4, 8 }) speeds[speed] = AddButton($"{speed}×", () => clock.SetSpeed(speed));
+        var help = Panel(16, 487);
+        hint.AddThemeFontSizeOverride("font_size", 14);
+        hud.AddChild(help);
+        help.AddChild(hint);
+        var shade = new ColorRect { Color = new Color("111b2988"), Size = new Vector2(960, 540), Visible = false };
+        hud.AddChild(shade);
+        hud.AddChild(settings);
+        settings.VisibilityChanged += () =>
+        {
+            shade.Visible = settings.IsOpen;
+            clock.SetPaused(PauseReason.Menu, settings.IsOpen);
+            waitForRelease = true;
+        };
+    }
+}

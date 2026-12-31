@@ -60,6 +60,17 @@ public sealed class WorldContentValidatorTests
     }
 
     [Fact]
+    public void LaterFurnitureCannotBlockAnEarlierInteractionPoint()
+    {
+        var room = new RoomDefinition("kitchen", 8, 6, [
+            new InteractiveObjectDefinition("sink", new(2, 2), new(2, 3)),
+            new InteractiveObjectDefinition("pot", new(2, 3), new(2, 4))
+        ]);
+
+        Assert.Contains(room.Validate(), error => error.Contains("'sink' interaction point overlaps 'pot'"));
+    }
+
+    [Fact]
     public void NullRoomOrObjectProducesUsefulValidationFailure()
     {
         Assert.Throws<ArgumentNullException>(() => WorldContentValidator.ThrowIfInvalid(null));

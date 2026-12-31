@@ -68,6 +68,10 @@ public sealed record RoomDefinition(
                 {
                     errors.Add($"Object '{item.Id}' interaction point overlaps '{other.Id}'.");
                 }
+                if (IsInside(other.InteractionPoint, item))
+                {
+                    errors.Add($"Object '{other.Id}' interaction point overlaps '{item.Id}'.");
+                }
             }
         }
 

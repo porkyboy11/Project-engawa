@@ -1,10 +1,10 @@
 # Project Engawa — prototype action plan
 
-**Baseline:** 2026-12-31 · Draft 0.2 · Milestone 0 complete; no playable town yet.
+**Baseline:** 2026-12-31 · Draft 0.3 · Milestone 1 movement sandbox in progress; no playable town yet.
 
 This is the current prototype brief. The [earlier timber-route idea](design.md) and its experiment concern a possible future medieval fantasy game, not the first playable milestone. Keep them for reference. The working title is **Project Engawa**; the town name is undecided.
 
-**Next decision:** Milestone 0 is now the active foundation task. This plan is still the authority for scope; the first implementation commit must not silently turn later milestones into requirements.
+**Current work:** Milestone 1 coastal movement prototype. See the [art folder guide](art-and-assets.md) before adding new content. The map is assembled at runtime; movement, doors and cutaways are a first pass, not the final town editor.
 
 ## 1. What we are testing
 

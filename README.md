@@ -2,24 +2,22 @@
 
 Project Engawa is a small technical prototype for a living contemporary Japanese coastal town. You inherit a cottage by the beach and live alongside twenty residents whose needs, commitments, possessions, knowledge and relationships continue without you.
 
-**Status:** Milestone 0 complete; Milestone 1 has not started. No town or playable simulation exists yet. Read [the prototype action plan](docs/Project-Engawa.md) for scope, decisions and acceptance checks. The earlier medieval-fantasy design and timber experiment remain in [the design brief](docs/design.md).
+**Status:** Milestone 1 coastal walking prototype. Two cottages, one road and a beach; no residents or item interaction yet. Read the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
 
 ## Local setup
 
-Use Godot 4.8 stable .NET, .NET SDK 10 and Git. Import `src/Game` as the Godot project; the repository root is the .NET solution and documentation root. The project is intentionally still a foundation: it has a headless runner and a health-check scene, not a finished game.
+Use Godot 4.8 stable .NET, .NET SDK 10 and Git. Import `src/Game/project.godot`, build and press **F5**. The map is assembled at runtime; an empty 2D editor view is expected.
 
-From the repository root, run the core tests and runner:
+From the repository root, build, import, test and launch:
 
 ```powershell
-dotnet test ProjectEngawa.sln
-dotnet run --project src/ContentCompiler/ContentCompiler.csproj
-dotnet run --project src/SimulationRunner/SimulationRunner.csproj
 pwsh -File tools/verify-foundation.ps1
+pwsh -File tools/run-godot.ps1
 ```
 
-To launch the Godot health-check scene directly, run `pwsh -File tools/run-godot.ps1`. The script finds Godot through `ENGAWA_GODOT_PATH`, PATH, or the default installation path. You can also use the Godot .NET editor and import `src/Game`.
+The launcher looks for `ENGAWA_GODOT_PATH`, PATH or the default Windows installation. The verification script also runs the content compiler and standalone runner. The old health check remains a separate scene.
 
-The health-check is deliberately not gameplay. It proves the Godot client can load the standalone Simulation core and generated room content.
+Walk north with **W** through the blue cottage entrance. Walk south past the fence to the beach. The red cottage is east along the road. **O** toggles observation (WASD or middle drag to pan, wheel to zoom); **Home** returns to your character. **Space** pauses; **1–4** change the calendar speed without speeding up walking. **Esc** opens key settings. Bindings save locally. Doors are automatic thresholds, not lockable objects.
 
 ## Working conventions
 
