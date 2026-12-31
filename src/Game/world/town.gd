@@ -10,7 +10,12 @@ const GROUND := "GPSWRD"
 const GARDEN := "TFBL"
 const INVALID_BOUNDS := Rect2i(0, -1, 0, -1)
 const TERRAIN := preload("res://assets/original/seaside/terrain.png")
+const WILDS := preload("res://assets/original/locales/wilds.png")
+const GROVE := preload("res://assets/original/locales/grove.png")
 const PLANTS := preload("res://assets/original/seaside/garden.png")
+const HARBOUR_COTTAGE := preload("res://assets/original/locales/cottage_harbour.png")
+const CEDAR_COTTAGE := preload("res://assets/original/locales/cottage_cedar.png")
+const GARDEN_VARIANTS := {0: [0, 2, 4, 1], 2: [25, 26, 27, 14], 3: [10, 18, 28, 29]}
 const FENCE_SIDES := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 const CORNERS := [Vector2i(-1, -1), Vector2i.UP, Vector2i.LEFT, Vector2i.ZERO]
 
@@ -51,8 +56,8 @@ func _ready() -> void:
 	var atlas := TileSetAtlasSource.new()
 	atlas.texture = TERRAIN
 	atlas.texture_region_size = Vector2i(16, 16)
-	for row in 9:
-		for column in (16 if row in [5, 6, 7] else 6):
+	for row in 13:
+		for column in (16 if row in [5, 6, 7] or row >= 9 else 6):
 			atlas.create_tile(Vector2i(column, row))
 	var palette := TileSet.new()
 	palette.tile_size = Vector2i(16, 16)
@@ -84,7 +89,7 @@ func house_texture(room_id: String) -> Texture2D:
 	for child in cottages():
 		if child.has_method("facade_texture") and child.resolved_room_id() == room_id:
 			return child.facade_texture()
-	return null
+	return CEDAR_COTTAGE if room_id == "next_door" else HARBOUR_COTTAGE
 
 ## Terrain has no sand overlay row. Derive masked sand patches from the base
 ## sand tiles so painted extensions can end cleanly against empty canvas.
@@ -232,6 +237,9 @@ func _transition(p: Vector2i) -> void:
 				_tiles[i + 1].erase_cell(p)
 			else:
 				var tile := Vector2i(mask, i + 5) if mask != 15 else Vector2i([0, 1, 3][i], variant)
+				if i == 0 and mask == 15:
+					var index := posmod(p.y, 8) * 8 + posmod(p.x, 8)
+					tile = Vector2i(index % 16, 9 + (index >> 4))
 				_tiles[i + 1].set_cell(p, 0, tile)
 		return
 	# A corner of this dual-grid cell is void. Leave the base clear and draw
@@ -279,7 +287,6 @@ func _garden(p: Vector2i) -> void:
 		_plants[p] = _sprite(PLANTS)
 	var sprite: Sprite2D = _plants[p]
 	sprite.region_enabled = true
-	var tile := Vector2i(_variant(p, 4), [0, 3, 1, 2][kind])
 	if kind == 1:
 		# Fence atlas: left/right select the column, up/down select the row.
 		var mask := 0
@@ -287,8 +294,17 @@ func _garden(p: Vector2i) -> void:
 			var next: Vector2i = p + FENCE_SIDES[i]
 			if $Garden.get_cell_atlas_coords(next).x == 1:
 				mask |= 1 << i
-		tile = Vector2i(mask & 3, 3 + (mask >> 2))
-	sprite.region_rect = Rect2(tile * Vector2i(64, 80), Vector2i(64, 80))
+		var tile := Vector2i(mask & 3, 3 + (mask >> 2))
+		sprite.texture = PLANTS
+		sprite.region_rect = Rect2(tile * Vector2i(64, 80), Vector2i(64, 80))
+		sprite.offset = Vector2.ZERO
+	else:
+		var choices: Array = GARDEN_VARIANTS[kind]
+		var index: int = choices[_variant(p, choices.size())]
+		sprite.texture = WILDS if kind == 0 else GROVE
+		sprite.region_rect = Rect2(Vector2i(index % 5, index / 5) * Vector2i(192, 176), Vector2i(192, 176))
+		# Keep the old garden origin for depth sorting and editor rebasing.
+		sprite.offset = Vector2(-64, -88)
 	var foot := p * CELL + Vector2i(16, 16)
 	sprite.position = Vector2(foot - Vector2i(64, 144)) + Vector2(_visual_shift * CELL)
 	# Depth follows the normalized map, so negative editor rows stay above ground.
@@ -307,6 +323,12 @@ func _place_layers() -> void:
 	for i in _tiles.size():
 		# SandPatch (6) shares the half-cell grid of the four transition layers.
 		_tiles[i].position = (Vector2(-16, -16) if i < 4 or i == 6 else Vector2.ZERO) + offset
+	var art := get_node_or_null("LocaleArt") as Node2D
+	if art != null:
+		art.position = offset
+		for layer in art.get_children():
+			if layer.has_method("set_depth_offset"):
+				layer.set_depth_offset(-_bounds.position.y * CELL)
 
 func _mark_ground_change(p: Vector2i, dirty: Dictionary, paving: Dictionary) -> void:
 	for offset in CORNERS:
@@ -389,7 +411,7 @@ func _refresh() -> void:
 				_mark_ground_change(p, dirty, paving)
 	_previous = current
 	_last_bounds = rect
-	# Keeps generated layers and ornaments aligned, including their depth offset
+	# Keeps generated layers and locale art aligned, including their depth offset
 	# when negative paint moves the top of the canvas.
 	_place_layers()
 	if rebuilt:

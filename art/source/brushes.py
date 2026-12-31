@@ -9,8 +9,15 @@ ground = tiles.crop((0, 0, 96, 16))
 ground.alpha_composite(tiles.crop((16, 128, 32, 144)), (64, 0))
 ground.resize((192, 32), Image.Resampling.NEAREST).save(assets / 'ground_brushes.png')
 garden = Image.new('RGBA', (128, 32))
-for i, row in enumerate([0, 3, 1, 2]):
-    sprite = plants.crop((0, row * 80, 64, row * 80 + 80))
+locales = assets.parent / 'locales'
+wilds = Image.open(locales / 'wilds.png')
+grove = Image.open(locales / 'grove.png')
+for i, sprite in enumerate([
+    wilds.crop((0, 0, 192, 176)),
+    plants.crop((0, 240, 64, 320)),
+    grove.crop((768, 352, 960, 528)),
+    grove.crop((576, 528, 768, 704)),
+]):
     sprite = sprite.crop(sprite.getbbox())
     scale = 32 / max(sprite.size)
     icon = sprite.resize(tuple(round(x * scale) for x in sprite.size), Image.Resampling.NEAREST)

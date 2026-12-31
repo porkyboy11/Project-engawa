@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://world/town.gd" id="1_io4nf"]
 [ext_resource type="Texture2D" path="res://assets/original/seaside/ground_brushes.png" id="2_ht8y1"]
 [ext_resource type="Texture2D" path="res://assets/original/seaside/garden_brushes.png" id="3_4u7cj"]
+[ext_resource type="TileSet" path="res://world/art/locale_surfaces.tres" id="4_surfaces"]
+[ext_resource type="TileSet" path="res://world/art/locale_scenery.tres" id="5_scenery"]
+[ext_resource type="Script" path="res://world/art/locale_scenery.gd" id="6_scenery"]
+
 [ext_resource type="PackedScene" path="res://world/cottage.tscn" id="7_home"]
 [ext_resource type="Script" path="res://world/cottage.gd" id="8_furniture"]
 [ext_resource type="Texture2D" path="res://assets/original/seaside/ornament_brushes.png" id="9_brushes"]
@@ -141,3 +145,26 @@ position = Vector2(160, 128)
 script = ExtResource("8_furniture")
 furniture_type = 4
 interaction_offset = Vector2i(0, 2)
+
+[node name="LocaleArt" type="Node2D" parent="."]
+
+[node name="Surfaces" type="TileMapLayer" parent="LocaleArt"]
+z_index = -5
+scale = Vector2(2, 2)
+tile_set = ExtResource("4_surfaces")
+collision_enabled = false
+navigation_enabled = false
+
+[node name="Scenery" type="TileMapLayer" parent="LocaleArt"]
+self_modulate = Color(1, 1, 1, 0)
+tile_set = ExtResource("5_scenery")
+collision_enabled = false
+navigation_enabled = false
+script = ExtResource("6_scenery")
+
+[node name="Details" type="TileMapLayer" parent="LocaleArt"]
+self_modulate = Color(1, 1, 1, 0)
+tile_set = ExtResource("5_scenery")
+collision_enabled = false
+navigation_enabled = false
+script = ExtResource("6_scenery")

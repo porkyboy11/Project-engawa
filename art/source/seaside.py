@@ -1,5 +1,6 @@
 """Original Engawa blockout art. Optional rebuild: python art/source/seaside.py (Pillow)."""
 from pathlib import Path
+from cottage_room import build_room
 import math
 import random
 from PIL import Image, ImageDraw
@@ -124,28 +125,7 @@ for name,shades,wall in [('cottage',('273647','405268','566f7c','809396'),'ecd39
     assert img.getchannel('A').crop((8,74,168,83)).getextrema() == (255,255), f'{name}: translucent eaves'
     save(name)
 
-canvas(160,128)
-rim(0,0,160,128,'784335')
-for y in range(8,125,8):
-    for x in range(1-(y%24),159,32):
-        box(x,y,31,7,pick(['ca8c5c','d59968','ce9160']));box(x,y,31,1,'e4af77')
-for x in (0,150):rim(x,0,10,128,'90593f')
-for x in (0,80):rim(x,121,64 if x==0 else 80,7,wood)
-rim(0,0,160,16,'e9c897');window(49,2,34,11);window(106,2,34,11)
-rim(45,56,55,42,'e8ba77',wood);rim(48,59,49,36,'d98769','fff0ac');rim(51,62,43,30,'c46552','eeab6d')
-for x in (54,86):
-    for y in (65,84):box(x,y,5,5,'f1b879')
-box(63,118,18,8,'e3b174');save('inside')
-canvas(32,48);rim(0,0,32,48,wood);rim(2,3,28,42,cream);rim(5,5,22,10,'fffcdf','dda984');rim(2,16,28,28,'428a89','36606b');box(3,17,26,4,'a3d4be')
-for x in range(6,29,7):box(x,23,1,20,'6ab0a2')
-save('bed')
-canvas(32,32);rim(1,4,30,28,wood);rim(0,0,32,27,'b96843');rim(2,2,28,22,'db9557',wood)
-# Keep the tabletop clear: its contents are individual, movable instances.
-for y in [9,16]: line(3,y,28,y,'cb804c')
-for x,y in [(5,5),(21,12),(12,20)]: line(x,y,x+4,y,'e7a463')
-save('table')
-canvas(16,16);rim(0,0,16,16,wood);rim(0,0,16,12,'ddd6ad');rim(2,2,12,8,'708e94');box(7,0,2,6,cream);save('sink')
-canvas(16,20);pot(8,19);save('pot')
+build_room(out)
 
 canvas(56,68)
 rim(24,37,9,30,wood);box(25,46,2,19,'af784b');line(25,59,14,43,wood)

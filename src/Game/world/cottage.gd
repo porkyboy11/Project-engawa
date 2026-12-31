@@ -60,8 +60,8 @@ const ORIGINALS := {
 	},
 }
 
-const COTTAGE_TEXTURE := preload("res://assets/original/seaside/cottage.png")
-const NEIGHBOUR_TEXTURE := preload("res://assets/original/seaside/neighbour.png")
+const COTTAGE_TEXTURE := preload("res://assets/original/locales/cottage_harbour.png")
+const NEIGHBOUR_TEXTURE := preload("res://assets/original/locales/cottage_cedar.png")
 const INSIDE_TEXTURE := preload("res://assets/original/seaside/inside.png")
 const BED_TEXTURE := preload("res://assets/original/seaside/bed.png")
 const TABLE_TEXTURE := preload("res://assets/original/seaside/table.png")
@@ -79,7 +79,7 @@ const ITEM_ONLY_PROPERTIES := ["furniture_type", "object_id", "interaction_offse
 # --- Root inspector ---------------------------------------------------------
 
 @export_group("Cottage")
-## Choose the blue or red roof, or supply a custom facade.
+## Blue uses the harbour facade; red uses the cedar facade.
 @export_enum("Blue (cottage)", "Red (neighbour)") var roof := ROOF_BLUE
 ## Alternate 176 × 160 facade with a door anchor at (80, 144).
 @export var facade_art: Texture2D

@@ -1,5 +1,6 @@
 """Mio, a child's quilt, the almanac and original garden ornaments. Pillow only."""
 from pathlib import Path
+from cottage_room import bedding
 from PIL import Image, ImageDraw
 from random import Random
 
@@ -24,12 +25,7 @@ for y,row in enumerate(['....kk....kk....','...krhkkkkhrk...','..kkkbhbbbhkkk..'
     for x,c in enumerate(row):
         if c!='.':box(x,y+5,1,1,palette[c])
 save('mio')
-start(32,32);rim(1,1,30,30,'ffc8a1');rim(8,2,16,8,'fff1ce');box(10,7,12,1,'e9b997')
-rim(1,9,30,22,'c85c55');box(2,10,28,3,'ffe4ad');box(3,15,26,14,'df765c')
-for x in (6,15,24):
-    for y in (18,25):
-        oval(x-2,y-1,5,3,'ffd5a3');oval(x-1,y-2,3,5,'ffd5a3');box(x,y,1,1,'ffac42')
-save('futon')
+bedding(futon=True).save(out/'futon.png')
 start(12,12);rim(1,0,10,12,'307584');box(2,9,8,2,'fbd39c');box(2,1,1,8,'234669');box(5,2,4,2,'ffdfa7')
 for i in range(6):box(i+4,6+i//2%2,1,1,'acf1db')
 save('almanac')

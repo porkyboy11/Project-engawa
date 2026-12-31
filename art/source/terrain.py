@@ -6,7 +6,7 @@ Rebuild and verify:
 Writes only:
     src/Game/assets/original/seaside/terrain.png
 
-Atlas layout: 16 columns x 9 rows of 16x16 tiles (256x144, RGBA).
+Atlas layout: 16 columns x 13 rows of 16x16 tiles. Rows 9..12 hold an 8×8 continuous meadow.
 
     rows 0..4   Base tiles, cols 0..5 opaque; cols 6..15 unused/transparent.
                  0 grass, 1 dirt path, 2 sand, 3 water, 4 asphalt, 5 wood decking
@@ -33,10 +33,11 @@ import math
 import random
 
 from PIL import Image
+from groundcover import field
 
 TILE = 16
 COLS = 16
-ROWS = 9
+ROWS = 13
 OUT = Path(__file__).resolve().parents[2] / 'src/Game/assets/original/seaside/terrain.png'
 
 # Material ids, matching the base-tile column order in row 0.
@@ -129,17 +130,6 @@ INK = rgb('2f273b')          # warm plum shadow used under overlays
 COOL_SHADOW = rgb('223444')  # wet / shaded edge under water
 
 # Grass
-G_DEEP = rgb('487649')
-G_SHADOW = rgb('56844f')
-G_DARK = rgb('689556')
-G_BASE = rgb('80a95d')
-G_LIGHT = rgb('8fb665')
-G_HI = rgb('9fc26c')
-G_BLADE = rgb('b3d177')
-G_PALE = rgb('c8df85')
-G_FLOWER_CREAM = rgb('fff4cc')
-G_FLOWER_YELLOW = rgb('ffd76a')
-G_FLOWER_CORAL = rgb('f3a88c')
 G_LIP_DEEP = rgb('446f47')
 G_LIP = rgb('54824d')
 G_LIP_LIGHT = rgb('629053')
@@ -235,56 +225,9 @@ LINE_SHADOW = rgb('2e3045')
 # Base tiles (opaque, seamless on a 16px torus)
 # ---------------------------------------------------------------------------
 
-def add_blossom(tile, x, y, petal, accent):
-    """A 3-pixel blossom speck; tiny enough to stay texture, not a prop."""
-    put(tile, x, y, petal)
-    put(tile, x + 1, y, accent)
-    put(tile, x, y + 1, G_DEEP)
-
-
 def make_grass(variant):
-    rng = random.Random(1103 + variant * 101)
-    noise = periodic_fbm(rng, [(2, 2, 0.14), (4, 4, 0.56), (8, 8, 0.30)])
-    tile = blank_tile()
-    for y in range(TILE):
-        for x in range(TILE):
-            v = noise[y][x]
-            if v < 0.30:
-                c = G_DEEP
-            elif v < 0.46:
-                c = G_DARK
-            elif v < 0.67:
-                c = G_BASE
-            elif v < 0.83:
-                c = G_LIGHT
-            else:
-                c = G_HI
-            tile[y][x] = rgba(mix(c, G_BASE, 0.40))
-
-    # Short blades, wrapped so the tile stays seamless.
-    for i in range(4):
-        x, y = rng.randrange(TILE), rng.randrange(TILE)
-        dx = rng.choice((-1, 1))
-        put(tile, x, y, G_BLADE if i % 2 == 0 else G_HI)
-        put(tile, x + dx, y - 1, G_LIGHT)
-    for i in range(4):
-        x, y = rng.randrange(TILE), rng.randrange(TILE)
-        dx = rng.choice((-1, 1))
-        put(tile, x, y, G_SHADOW)
-        put(tile, x + dx, y + 1, G_DEEP)
-    for _ in range(3):
-        put(tile, rng.randrange(TILE), rng.randrange(TILE), rng.choice((G_BLADE, G_PALE)))
-    for _ in range(3):
-        put(tile, rng.randrange(TILE), rng.randrange(TILE), rng.choice((G_DEEP, G_SHADOW)))
-
-    # Sparse tiny flowers in some alternates; the canonical tile stays plain.
-    if variant == 1:
-        add_blossom(tile, rng.randrange(TILE), rng.randrange(TILE), G_FLOWER_CREAM, G_FLOWER_YELLOW)
-    elif variant == 3:
-        add_blossom(tile, rng.randrange(TILE), rng.randrange(TILE), G_FLOWER_YELLOW, G_FLOWER_CREAM)
-    elif variant == 4:
-        add_blossom(tile, rng.randrange(TILE), rng.randrange(TILE), G_FLOWER_CORAL, G_FLOWER_CREAM)
-    return tile
+    image = field('Fresh grass', TILE, 1103 + variant * 101)
+    return [[image.getpixel((x, y)) for x in range(TILE)] for y in range(TILE)]
 
 
 def make_path(variant):
@@ -872,6 +815,10 @@ def build_atlas():
     # Row 8: road marking overlays in cols 0..5; cols 6..15 stay transparent.
     for col, maker in enumerate(ROAD_MARKERS):
         paste_tile(atlas, maker(), col, 8)
+    meadow = field('Fresh grass')
+    for i in range(64):
+        x, y = i%8*TILE, i//8*TILE
+        atlas.paste(meadow.crop((x, y, x+TILE, y+TILE)), (i%16*TILE, (9+i//16)*TILE))
     return atlas, base
 
 
@@ -1050,6 +997,7 @@ def verify_atlas(path=OUT):
     print('  rows 5..7: grass/path/water overlays, 16 masks each; '
           'mask 0 clear, mask 15 equals base; edge midpoints verified')
     print('  row 8: 6 road marking overlays; cols 6..15 clear')
+    assert atlas.crop((0, 144, 256, 208)).getchannel('A').getextrema() == (255, 255)
     print('verification OK')
 
 

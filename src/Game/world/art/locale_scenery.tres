@@ -1,0 +1,369 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/original/locales/buildings_brushes.png" id="buildings_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/buildings.png" id="buildings_art"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/shrine_brushes.png" id="shrine_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/shrine.png" id="shrine_art"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/waterfront_brushes.png" id="waterfront_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/waterfront.png" id="waterfront_art"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/wilds_brushes.png" id="wilds_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/wilds.png" id="wilds_art"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/farm_brushes.png" id="farm_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/farm.png" id="farm_art"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/street_brushes.png" id="street_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/street.png" id="street_art"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/interior_brushes.png" id="interior_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/interior.png" id="interior_art"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/grove_brushes.png" id="grove_brushes"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/grove.png" id="grove_art"]
+
+[sub_resource type="TileSetAtlasSource" id="buildings"]
+resource_name = "Cottages and town buildings"
+texture = ExtResource("buildings_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("buildings_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Harbour cottage"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Cedar cottage"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Thatched farmhouse"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Plaster cottage"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Snowbound cottage"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Village supermarket"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Izakaya"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Bathhouse"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Workshop"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Plaster storehouse"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Chapel"
+
+[sub_resource type="TileSetAtlasSource" id="shrine"]
+resource_name = "Shrine and graveyard"
+texture = ExtResource("shrine_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("shrine_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Vermilion torii"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Stone torii"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Timber torii"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Worship hall"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Roadside shrine"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Stone lantern"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Paper lantern post"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Temizuya pavilion"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Stone water basin"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Ema rack"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Omikuji rack"
+1:2/0 = 0
+1:2/0/custom_data_0 = "Offering box"
+2:2/0 = 0
+2:2/0/custom_data_0 = "Fox statue, left"
+3:2/0 = 0
+3:2/0/custom_data_0 = "Fox statue, right"
+4:2/0 = 0
+4:2/0/custom_data_0 = "Jizo statue"
+0:3/0 = 0
+0:3/0/custom_data_0 = "Grave marker"
+1:3/0 = 0
+1:3/0/custom_data_0 = "Stone stair"
+
+[sub_resource type="TileSetAtlasSource" id="waterfront"]
+resource_name = "Fishing harbour and beach"
+texture = ExtResource("waterfront_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("waterfront_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Fishing boat"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Rowboat"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Jetty landing"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Fishing net"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Fish crate"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Empty crate"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Float buoys"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Shell scatter"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Driftwood"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Red beach parasol"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Blue beach parasol"
+1:2/0 = 0
+1:2/0/custom_data_0 = "Beach grass"
+
+[sub_resource type="TileSetAtlasSource" id="wilds"]
+resource_name = "Woodland, hillside and stream"
+texture = ExtResource("wilds_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("wilds_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Coastal pine"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Valley pine"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Cherry blossom"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Autumn maple"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Summer oak"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Snow pine"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Bamboo grove"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Snow bamboo"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Mossy boulder"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Hillside outcrop"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Snow rocks"
+1:2/0 = 0
+1:2/0/custom_data_0 = "Stepping stones"
+2:2/0 = 0
+2:2/0/custom_data_0 = "Mossy log"
+3:2/0 = 0
+3:2/0/custom_data_0 = "Cut stump"
+4:2/0 = 0
+4:2/0/custom_data_0 = "Woodland mushrooms"
+0:3/0 = 0
+0:3/0/custom_data_0 = "Leaf litter scatter"
+1:3/0 = 0
+1:3/0/custom_data_0 = "Purple hydrangea"
+2:3/0 = 0
+2:3/0/custom_data_0 = "Blue hydrangea"
+3:3/0 = 0
+3:3/0/custom_data_0 = "River reeds"
+4:3/0 = 0
+4:3/0/custom_data_0 = "Meadow flowers"
+0:4/0 = 0
+0:4/0/custom_data_0 = "Red wildflowers"
+
+[sub_resource type="TileSetAtlasSource" id="farm"]
+resource_name = "Rice terraces and kitchen gardens"
+texture = ExtResource("farm_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("farm_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Rice seedlings"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Green rice"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Ripe rice"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Cabbage patch"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Daikon patch"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Pumpkin patch"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Tomato patch"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Scarecrow"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Harvest bales"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Waterwheel"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Water tub"
+1:2/0 = 0
+1:2/0/custom_data_0 = "Roofed well"
+2:2/0 = 0
+2:2/0/custom_data_0 = "Bamboo fence"
+3:2/0 = 0
+3:2/0/custom_data_0 = "Timber fence"
+4:2/0 = 0
+4:2/0/custom_data_0 = "Low stone wall"
+0:3/0 = 0
+0:3/0/custom_data_0 = "Stream crossing"
+
+[sub_resource type="TileSetAtlasSource" id="street"]
+resource_name = "Market, street and festival"
+texture = ExtResource("street_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("street_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Produce stall"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Fish stall"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Fruit stall"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Tea stall"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Fruit crate"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Produce crate"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Wooden bench"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Stone bench"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Trail signpost"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Sandwich board"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Vending machine"
+1:2/0 = 0
+1:2/0/custom_data_0 = "Post box"
+2:2/0 = 0
+2:2/0/custom_data_0 = "Festival banner"
+3:2/0 = 0
+3:2/0/custom_data_0 = "Lantern string"
+4:2/0 = 0
+4:2/0/custom_data_0 = "Picnic blanket"
+
+[sub_resource type="TileSetAtlasSource" id="interior"]
+resource_name = "Interiors and furnishings"
+texture = ExtResource("interior_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("interior_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Indigo futon"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Rust futon"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Woven rug"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Red cushion"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Indigo cushion"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Round low table"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Square low table"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Low stool"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Pantry shelves"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Shop shelves"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Empty bookcase"
+1:2/0 = 0
+1:2/0/custom_data_0 = "Kitchen sink"
+2:2/0 = 0
+2:2/0/custom_data_0 = "Two-ring stove"
+3:2/0 = 0
+3:2/0/custom_data_0 = "Kitchen counter"
+4:2/0 = 0
+4:2/0/custom_data_0 = "Tea set"
+0:3/0 = 0
+0:3/0/custom_data_0 = "Sake set"
+1:3/0 = 0
+1:3/0/custom_data_0 = "Cup cluster"
+2:3/0 = 0
+2:3/0/custom_data_0 = "Bonsai"
+3:3/0 = 0
+3:3/0/custom_data_0 = "Terracotta planter"
+4:3/0 = 0
+4:3/0/custom_data_0 = "Blue planter"
+0:4/0 = 0
+0:4/0/custom_data_0 = "Floor lamp"
+1:4/0 = 0
+1:4/0/custom_data_0 = "Andon lamp"
+2:4/0 = 0
+2:4/0/custom_data_0 = "Shoji folding screen"
+
+[sub_resource type="TileSetAtlasSource" id="grove"]
+resource_name = "Flowering trees and understory"
+texture = ExtResource("grove_brushes")
+texture_region_size = Vector2i(32, 32)
+metadata/artwork = ExtResource("grove_art")
+0:0/0 = 0
+0:0/0/custom_data_0 = "Old hill cherry"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Weeping cherry"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Flowering plum"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Wisteria cascade"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Golden ginkgo"
+0:1/0 = 0
+0:1/0/custom_data_0 = "Japanese black pine"
+1:1/0 = 0
+1:1/0/custom_data_0 = "Weeping willow"
+2:1/0 = 0
+2:1/0/custom_data_0 = "Mountain maple"
+3:1/0 = 0
+3:1/0/custom_data_0 = "Camphor tree"
+4:1/0 = 0
+4:1/0/custom_data_0 = "Silver cedar"
+0:2/0 = 0
+0:2/0/custom_data_0 = "Lady fern"
+1:2/0 = 0
+1:2/0/custom_data_0 = "Blue hosta"
+2:2/0 = 0
+2:2/0/custom_data_0 = "White azalea"
+3:2/0 = 0
+3:2/0/custom_data_0 = "Camellia"
+4:2/0 = 0
+4:2/0/custom_data_0 = "Mountain hydrangea"
+0:3/0 = 0
+0:3/0/custom_data_0 = "Shore iris"
+1:3/0 = 0
+1:3/0/custom_data_0 = "White iris"
+2:3/0 = 0
+2:3/0/custom_data_0 = "Pink cosmos"
+3:3/0 = 0
+3:3/0/custom_data_0 = "Oxeye daisies"
+4:3/0 = 0
+4:3/0/custom_data_0 = "Goldenrod"
+0:4/0 = 0
+0:4/0/custom_data_0 = "Lupines"
+1:4/0 = 0
+1:4/0/custom_data_0 = "Silver susuki"
+2:4/0 = 0
+2:4/0/custom_data_0 = "Copper sedge"
+3:4/0 = 0
+3:4/0/custom_data_0 = "Blossom drift"
+4:4/0 = 0
+4:4/0/custom_data_0 = "Maple drift"
+0:5/0 = 0
+0:5/0/custom_data_0 = "Rain hydrangea"
+1:5/0 = 0
+1:5/0/custom_data_0 = "Rose hydrangea"
+2:5/0 = 0
+2:5/0/custom_data_0 = "Snow hydrangea"
+3:5/0 = 0
+3:5/0/custom_data_0 = "April violets"
+4:5/0 = 0
+4:5/0/custom_data_0 = "Creeping buttercup"
+
+[resource]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "Name"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("buildings")
+sources/1 = SubResource("shrine")
+sources/2 = SubResource("waterfront")
+sources/3 = SubResource("wilds")
+sources/4 = SubResource("farm")
+sources/5 = SubResource("street")
+sources/6 = SubResource("interior")
+sources/7 = SubResource("grove")

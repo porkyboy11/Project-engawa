@@ -23,11 +23,25 @@ The prototype reads a row-major grid of eight 48×48 cells per row. Start at fra
 
 ## Current recommendation
 
-The playable coast uses [two editable Godot layers](paint-your-town.md), not `coast.png`. Keep the old blockout as reference. Original terrain and garden art can be rebuilt with Pillow: `python art/source/terrain.py`, `python art/source/garden.py`, then `python art/source/brushes.py`. The last script derives only the palette icons. Terrain is 16 px at source, displayed at 32 px. In `terrain.png`, rows 0–4 are material variants, 5–7 are grass/path/water masks (NW=1, NE=2, SW=4, SE=8), 8 is road trim. Each 64 × 80 cell in `garden.png` uses the same (32,72) pivot. Keep material/brush order stable: the scene stores brush coordinates.
+The playable coast uses [two editable Godot layers](paint-your-town.md), not `coast.png`. Keep the old blockout as reference. Original terrain and garden art can be rebuilt with Pillow: `python art/source/terrain.py`, `python art/source/garden.py`, then `python art/source/brushes.py`. The last script derives only the palette icons. Terrain is 16 px at source, displayed at 32 px. In `terrain.png`, rows 0–4 are material variants, 5–7 are grass/path/water masks (NW=1, NE=2, SW=4, SE=8), 8 is road trim, and 9–12 hold the continuous meadow. Each 64 × 80 cell in `garden.png` uses the same (32,72) pivot. Keep material/brush order stable: the scene stores brush coordinates.
 
 Use simple original placeholder art for Milestone 1 while the physical architecture is being tested. Pivxel is a strong collaborative tool for exact pixel-grid drawing, previews, linting, sprite sheets and CLI/MCP automation. Pixelorama and Photoshop remain good manual editors; Photoshop is already installed. Blender is not part of the 2D prototype workflow.
 
 Pivxel and Pixelorama were both tested locally on 2026-12-31. A small Pivxel neko was created, previewed and exported as PNG; Pixelorama opened the PNG headlessly. The test output lives outside the repository and is not game content.
+
+## Locale tilesets
+
+Open `res://world/art/hillside_lane.tscn` for an editable [street with cottages, gates and a shrine](images/hillside-lane.png). The playable cottages and their palette versions share the same drawing. Rebuild the exteriors and prop sheets with `python -B art/source/locales.py`. The playable room furnishings come from `cottage_room.py`, called by `seaside.py` and `household.py`.
+
+Open `res://world/art/flowering_grove.tscn` for an editable [planting example](images/flowering-grove.png). Select **Flowering trees and understory** for ten canopy shapes, ferns, shrubs, flower clumps and fallen petals.
+
+Open `res://world/art/locale_showcase.tscn` in Godot for six painted examples, or browse the [full tile catalog](images/locale-tilesets.png).
+
+In `res://world/town.tscn`, expand **LocaleArt** in the Scene tree. Pick **Scenery** or **Details**, then use **TileMap → Tiles** to pick a category and paint its individual brushes. Each stroke places a sprite at the centre of the selected cell. Use **Details** to stack a second sprite on a cell, such as a tea set on a table. Use **Surfaces** for flooring and ground finishes. Choose among the four swatches in each row to vary the surface pattern.
+
+The paint palettes contain 145 scenery and furniture brushes and 32 surfaces. Locale paint is decorative. Use the existing Ground and Garden layers for water and obstacles, and the room tools for usable furniture. The new harbour and cedar cottages are the two playable houses. The separate cottage textures in `res://assets/original/locales/` share a 176 × 160 canvas and a door anchor at (80, 144). Select **PlayerCottage** or **FamilyCottage** and assign any of the five cottage textures to **Cottage → Facade Art** to swap its exterior.
+
+Run `python -B art/source/terrain.py`, `python -B art/source/locales.py` and `python -B art/source/brushes.py` in order with Pillow to rebuild the pack, brush resources, sample scene and catalog. The native art uses 16 px per ground cell. Each scenery sheet has 192 × 176 regions with a foot pivot at (96, 160). Godot renders the native pixels at 2×. Add brushes at the end of their category so existing paint keeps its original atlas coordinates.
 
 ## Candidate furniture pack
 
