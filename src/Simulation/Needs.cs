@@ -10,6 +10,30 @@ public sealed class Needs
 
     private long hungerUnits;
     private long thirstUnits;
+    private long tired, bored, lonely;
+    private const int Slow = 500;
+    public double Fatigue => tired / (double)Slow;
+    public double Boredom => bored / (double)Slow;
+    public double Loneliness => lonely / (double)Slow;
+    public void Rest(long ticks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(ticks);
+        tired = Math.Max(0, tired - 2 * Math.Min(ticks, Slow * 100));
+    }
+    public void Enjoy(long ticks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(ticks);
+        bored = Math.Max(0, bored - 10 * Math.Min(ticks, Slow * 100));
+    }
+    public void Chat() => lonely = Math.Max(0, lonely - 55 * Slow);
+    public NeedsState Capture() => new(hungerUnits, thirstUnits, tired, bored, lonely);
+    public void Restore(NeedsState state)
+    {
+        if (state.Hunger is < 0 or > MaxUnits || state.Thirst is < 0 or > MaxUnits ||
+            state.Tired is < 0 or > 100 * Slow || state.Bored is < 0 or > 100 * Slow || state.Lonely is < 0 or > 100 * Slow)
+            throw new InvalidDataException("Invalid needs.");
+        (hungerUnits, thirstUnits, tired, bored, lonely) = state;
+    }
 
     public Needs(double hunger = 0, double thirst = 0)
     {
@@ -28,6 +52,10 @@ public sealed class Needs
 
         hungerUnits = Math.Min(MaxUnits, hungerUnits + Math.Min(ticks, MaxUnits));
         thirstUnits = Math.Min(MaxUnits, thirstUnits + Math.Min(ticks, MaxUnits / 2) * 2);
+        var step = Math.Min(ticks, Slow * 100);
+        tired = Math.Min(Slow * 100, tired + step);
+        bored = Math.Min(Slow * 100, bored + 2 * step);
+        lonely = Math.Min(Slow * 100, lonely + step);
     }
 
     public void Drink(int ml)
@@ -50,3 +78,5 @@ public sealed class Needs
         return (long)Math.Round(value * UnitsPerPoint, MidpointRounding.AwayFromZero);
     }
 }
+
+public sealed record NeedsState(long Hunger, long Thirst, long Tired, long Bored, long Lonely);

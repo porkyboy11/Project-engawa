@@ -1,10 +1,9 @@
 namespace ProjectEngawa.Simulation;
 
-/// <summary>One household, two needs. Decisions use remembered places; the only
-/// live queries are the resident's own hands and the furniture they reach.</summary>
-public sealed class Resident
+/// <summary>Decisions use remembered places and local inspections, never a remote item lookup.</summary>
+public sealed partial class Resident
 {
-    private enum Task { Rest, Inspect, Take, Fill, Drink, Eat, PutAway, Stroll }
+    private enum Task { Rest, Inspect, Take, Fill, Drink, Eat, PutAway, Stroll, Bedtime, FetchBook, Settle, Outing }
     private const int Minute = SimulationClock.DefaultTicksPerGameMinute;
     private const int Second = SimulationClock.DefaultTicksPerRealSecond;
     private readonly PhysicalWorld world;
@@ -19,7 +18,7 @@ public sealed class Resident
     private bool seekingWater, openedHere;
     private GridPosition? yieldingAt;
     private int detours;
-    private long now, nextAction, nextDrinkSearch, nextMealSearch, bubbleUntil;
+    private long now, nextAction, nextDrinkSearch, nextMealSearch, bubbleUntil, nextStow;
     private string bubble = "";
 
     public Person Actor { get; }
@@ -35,24 +34,32 @@ public sealed class Resident
     public string LastFailure { get; private set; } = "None";
     public string Bubble => now < bubbleUntil ? bubble : "";
     public string Plan => yieldingAt is not null && now < nextAction ? "Give way"
-        : route.Count > 0 ? $"Walk to {destination?.Definition.Name ?? "beach"} · {route.Count} steps"
+        : Reading ? $"Read page {Page}" : Sleeping ? "Sleep" : task == Task.PutAway && HasBook ? "Return the almanac"
+        : route.Count > 0 ? $"Walk to {destination?.Definition.Name ?? place} · {route.Count} steps"
         : task == Task.Take && candidate is null ? "Reconsider" : task == Task.PutAway ? "Put cup away" : task.ToString();
     public string Alternative => now < nextDrinkSearch ? $"Try water again in {(nextDrinkSearch - now + Minute - 1) / Minute} min"
         : now < nextMealSearch ? $"Try food again in {(nextMealSearch - now + Minute - 1) / Minute} min"
         : task is Task.Inspect or Task.Take ? destination == table ? "Check cupboard" : "Check table or defer"
         : "Water at 60 thirst · food at 60 hunger";
 
-    public Resident(CoastalMap map, PhysicalWorld world, Person? player = null)
+    public Resident(CoastalMap map, PhysicalWorld world, Person? player = null, bool child = false)
     {
         this.map = map;
         this.world = world;
         this.player = player;
-        Actor = new("neighbour", new(map.Beach, map.CanEnter, 2.8)) { Needs = new(hunger: 54, thirst: 55) };
+        IsChild = child;
+        shore = child ? NearbyShore(map) : map.Beach;
+        Actor = new(child ? "mio" : "neighbour", new(shore, map.CanEnter, 2.8))
+            { Needs = child ? new(34, 19) : new(hunger: 54, thirst: 55) };
         PreviousX = Actor.Body.X;
         PreviousY = Actor.Body.Y;
-        table = world.Stations.Single(s => s.House.Room.Id == "next_door" && s.Definition.SurfaceSlots > 0);
-        sink = world.Stations.Single(s => s.House.Room.Id == "next_door" && s.Definition.Tap);
+        table = world.Stations.First(s => s.House.Room.Id == "next_door" && s.Definition.ObjectId == "table");
+        sink = world.Stations.First(s => s.House.Room.Id == "next_door" && s.Definition.ObjectId == "kitchen_sink");
+        var bed = table.House.Room.Objects.OfType<InteractiveObjectDefinition>().FirstOrDefault(f => f.Id == (child ? "futon" : "bed"));
+        bedSpot = bed == null ? null : table.House.World(bed.InteractionPoint);
+        garden = new(table.House.Door.X, table.House.Door.Y + 1);
         foreach (var sighting in world.InitialSurfaces.Where(s => s.Station == table)) Memory.Remember(sighting);
+        if (child) { Goal = "Look for shells"; Reason = "I like the tiny pink ones."; }
     }
 
     public void Advance(long ticks)
@@ -63,7 +70,15 @@ public sealed class Resident
             now++;
             PreviousX = Actor.Body.X;
             PreviousY = Actor.Body.Y;
+            if (Sleeping)
+            {
+                Actor.Needs.Rest(1);
+                if (Actor.Needs.Fatigue > 0 || now < bedRetry) continue;
+                Sleeping = false;
+                Say("Morning!");
+            }
             Actor.Needs.Advance(1);
+            if (world.Link?.Follower == Actor.Id) continue;
             if (now < nextAction) continue;
             if (route.Count > 0) { Walk(); continue; }
             if (destination is not null) Face(destination);
@@ -76,7 +91,10 @@ public sealed class Resident
                 case Task.Drink: Consume(Verb.Drink); break;
                 case Task.Eat: Consume(Verb.Eat); break;
                 case Task.PutAway: PutAway(); break;
-                case Task.Stroll: Rest(); break;
+                case Task.Stroll: case Task.Settle: Settle(); break;
+                case Task.Bedtime: Sleep(); break;
+                case Task.FetchBook: FetchBook(); break;
+                case Task.Outing: FinishWalk(); break;
             }
         }
     }
@@ -85,7 +103,15 @@ public sealed class Resident
     {
         var water = Actor.Needs.Thirsty && now >= nextDrinkSearch;
         var food = Actor.Needs.Hungry && now >= nextMealSearch;
-        if (!water && !food) return;
+        if (Actor.Needs.Fatigue >= (IsChild ? 76 : 84) && bedSpot.HasValue && now >= bedRetry)
+        {
+            if (HasBook) { ReturnBook(); return; }
+            bedRetry = now + 30 * Minute;
+            Go(bedSpot.Value, Task.Bedtime, IsChild ? "futon" : "bed", "Go to sleep", "A long day. Time to turn in.");
+            return;
+        }
+        if (!water && !food) { FreeTime(); return; }
+        if (HasBook && now >= nextStow) { ReturnBook(); return; }
         seekingWater = water && (!food || Actor.Needs.Thirst >= Actor.Needs.Hunger);
         Goal = seekingWater ? "Get a drink" : "Find food";
         checkedPlaces.Clear();
@@ -93,6 +119,8 @@ public sealed class Resident
         {
             if (seekingWater && held.Contents is not null) UseCup(held);
             else if (!seekingWater && held.Definition.Edible) Wait(Task.Eat);
+            else if (!seekingWater && world.HandFree(Actor, Hand.Right) &&
+                Act(new(Verb.SwitchHand, Hand.Left, held.Id))) Search();
             else Defer("My hand is still occupied.");
             return;
         }
@@ -121,7 +149,8 @@ public sealed class Resident
         if (!world.CanReach(Actor, station) || (stored && !OpenCupboard())) { Search(); return; }
         Inspections++;
         var missing = Memory.Inspect(world, Actor, station, stored, now).FirstOrDefault(Suitable);
-        candidate = Memory.Known.FirstOrDefault(s => s.Station == station && s.Stored == stored && Suitable(s));
+        candidate = Memory.Known.FirstOrDefault(s => s.Station == station && s.Stored == stored && Suitable(s) &&
+            world.Items.Any(i => i.Id == s.ItemId && MayUse(i)));
         if (missing is not null)
         {
             Surprises++;
@@ -183,7 +212,7 @@ public sealed class Resident
         if (verb == Verb.Eat)
         {
             Meals++;
-            Say("Breakfast!");
+            Say(now < 90 * Minute ? "Breakfast!" : "That was good.");
             Rest();
             return;
         }
@@ -208,6 +237,12 @@ public sealed class Resident
         }
         CloseCupboard();
         if (!stored) Travel(sink, Task.PutAway);
+        else if (HasBook)
+        {
+            LastFailure = "No room to put the book away.";
+            nextStow = now + 30 * Minute;
+            Rest();
+        }
         else Defer("No space. I’ll keep the cup.");
     }
 
@@ -244,9 +279,12 @@ public sealed class Resident
     private void Rest()
     {
         destination = null;
-        Goal = "Enjoy the sea";
-        if (Actor.Body.Tile != map.Beach && TravelTo(map.Beach)) Wait(Task.Stroll, 2 * Second);
-        else Wait(Task.Rest);
+        candidate = null;
+        if (world.InHand(Actor, Hand.Right) is { } held && world.HandFree(Actor, Hand.Left))
+            Act(new(Verb.SwitchHand, Hand.Right, held.Id));
+        if (now < 60 * Minute && Actor.Body.Tile != shore)
+            Go(shore, Task.Stroll, "beach", IsChild ? "Look for shells" : "Enjoy the sea", "A quiet hour by the water.");
+        else { pastimeUntil = 0; Wait(Task.Rest); }
     }
 
     private void Say(string text, int seconds = 2) { bubble = text; bubbleUntil = now + seconds * Second; }
@@ -268,8 +306,10 @@ public sealed class Resident
         route.Clear();
         yieldingAt = null;
         detours = 0;
-        var path = GridPath.Find(Actor.Body.Tile, target, map.CanEnter);
+        var path = GridPath.Find(Actor.Body.Tile, target, map.CanEnter, map.Width * map.Height);
         if (path is null) return false;
+        var b = Actor.Body;
+        if (Math.Abs(b.Tile.X + .5 - b.X) > 1e-7 || Math.Abs(b.Tile.Y + .5 - b.Y) > 1e-7) route.Enqueue(b.Tile);
         foreach (var cell in path) route.Enqueue(cell);
         return true;
     }
@@ -278,6 +318,22 @@ public sealed class Resident
     {
         var body = Actor.Body;
         var next = route.Peek();
+        if (Peer is { } peer && world.Link?.Follower != peer.Actor.Id && peer.Actor.Body.Tile == next && yieldingAt != next)
+        {
+            yieldingAt = next;
+            nextAction = now + (IsChild ? Second : Second / 2);
+            return;
+        }
+        if (world.Link?.Leader == Actor.Id && player?.Body.Tile == next && yieldingAt == next)
+        {
+            // A hand-linked pair cannot squeeze through someone in a narrow door.
+            // Give the whole party space, then resume home life once clear.
+            FinishWalk();
+            Goal = "Wait outside";
+            Reason = "The doorway is busy.";
+            pastimeUntil = now + 2 * Minute;
+            return;
+        }
         if (player?.Body.Tile == next && yieldingAt != next)
         {
             // People aren't solid walls: wait once at a pinch point, then allow
@@ -302,11 +358,13 @@ public sealed class Resident
         }
         var dx = next.X + .5 - body.X;
         var dy = next.Y + .5 - body.Y;
-        var distance = Math.Sqrt(dx * dx + dy * dy);
+        if (Math.Abs(dx) < 1e-7) dx = 0;
+        if (Math.Abs(dy) < 1e-7) dy = 0;
+        var distance = dx == 0 || dy == 0 ? Math.Abs(dx) + Math.Abs(dy) : Math.Min(Math.Abs(dx), Math.Abs(dy)) * Math.Sqrt(2);
         var before = body.DistanceTravelled;
         body.Advance(Math.Min(1d / Second, distance / body.Speed),
             Math.Abs(dx) < 1e-8 ? 0 : Math.Sign(dx), Math.Abs(dy) < 1e-8 ? 0 : Math.Sign(dy));
-        if (distance <= body.Speed / Second + 1e-8)
+        if (Math.Abs(next.X + .5 - body.X) < 1e-7 && Math.Abs(next.Y + .5 - body.Y) < 1e-7)
         {
             route.Dequeue();
             yieldingAt = null;

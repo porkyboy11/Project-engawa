@@ -1,8 +1,8 @@
 # Project Engawa
 
-Project Engawa is a small technical prototype for a living contemporary Japanese coastal town. You inherit a cottage by the beach and live alongside twenty residents whose needs, commitments, possessions, knowledge and relationships continue without you.
+Project Engawa is a life-simulation prototype set in a contemporary Japanese coastal town. You inherit a cottage by the beach. Your neighbours, Aki and his daughter Mio, live their own lives next door. Twenty residents are the longer-term goal.
 
-**Status:** Milestone 3.5A. [Paint your own coastline and garden in Godot](docs/paint-your-town.md). Two furnished cottages, working kitchens and one autonomous neighbour, Aki. Hunger and thirst are active; saves and the rest of the town are still to come. Read the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
+**Status: Milestone 4.0, household prototype.** [Paint the coast](docs/paint-your-town.md), [place and furnish cottages](docs/furnish.md) or [set up optional local audio](docs/audio.md). See the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
 
 ## Local setup
 
@@ -23,9 +23,16 @@ Walk north with **W** through the blue cottage entrance. Walk south past the fen
 
 To preview another character, open `scenes/movement_sandbox.tscn`, select the root node and set **Character Preview → Player Appearance** in the Inspector before running. **1–10** select [optional local sheets](docs/art-and-assets.md#local-character-preview); **0** or a missing sheet uses the original traveller. No download is needed to play.
 
+## Spend a morning with the family
+
+- Press **O**, **Follow Aki**, then **4** for 8×. On an undisturbed morning, watch around **08:42**: Aki takes Mio home through the gates. Switch to Mio in the inspector to compare their plans and memories. Watch a little longer to see Aki fetch his tide almanac. It is a real object: if you take it, he can't read it.
+- Walk up to either neighbour and click them or use **Talk**. Conversation pauses time. Try **Hold hands** when both of you have a spare hand and the other person is free. **Let go** ends the walk; a tired, hungry or thirsty companion can also leave. To ask about borrowing the coral mug, bring it to Aki, then put it back on his table when you're done.
+- Stand on sand to watch the tide, hold the almanac to read it, or stand at the bedside marker in the blue cottage to sleep. Walking ends the activity. The weather selector previews **Clear**, **Rain** and **Mist**. **Auto** includes morning mist, an afternoon shower and drying road puddles. The weather is cosmetic.
+- **Save** writes one local slot (`user://household-v1.json`, with the previous save kept as `.bak`). **Load** replaces the current session only after validation. A new run starts a fresh morning until you load. Keep the original simulation layout, supplies and walking speed to resume an old save. Mixer and control settings are independent.
+
 ## Aki and the missing mug
 
-Press **O**, then click **Follow Aki** or click Aki on the beach below the red cottage. The inspector is a developer view: it compares Aki's belief about the coral mug with its actual location. Drag or use WASD to release follow; **Home** restores the player camera. **Space** pauses both people. Higher speeds accelerate Aki and the calendar, not your walking controls.
+Press **O**, then click **Follow Aki** or click Aki on the beach below the red cottage. The inspector compares Aki's belief about the coral mug with its actual location. Drag or use WASD to release follow; **Home** restores the player camera. **Space** pauses everyone. Higher speeds accelerate the residents and calendar, not your walking controls.
 
 1. For a normal morning, watch at 2× or 4×. Starting at 08:00, Aki gets thirsty at about 08:12 and hungry around 08:30. Aki searches the home table, uses the sink, drinks, puts the cup back and returns to the shore.
 2. Restart at 1×. You have about 31 real seconds before Aki sets off. Walk east along the road and into the red cottage. Take the coral mug from the table and step clear. Press **O** and follow. Aki still expects it at home until inspecting the table. Watch for the question and the cupboard search. Slow down to 1× to see the reaction.
@@ -44,10 +51,10 @@ Walking or **Esc** dismisses the action menu. Item actions are immediate, unavai
 
 ### Authoring supplies
 
-Edit [supplies.json](src/Game/content/authored/supplies.json) alongside [rooms.json](src/Game/content/authored/rooms.json), then run `dotnet run --project src/ContentCompiler` from the repository root. Don't edit `content/generated/world.json` by hand.
+Edit [supplies.json](src/Game/content/authored/supplies.json) for portable items. Edit furniture in `world/town.tscn`. Run `pwsh -File tools/verify-foundation.ps1` to export the saved scene and compile supplies. Don't edit `content/generated/world.json` by hand.
 
 - **definitions** give reusable items a name, an `art` filename stem in `assets/original/seaside/`, and capabilities: `capacityMl` for water, `edible`, or `wear` (`Head`, `Torso`, `Outerwear`, `Feet`).
-- **fixtures** reference existing furniture by `roomId` and `objectId`. Assign `surfaceSlots` or `storageSlots` (up to four of each) or a `tap`.
+- **fixtures** reference existing furniture by `roomId` and `objectId`. Assign up to four surface slots, up to 48 storage slots, or a tap. An item seed with `count` greater than one expands to individual IDs in consecutive slots, not a stack in a hand.
 - **items** are individual instances with unique IDs and an optional owner. Choose a fixture and zero-based `slot`; set `stored: true` for a cupboard rather than a surface. Moving an item doesn't change its owner. There is no theft or payment system yet.
 
 ## Working conventions

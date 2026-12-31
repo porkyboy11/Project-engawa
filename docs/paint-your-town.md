@@ -17,8 +17,9 @@ For a navigation experiment, put **one** fence post on the path directly above A
 
 | Layer | Brushes | What happens |
 | --- | --- | --- |
-| Ground | Grass, dirt path, sand, water, asphalt, wood decking | Only water blocks movement. Erasing returns to grass. Paint straight roads three squares wide for automatic kerbs and a dashed line. |
+| Ground | Grass, dirt path, sand, water, asphalt, wood decking | Water blocks movement. Erasing restores grass inside Map Size, empty space outside unless Garden is painted. Paint straight roads three squares wide for automatic kerbs and a dashed line. |
 | Garden | Tree, fence, hydrangea, wild grass | Only the tree's base square and the fence block movement. Each square holds one garden brush, independent of its ground. Erase at the trunk or foot, not the leaves. |
+| Ornaments | Small trees, flowers, grasses, stones and garden details | Decorative only. These can overlap Garden without replacing it. They do not extend the map or change collision. |
 
 **Fencing a garden:** Use the second Garden brush for every direction. Draw along a row, then straight up or down from the last square. Corners, ends, T-junctions and crossings appear automatically. Diagonally touching squares stay separate. Right-click one square to open a gap for a path; the neighbouring ends will cap themselves.
 
@@ -26,11 +27,17 @@ The brush layers store **what** you painted. The artwork above them is generated
 
 ## Moving things and making more space
 
-Select the top **Town** node. The Inspector on the right exposes **Map Size**, **Blue Cottage**, **Red Cottage**, **Player Start** and **Aki Shore** in grid squares. X increases east, Y increases south, starting at (0, 0) in the upper left. Try changing Map Size X from 44 to 52 for a strip of new grass to the east. The sea and road won't extend themselves. Paint the new area. Keep strokes inside the map; a yellow warning on Town points out stray paint. Shrinking does not delete strokes: undo or enlarge again to recover them.
+Select **Town** to edit **Map Size**, **Player Start** and **Aki Shore** in grid squares. Leave a free square beside Aki for Mio. X increases east, Y increases south from (0, 0). **Map Size** is the guaranteed grass rectangle. Try changing X from 44 to 52 for a strip of new grass to the east. The sea and road won't extend themselves.
 
-Each house has a 10 × 8 footprint starting at the specified top left. Its doorstep is four squares right and eight down from that point. Moving a cottage brings its interior and belongings with it, but leaves the garden and paths behind. There are still only two houses and a single floor. This version doesn't add or furnish buildings in the editor.
+You can also paint outside Map Size, including negative X or Y (up and left of the upper-left corner). The canvas grows automatically to include every painted Ground or Garden cell. Unpainted space outside Map Size is empty canvas, not grass: paint a Ground tile, or only a Garden tile (it gets grass underneath), and the map extends to hold it. Fences connect across the old Map Size border too. Shrinking Map Size only removes that guaranteed grass; strokes outside it stay painted and keep the map large, so erase them (or undo) to shrink further.
 
-If **F5** shows a layout message, read the coordinates, press **F8**, then erase the obstruction or move the marker. Check both layers. Avoid blocking the doors, the two start markers or the last way through a fence. **Ctrl+Z** works in the editor even after saving. Saving an edit changes the starting map, not the state of a running game. For a longer experiment, keep a backup copy of `town.tscn` outside the game folder.
+The whole canvas can span at most **512 × 512 tiles**, including Map Size. If strokes stretch wider or taller than that, Town shows a yellow warning and the game or export refuses until you erase or move the farthest paint. Markers and houses must sit inside the resulting painted bounds.
+
+Exporting and running normalize the canvas: the upper-left corner of the painted bounds becomes (0, 0), and the start markers, beach and cottages shift with it. Your editor coordinates never move. Unpainted gaps outside Map Size stay empty and impassable (`.` in `town.json`). Painting a distant island will not create a land bridge.
+
+Drag **PlayerCottage** or **FamilyCottage** in the 2D view. Each house has a 10 × 8 footprint with its doorstep four squares right and eight down from the top left. Moving a cottage brings its interior and belongings with it, but leaves the garden and paths behind. [Add a cottage or rearrange the furniture](furnish.md). Changing the layout can invalidate a saved day.
+
+If **F5** shows a layout message, read the coordinates, press **F8**, then erase the obstruction or move the marker. Messages from the game count squares from the upper-left of the painted bounds, while the Inspector keeps editor coordinates. Check both layers. Avoid blocking the doors, the two start markers or the last way through a fence. **Ctrl+Z** works in the editor even after saving. Saving an edit changes the starting map, not the state of a running game. For a longer experiment, keep a backup copy of `town.tscn` outside the game folder.
 
 ## Standalone simulation and development
 
@@ -42,4 +49,4 @@ If **F5** shows a layout message, read the coordinates, press **F8**, then erase
 dotnet run --project src/ContentCompiler
 ```
 
-Alternatively `pwsh -File tools/verify-foundation.ps1` builds, imports, exports, validates and runs the full suite. `content/authored/town.json` is an **export**, not a second map to edit. The compiler combines it with the authored rooms and supplies into `content/generated/world.json`. Commit both snapshots with the scene. Some regression tests drive precise routes on the original starting map: intentional changes to spawns, furniture, water or those routes can require updating the tests. A failing recorded walk doesn't necessarily mean your new map is invalid.
+Alternatively `pwsh -File tools/verify-foundation.ps1` builds, imports, exports, validates and runs the full suite. `content/authored/town.json` is an **export** in normalized coordinates, not a second map to edit. The compiler combines it with the authored rooms and supplies into `content/generated/world.json`. Commit both snapshots with the scene. Some regression tests drive precise routes on the original starting map: intentional changes to spawns, furniture, water or those routes can require updating the tests. A failing recorded walk doesn't necessarily mean your new map is invalid.

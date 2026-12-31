@@ -32,11 +32,14 @@ func run() -> void:
 	var thought := scene.find_child("AkiThought", true, false) as Control
 	var spare := scene.get_node("Item_neighbour_spare") as Sprite2D
 	check(!inspector.visible and !spare.visible, "No debug knowledge or cupboard contents on spawn")
+	Input.action_press("walk_down")
+	for frame in 15: await process_frame
+	Input.action_release("walk_down")
 	Input.action_press("walk_right")
 	for frame in 80: await process_frame
 	Input.action_release("walk_right")
 	Input.action_press("walk_up")
-	for frame in 25: await process_frame
+	for frame in 40: await process_frame
 	Input.action_release("walk_up")
 	await key("interact")
 	scene.find_child("Take_Left_neighbour_cup", true, false).pressed.emit()
@@ -46,7 +49,7 @@ func run() -> void:
 	var button := scene.find_child("FollowAki", true, false) as Button
 	button.pressed.emit()
 	await key("speed_8")
-	for i in 71: await process_frame
+	for i in 67: await process_frame
 	check(aki.position.y < 728 and aki.position.y > 300, "Aki walks from beach to home")
 	await key("pause_time")
 	var frozen := aki.position

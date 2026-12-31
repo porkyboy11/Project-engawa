@@ -18,7 +18,7 @@ if (File.Exists(suppliesPath))
 var townPath = Path.Combine(Path.GetDirectoryName(inputPath)!, "town.json");
 if (File.Exists(townPath))
 {
-    document = document with { Town = WorldContentJson.ReadTown(File.ReadAllText(townPath)) };
+    document = WorldContentJson.WithTown(document, File.ReadAllText(townPath));
 }
 Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
 // The tracked content must be identical on Windows and on Unix checkouts.

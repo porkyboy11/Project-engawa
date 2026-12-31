@@ -26,6 +26,16 @@ public readonly record struct SimulationTime
 	public int Minute => MinuteOfDay % 60;
 }
 
+/// <summary>Saved clock state: time, the fractional tick carried between frames, speed and only the
+/// manual pause. Transient pauses (dialogue, menu, developer) and the tick settings are not saved;
+/// TicksPerGameMinute is recorded so a snapshot can be matched against the clock's fixed settings.</summary>
+public sealed record ClockSnapshot(
+    int TicksPerGameMinute,
+    long Ticks,
+    double TickFraction,
+    int SpeedMultiplier,
+    bool ManuallyPaused);
+
 public sealed class SimulationClock
 {
     public const int MinutesPerDay = 24 * 60;
@@ -77,6 +87,37 @@ public sealed class SimulationClock
         else
         {
             pauseReasons.Remove(reason);
+        }
+    }
+
+    public ClockSnapshot Capture() =>
+        new(TicksPerGameMinute, Ticks, fractionalTicks, SpeedMultiplier, pauseReasons.Contains(PauseReason.Manual));
+
+    /// <summary>Restores time, fractional progress, speed and the manual pause. Other pause reasons are
+    /// left as they are because they belong to the current session, not to the saved clock.</summary>
+    public void Restore(ClockSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        static InvalidDataException Invalid(string message) => new(message);
+
+        if (snapshot.TicksPerGameMinute != TicksPerGameMinute)
+            throw Invalid($"Clock settings of {snapshot.TicksPerGameMinute} ticks per game minute do not match this clock's {TicksPerGameMinute}.");
+        if (snapshot.Ticks < 0) throw Invalid("Clock ticks must not be negative.");
+        if (!double.IsFinite(snapshot.TickFraction) || snapshot.TickFraction < 0 || snapshot.TickFraction >= 1)
+            throw Invalid("Clock tick fraction must be within [0, 1).");
+        if (snapshot.SpeedMultiplier is not (1 or 2 or 4 or 8))
+            throw Invalid("Clock speed must be 1x, 2x, 4x or 8x.");
+
+        Ticks = snapshot.Ticks;
+        fractionalTicks = snapshot.TickFraction;
+        SpeedMultiplier = snapshot.SpeedMultiplier;
+        if (snapshot.ManuallyPaused)
+        {
+            pauseReasons.Add(PauseReason.Manual);
+        }
+        else
+        {
+            pauseReasons.Remove(PauseReason.Manual);
         }
     }
 

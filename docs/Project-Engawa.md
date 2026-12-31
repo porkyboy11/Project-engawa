@@ -1,10 +1,10 @@
 # Project Engawa — prototype action plan
 
-**Baseline:** 2026-12-31 · Draft 0.4 · Milestone 3.5A editable coast; no full town yet.
+**Baseline:** 2026-12-31 · Draft 0.5 · Milestone 4.0 living household; no full town yet.
 
 This is the current prototype brief. The [earlier timber-route idea](design.md) and its experiment concern a possible future medieval fantasy game, not the first playable milestone. Keep them for reference. The working title is **Project Engawa**; the town name is undecided.
 
-**Current work:** [Paint the coast in Godot](paint-your-town.md). See [Aki and the missing mug](../README.md#aki-and-the-missing-mug), the [kitchen walkthrough](../README.md#try-the-kitchen) and the [art folder guide](art-and-assets.md).
+**Current work:** [Spend a morning with the family](../README.md#spend-a-morning-with-the-family), [paint the coast](paint-your-town.md), [furnish a house](furnish.md) or [set up local audio](audio.md). See [Aki and the missing mug](../README.md#aki-and-the-missing-mug), the [kitchen walkthrough](../README.md#try-the-kitchen) and the [art folder guide](art-and-assets.md).
 
 ## 1. What we are testing
 
@@ -159,12 +159,26 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 
 - [x] Author ground and garden in `world/town.tscn`. Preview dual-grid edges for grass, dirt and water; use rectilinear roads and decking. Keep the square cells authoritative for collision and pathfinding. Export a portable snapshot for the independent runner. Move the two cottages and start markers in the Inspector.
 - **Pass:** paint a tree or water on the player's route and movement stops; replace with hydrangeas and walk through. Block the middle of Aki's fence opening and he can take a detour. Check undo/redo updates coast edges and saves no transient visuals.
-- **Visual direction, not implemented effects:** *Hydrangeas at Dusk*. Group flowers near buildings and leave open lawn and clear routes. Favour a little movement over filling every tile. Aim for warm windows, dappled shadows, drifting banks of coastal morning mist and shallow reflective puddles after rain. Puddles should not change a path into impassable water.
-- **Scope:** keep one physical floor and two simple cottage shells for gameplay tests. Longer-term aim: stacked physical floors connected by stairs, with independent camera cutaways, eventually player construction. No floor routing, modular building tools or in-game editing in this pass.
+
+### 3.5B–D - Hydrangeas at Dusk and visual authoring
+
+- [x] Wind, reactive grass and bushes, foreground cutaways, shadows, sea shimmer, a clock-driven sky and light from the windows. Leave clear routes and open lawn. Use the independent Ornaments layer for sparse details without adding obstacles.
+- [x] Drifting mist, rain and reflective road puddles that dry without changing collision. Auto weather is a scheduled demonstration, not a forecast or climate model.
+- [x] Place, duplicate and furnish single-storey cottages in the Godot editor. Export the same sites, furniture and interaction squares that F5 reads. Allow negative paint coordinates and keep unpainted gaps outside Map Size impassable. The current bounded snapshot spans at most 512 cells per axis.
+- **Deferred:** streamed chunks, stacked physical floors with stairs and separate cutaways, arbitrary construction and an in-game editor.
+
+### 3.6 - Audio
+
+- [x] Optional local music with rests, ambience by time and location, spatial footsteps by material, doors, successful actions, UI cues and a persisted mixer. Missing files are silent. No authored acoustic zones or sound propagation through walls yet.
+
+### 3.7 - Recreation
+
+- [x] Short leisure routines score familiar places using individual preferences, recent visits and distance. Aki takes a physical almanac to a reading spot, remembers his page and puts the book away. Mio looks for shells and counts flowers. Players can also read or watch the tide. These are two authored profiles, not a general hobby system or collectible shells.
 
 ### 4 — A living household
 
-- [ ] Add shared resources, children, sleep, fun, social activity, ownership, basic conversation, handholding and save/load.
+- [x] Prototype shared resources, a parent and child, sleep, fun, social activity, ownership, basic conversation, handholding and save/load.
+- **Scope:** Aki and Mio share a finite pantry and cups. Aki can agree to lend a specific mug; permission does not transfer ownership or update Mio's memory. No general lending economy or deep relationship model yet. Saves require matching simulation content and movement settings. The inspector is not perception.
 - **Pass:** a household lives for several days unaided. Test two people competing for a cup, full hands, a blocked doorway, a parent/child and another resident meeting at an entrance, handholding through a door and reloading mid-action.
 
 ### 5 — The town

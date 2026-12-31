@@ -120,7 +120,7 @@ internal sealed class InteractionHud
         {
             var item = world.InHand(person, hand);
             var key = KeySettings.KeyLabel(hand == Hand.Left ? "left_hand" : "right_hand");
-            button.Text = item is null ? $"{key}   {hand} hand\nEmpty" : $"{key}   {hand} hand\n{Describe(item)}";
+            button.Text = world.Linked(person, hand) ? $"{key}   Holding hands" : item is null ? $"{key}   {hand} hand\nEmpty" : $"{key}   {hand} hand\n{Describe(item)}";
             button.Icon = item is null ? null : icons[item.Definition.Art];
             button.TooltipText = item is null ? "View hand and equipment" : $"{Describe(item)} · Click for actions";
         }
@@ -132,7 +132,7 @@ internal sealed class InteractionHud
 
     private IEnumerable<PhysicalItem> Equipped() => world.Items.Where(i => i.Place is Worn w && w.PersonId == person.Id);
 
-    private Hand FreeHand() => world.InHand(person, active) is not null && world.HasFreeHand(person)
+    private Hand FreeHand() => !world.HandFree(person, active) && world.HasFreeHand(person)
         ? active == Hand.Left ? Hand.Right : Hand.Left : active;
 
     public Station? Nearby()
@@ -202,13 +202,14 @@ internal sealed class InteractionHud
             if (IsOpen) BuildMenu();
         }
         remaining -= delta;
-        toast.Visible = remaining > 0 && bar.Visible;
+        toast.Visible = remaining > 0;
     }
 
     public void RefreshBindings() => Refresh();
 
     public void Notify(Outcome result)
     {
+        toast.Position = bar.Visible ? new(16,427) : new(375,427);
         remaining = 2.7;
         notice.Text = result.Message;
         notice.AddThemeColorOverride("font_color", new Color(result.Success ? "a0ead1" : "ffb69e"));
@@ -250,7 +251,7 @@ internal sealed class InteractionHud
         var hand = handMenu ? active : FreeHand();
         var held = world.InHand(person, hand);
         heading.Text = handMenu ? $"{hand} hand" : focus!.Definition.Name;
-        detail.Text = handMenu ? held is null ? "Empty hand" : Describe(held)
+        detail.Text = handMenu ? held is null ? world.Linked(person, hand) ? "Holding hands" : "Empty hand" : Describe(held) + (held.Owner == "neighbour" ? "  ·  Aki’s" : "")
             : !world.HasFreeHand(person) ? "Both hands full  ·  set something down first" : $"Picking up with your {hand.ToString().ToLowerInvariant()} hand";
         if (handMenu)
         {
@@ -299,7 +300,12 @@ internal sealed class InteractionHud
         if (fixture.StorageSlots > 0)
             Offer(open ? "Close cupboard" : "Open cupboard", new(open ? Verb.Close : Verb.Open, pickup, Station: station));
         if (handMenu && world.InHand(person, active) is not null) return;
-        foreach (var item in world.Items.Where(i => i.Place is Placed p && p.Station == station && (!p.Stored || open)))
-            Offer($"Take {Describe(item)}", new(Verb.Take, pickup, item.Id, station), item);
+        var available = world.Items.Where(i => i.Place is Placed p && p.Station == station && (!p.Stored || open));
+        foreach (var group in available.GroupBy(i => i.Definition.Edible && i.Place is Placed { Stored: true } ? (i.Definition.Id, i.Owner) : (i.Id, i.Owner)))
+        {
+            var item = group.First();
+            var count = group.Count();
+            Offer($"Take {Describe(item)}" + (count > 1 ? $"   ·   {count} left" : ""), new(Verb.Take, pickup, item.Id, station), item);
+        }
     }
 }

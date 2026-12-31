@@ -103,9 +103,9 @@ func run() -> void:
 	check(!cottage.visible and neighbour.visible and player.position.y == 176, "Enter cottage and stop at back wall")
 	await walk("walk_down", 20)
 	check(cottage.visible and player.position.y == 768, "Reach beach and stop at water")
-	await walk("walk_up", 10)
+	await walk("walk_up", 7)
 	await walk("walk_right", 16)
-	await walk("walk_up", 4)
+	await walk("walk_up", 7)
 	check(!neighbour.visible and player.position == Vector2(976, 320), "Enter neighbour's house")
 	Input.action_press("walk_left")
 	await process_frame

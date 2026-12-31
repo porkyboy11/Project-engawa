@@ -62,6 +62,9 @@ func run() -> void:
 	var scene: Node = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	scene.set("PlayerSheetOverride", sheet)
 	scene.set("NeighbourAppearance", 0)
+	# Synthetic stride test needs open lawn for the uninterrupted diagonal.
+	scene.get_node("Town/Garden").erase_cell(Vector2i(15, 14))
+	scene.get_node("Town/Garden").erase_cell(Vector2i(16, 14))
 	root.add_child(scene)
 	await process_frame
 	await process_frame

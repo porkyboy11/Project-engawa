@@ -119,7 +119,7 @@ public sealed class PhysicalContentTests
 
         var errors = content.Validate();
         Assert.Contains(errors, error => error.Contains("surface slots must be between 0 and 4", StringComparison.OrdinalIgnoreCase));
-        Assert.Contains(errors, error => error.Contains("storage slots must be between 0 and 4", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(errors, error => error.Contains("storage slots must be between 0 and 48", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(errors, error => error.Contains("must provide a tap, surface slots, or storage slots", StringComparison.OrdinalIgnoreCase));
     }
 

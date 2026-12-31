@@ -9,6 +9,9 @@ public sealed record InteractiveObjectDefinition(
     int Width = 1,
     int Height = 1)
 {
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string Template => Id.StartsWith("kitchen_sink", StringComparison.Ordinal) ? "kitchen_sink" : Id.Split('_')[0];
+
     public string? ValidationError()
     {
         if (string.IsNullOrWhiteSpace(Id)) return "Object id is required.";

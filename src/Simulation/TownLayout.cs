@@ -3,7 +3,7 @@ namespace ProjectEngawa.Simulation;
 public sealed record CottageSite(string RoomId, GridPosition Origin);
 
 /// <summary>
-/// Authored town grid. Ground characters: G grass, P path, S sand, W water, R road, D decking.
+/// Authored town grid. Ground characters: G grass, P path, S sand, W water, R road, D decking, . void.
 /// Prop characters: . empty, T tree, F fence, B hydrangea bush, L grass tuft.
 /// </summary>
 public sealed record TownLayout(
@@ -20,10 +20,10 @@ public sealed record TownLayout(
     // A cottage is its 8x6 floor plus a one-tile shell all the way around.
     public const int CottageWidth = RoomWidth + 2;
     public const int CottageHeight = RoomHeight + 2;
-    public const string GroundCharacters = "GPSWRD";
+    public const string GroundCharacters = "GPSWRD.";
     public const string PropCharacters = ".TFBL";
 
-    internal bool BlocksWalking(int x, int y) => Ground[y][x] == 'W' || Props[y][x] is 'T' or 'F';
+    internal bool BlocksWalking(int x, int y) => Ground[y][x] is 'W' or '.' || Props[y][x] is 'T' or 'F';
 
     public IReadOnlyList<string> Validate() => Validate(null);
 
@@ -243,6 +243,11 @@ public sealed record TownLayout(
                     errors.Add($"{label} is built over water at ({x}, {y}). Place cottages on solid ground (decking 'D' works beside the sea), not on W.");
                     reportedWater = true;
                 }
+                if (!reportedWater && Ground[y][x] == '.')
+                {
+                    errors.Add($"{label} sits over empty canvas at ({x}, {y}). Paint solid ground under the entire cottage.");
+                    reportedWater = true;
+                }
                 if (!reportedProp && Props[y][x] is 'T' or 'F')
                 {
                     errors.Add($"{label} overlaps a {(Props[y][x] == 'T' ? "tree ('T')" : "fence ('F')")} on the props layer at ({x}, {y}). Only bushes ('B'), grass tufts ('L') and empty tiles ('.') may decorate a cottage footprint.");
@@ -263,6 +268,7 @@ public sealed record TownLayout(
 
             var blockers = new List<string>();
             if (Ground[entryY][entryX] == 'W') blockers.Add("water ('W')");
+            if (Ground[entryY][entryX] == '.') blockers.Add("empty canvas");
             if (Props[entryY][entryX] is 'T' or 'F')
             {
                 blockers.Add(Props[entryY][entryX] == 'T' ? "a tree ('T') on the props layer" : "a fence ('F') on the props layer");
@@ -310,6 +316,7 @@ public sealed record TownLayout(
 
         var blockers = new List<string>();
         if (Ground[point.Y][point.X] == 'W') blockers.Add("water ('W')");
+        if (Ground[point.Y][point.X] == '.') blockers.Add("empty canvas");
         if (Props[point.Y][point.X] is 'T' or 'F')
         {
             blockers.Add(Props[point.Y][point.X] == 'T' ? "a tree ('T') on the props layer" : "a fence ('F') on the props layer");

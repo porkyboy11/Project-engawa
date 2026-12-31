@@ -49,22 +49,155 @@
     "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
     "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
   ],
+  "interiors": [
+    {
+      "height": 6,
+      "id": "engawa_cottage_kitchen",
+      "objects": [
+        {
+          "height": 1,
+          "id": "kitchen_sink",
+          "interactionPoint": {
+            "x": 5,
+            "y": 1
+          },
+          "position": {
+            "x": 5,
+            "y": 0
+          },
+          "width": 1
+        },
+        {
+          "height": 3,
+          "id": "bed",
+          "interactionPoint": {
+            "x": 2,
+            "y": 1
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "width": 2
+        },
+        {
+          "height": 2,
+          "id": "table",
+          "interactionPoint": {
+            "x": 3,
+            "y": 3
+          },
+          "position": {
+            "x": 4,
+            "y": 3
+          },
+          "width": 2
+        },
+        {
+          "height": 1,
+          "id": "pot",
+          "interactionPoint": {
+            "x": 7,
+            "y": 1
+          },
+          "position": {
+            "x": 7,
+            "y": 0
+          },
+          "width": 1
+        }
+      ],
+      "width": 8
+    },
+    {
+      "height": 6,
+      "id": "next_door",
+      "objects": [
+        {
+          "height": 3,
+          "id": "bed",
+          "interactionPoint": {
+            "x": 5,
+            "y": 1
+          },
+          "position": {
+            "x": 6,
+            "y": 0
+          },
+          "width": 2
+        },
+        {
+          "height": 1,
+          "id": "kitchen_sink",
+          "interactionPoint": {
+            "x": 1,
+            "y": 1
+          },
+          "position": {
+            "x": 1,
+            "y": 0
+          },
+          "width": 1
+        },
+        {
+          "height": 1,
+          "id": "pot",
+          "interactionPoint": {
+            "x": 1,
+            "y": 4
+          },
+          "position": {
+            "x": 0,
+            "y": 4
+          },
+          "width": 1
+        },
+        {
+          "height": 2,
+          "id": "table",
+          "interactionPoint": {
+            "x": 3,
+            "y": 2
+          },
+          "position": {
+            "x": 1,
+            "y": 2
+          },
+          "width": 2
+        },
+        {
+          "height": 2,
+          "id": "futon",
+          "interactionPoint": {
+            "x": 4,
+            "y": 5
+          },
+          "position": {
+            "x": 4,
+            "y": 3
+          },
+          "width": 2
+        }
+      ],
+      "width": 8
+    }
+  ],
   "props": [
     "............................................",
     "..TL....T....LL.TL..........LL...T........L.",
     ".......L..LT.T....TL.LL..T..T....L.T....T...",
-    "....T...............T.B..L.....T............",
-    "LT.L.B..T...........L.......................",
-    "......................TL............LB...TL.",
-    ".....LT.............L.................T.B...",
-    "..L.....................T...................",
-    "..T.....L..............L.L..................",
-    "..B.....LL.............B...............T....",
-    ".......T.............T.................LL..L",
-    ".L....B..B..........L.................B.....",
-    "L.T.T.L...B.B.....B.B..TLB.B.....B.B.T.L..TL",
-    "..L....LL.L.L.....LL...L....L.....L......B..",
-    ".....L.......................L..L..L.L......",
+    "....T.........LL....T.B..L..T..T............",
+    "LT.L.B..FT......L.L.LF..F...........TF......",
+    "........F.........LLTFTLF...........TF...TL.",
+    ".....LT.F..........L.F..FT...........FT.B...",
+    "..L.....F............F..F............F......",
+    "..T.....F............F.LFL...........F......",
+    "..B.....FL...........F.BF............F.T....",
+    ".......TF............F..F............F.LL..L",
+    ".L....B.FB..........LF..F............FB.....",
+    "L.T.T.L.F.B.B....B.B.F..FB.B.....B.B.F.L..TL",
+    "..L....LF.L.L.....LL.F.LF...L.....L..F...B..",
+    ".....L..FFFFFF.FFFFFFF..FFFFFF.FFFFFFF......",
     "............................................",
     "............................................",
     "............................................",

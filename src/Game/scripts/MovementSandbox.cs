@@ -15,7 +15,9 @@ public partial class MovementSandbox : Node2D
 
     internal const int TileSize = 32;
     private Vector2 bounds;
-    private readonly SimulationClock clock = new(initialTicks: 8 * 60 * SimulationClock.DefaultTicksPerGameMinute);
+    private Household family = null!;
+    private WorldContentDocument document = null!;
+    private SimulationClock clock => family.Clock;
     private readonly List<(House House, Sprite2D Roof, Sprite2D Floor)> roofs = [];
     private Camera2D camera = null!;
     private KeySettings settings = null!;
@@ -33,11 +35,17 @@ public partial class MovementSandbox : Node2D
     private Person traveller = null!;
     private Resident resident = null!;
     private ResidentView residentView = null!;
+    private ResidentView childView = null!;
+    private ResidentView selected = null!;
+    private SeasideLight light = null!;
+    private TownAudio audio = null!;
+    private int weather;
 
     public override void _Ready()
     {
+        if (pending != null && OS.GetCmdlineUserArgs().Contains("--check-bindings")) PlayerAppearance = NeighbourAppearance = 0;
         // The scene is authoritative even before the next headless export.
-        // Only room contents and supplies come from the compiled snapshot here.
+        // Furniture, markers and terrain come from the scene; supplies from the compiler.
         CoastalMap map;
         try
         {
@@ -45,9 +53,12 @@ public partial class MovementSandbox : Node2D
             var scene = GetNode("Town");
             var warnings = scene.Call("paint_warnings").AsStringArray();
             if (warnings.Length > 0) throw new InvalidDataException(warnings[0]);
-            var town = WorldContentJson.ReadTown(Json.Stringify(scene.Call("snapshot")));
-            map = new CoastalMap(content with { Town = town });
-            world = new(map, content.Supplies ?? new([], [], []));
+            document = WorldContentJson.WithTown(content, Json.Stringify(scene.Call("snapshot")));
+            var restored = pending;
+            pending = null;
+            family = restored ?? new Household(document, WalkingSpeed);
+            map = family.Map;
+            world = family.World;
         }
         catch (InvalidDataException error)
         {
@@ -65,16 +76,25 @@ public partial class MovementSandbox : Node2D
             return;
         }
         bounds = new(map.Width * TileSize, map.Height * TileSize);
-        walker = new(map.Spawn, map.CanEnter, WalkingSpeed);
-        traveller = new("traveller", walker) { Needs = new(hunger: 30, thirst: 35) };
-        resident = new(map, world, traveller);
+        traveller = family.Player;
+        walker = traveller.Body;
+        resident = family.Aki;
         BuildWorld(map);
         camera = new() { Name = "Camera", PositionSmoothingEnabled = true, PositionSmoothingSpeed = 18, Zoom = Vector2.One * .75f };
         AddChild(camera);
         AddChild(hud);
         interactions = new(this, hud, world, traveller, clock);
         residentView = new(resident, world, Sprite("aki", Vector2.Zero, 0), NeighbourAppearance, hud);
+        childView = new(family.Mio, world, Sprite("mio", Vector2.Zero, 0), 0, hud);
+        selected = residentView;
+        residentView.Switch.Pressed += () => SelectResident(childView);
+        childView.Switch.Pressed += () => SelectResident(residentView);
         BuildHud();
+        BuildFamilyHud();
+        light = new(this, map, roofs, player, residentView.Sprite, childView.Sprite);
+        audio = new();
+        AddChild(audio);
+        audio.Start(hud, map, world, clock, traveller, [resident.Actor, family.Mio.Actor]);
         UpdateView();
         camera.ResetSmoothing();
         GD.Print($"Project Engawa town loaded: {map.Width} × {map.Height}");
@@ -91,11 +111,11 @@ public partial class MovementSandbox : Node2D
         return null;
     }
 
-    private Sprite2D Sprite(string art, Vector2 topLeft, int depth)
+    private Sprite2D Sprite(string art, Vector2 topLeft, int depth, Texture2D? texture = null)
     {
         var sprite = new Sprite2D
         {
-            Texture = GD.Load<Texture2D>($"res://assets/original/seaside/{art}.png"),
+            Texture = texture ?? GD.Load<Texture2D>($"res://assets/original/seaside/{art}.png"),
             Position = topLeft, Scale = Vector2.One * 2, Centered = false, ZIndex = depth
         };
         AddChild(sprite);
@@ -104,6 +124,7 @@ public partial class MovementSandbox : Node2D
 
     private void BuildWorld(CoastalMap map)
     {
+        var town = GetNode("Town");
         foreach (var house in map.Houses)
         {
             var top = new Vector2(house.Origin.X, house.Origin.Y) * TileSize;
@@ -111,11 +132,17 @@ public partial class MovementSandbox : Node2D
             foreach (var item in house.Room.Objects.OfType<InteractiveObjectDefinition>())
             {
                 var at = house.World(item.Position);
-                var prop = Sprite(item.Id == "kitchen_sink" ? "sink" : item.Id, Vector2.Zero, -2);
+                var prop = Sprite(item.Template == "kitchen_sink" ? "sink" : item.Template, Vector2.Zero, -2);
                 prop.Position = new Vector2(at.X, at.Y + item.Height) * TileSize - Vector2.Down * prop.Texture.GetHeight() * 2;
+                prop.Reparent(floor, false);
+                prop.Scale = Vector2.One;
+                prop.Position = (prop.Position - top) / 2;
+                prop.ZIndex = 1;
             }
-            var facade = house.Room.Id == "next_door" ? "neighbour" : "cottage";
-            var roof = Sprite(facade, top - new Vector2(16, 32), Depth((house.Door.Y + 1) * TileSize));
+            var nextDoor = house.Room.Id == "next_door";
+            var facade = nextDoor ? "neighbour" : house.Room.Id == "engawa_cottage_kitchen" ? "cottage" : house.Room.Id;
+            var texture = town.Call("house_texture", house.Room.Id).AsGodotObject() as Texture2D;
+            var roof = Sprite(facade, top - new Vector2(16, 32), Depth((house.Door.Y + 1) * TileSize), texture);
             roof.Name = facade;
             roofs.Add((house, roof, floor));
         }
@@ -129,24 +156,24 @@ public partial class MovementSandbox : Node2D
         var dx = Axis("walk_left", "walk_right");
         var dy = Axis("walk_up", "walk_down");
         if (!AnyMovementHeld() && !settings.IsOpen) waitForRelease = false;
-        var elapsed = clock.AdvanceRealSeconds(delta);
-        traveller.Needs.Advance(elapsed);
-        resident.Advance(elapsed);
+        var elapsed = family.Advance(delta);
         if (observing && !settings.IsOpen)
         {
-            if (dx != 0 || dy != 0) residentView.Follow(false);
+            if (dx != 0 || dy != 0) selected.Follow(false);
             camera.Position += new Vector2(dx, dy).Normalized() * (float)delta * 430 / camera.Zoom.X;
         }
         else if (!clock.IsPaused && !observing && !waitForRelease)
         {
             // Keep player controls comfortable even while fast-forwarding the calendar.
-            if (dx != 0 || dy != 0) threshold = null;
+            if (dx != 0 || dy != 0) { threshold = null; family.StopActivity(); }
             if (threshold is { } door) ApproachDoor(door, delta);
             else walker.Advance(delta, dx, dy);
         }
         if (!clock.IsPaused) character.Advance(walker, delta);
         interactions.Update(delta, dx != 0 || dy != 0);
         UpdateView(elapsed);
+        audio.Update(delta, camera.GetScreenCenterPosition(), settings.IsOpen || dialogue.Visible || interactions.IsOpen);
+        light.Update(clock, camera, delta, weather, !observing && roofs.Any(r => !r.Roof.Visible));
     }
 
     private static bool AnyMovementHeld() => Input.IsActionPressed("walk_left") || Input.IsActionPressed("walk_right") ||
@@ -172,15 +199,20 @@ public partial class MovementSandbox : Node2D
         player.Position = (centre + Vector2.Down * (float)(TileSize * FreeWalker.HalfSize)).Round();
         player.ZIndex = Depth(player.Position.Y);
         var hidden = false;
+        var childHidden = false;
         foreach (var (house, roof, floor) in roofs)
         {
             roof.Visible = !observing && !house.Contains(walker.Tile);
             floor.Visible = !roof.Visible;
             if (roof.Visible && house.Contains(resident.Actor.Body.Tile)) hidden = true;
+            if (roof.Visible && house.Contains(family.Mio.Actor.Body.Tile)) childHidden = true;
         }
         residentView.Update(clock, traveller, elapsed, !hidden);
-        if (!observing) camera.Position = centre;
-        else if (residentView.Following) camera.Position = residentView.Centre;
+        childView.Update(clock, traveller, elapsed, !childHidden);
+        UpdateFamilyHud();
+        // Leave sight of the beach above the hand HUD on the cottage path.
+        if (!observing) camera.Position = centre + Vector2.Down * (42 / camera.Zoom.Y);
+        else if (selected.Following) camera.Position = selected.Centre;
         var half = GetViewportRect().Size / (2 * camera.Zoom.X);
         var margin = half.Min(bounds / 2);
         camera.Position = camera.Position.Clamp(margin, bounds - margin);
@@ -191,7 +223,12 @@ public partial class MovementSandbox : Node2D
         foreach (var (speed, button) in speeds)
             button.Modulate = speed == clock.SpeedMultiplier ? Colors.White : new Color("8fabad");
         var target = interactions.Nearby();
-        hint.Text = observing ? $"{(residentView.Following ? "FOLLOWING AKI" : "OBSERVING")}    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
+        if (family.BorrowedId != null && !observing && !interactions.IsOpen && target == null && DoorInReach() == null)
+        {
+            hint.Text = "Borrowed · Return Aki’s coral mug to his table";
+            return;
+        }
+        hint.Text = observing ? $"{(selected.Following ? selected == childView ? "FOLLOWING MIO" : "FOLLOWING AKI" : "OBSERVING")}    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
             : interactions.IsOpen ? "Click an action   ·   Walk or Esc to close"
             : DoorInReach() is not null ? $"{KeySettings.KeyLabel("interact")}   Step onto threshold"
             : target is not null ? $"{KeySettings.KeyLabel("interact")}   {target.Definition.Name}   ·   Click to interact"
@@ -202,7 +239,9 @@ public partial class MovementSandbox : Node2D
     {
         observing = enabled;
         interactions.SetObserving(enabled);
+        selected = residentView;
         residentView.Observe(enabled);
+        childView.Observe(enabled, false);
         threshold = null;
         character.Advance(walker, 0);
         waitForRelease = true;
@@ -211,11 +250,34 @@ public partial class MovementSandbox : Node2D
         camera.ResetSmoothing();
     }
 
-    private void TogglePause() => clock.SetPaused(PauseReason.Manual, !clock.PauseReasons.Contains(PauseReason.Manual));
+    private void SelectResident(ResidentView view)
+    {
+        selected.Observe(true, false);
+        selected = view;
+        selected.Observe(true);
+        selected.Follow(true);
+    }
+
+    private void TogglePause()
+    {
+        clock.SetPaused(PauseReason.Manual, !clock.PauseReasons.Contains(PauseReason.Manual));
+        audio.Cue(clock.IsPaused ? "pause" : "resume");
+    }
+
+    private void Speed(int speed)
+    {
+        clock.SetSpeed(speed);
+        audio.Cue("speed_change");
+    }
 
     public override void _UnhandledInput(InputEvent e)
     {
         if (settings.IsOpen) return;
+        if (dialogue.Visible)
+        {
+            if (e is InputEventKey { Pressed: true, Keycode: Key.Escape }) EndChat();
+            return;
+        }
         if (e is InputEventKey { Pressed: true, Echo: false } key)
         {
             if (key.Keycode == Key.Escape && interactions.IsOpen) interactions.Close();
@@ -237,12 +299,17 @@ public partial class MovementSandbox : Node2D
                 else interactions.Notify(new(false, "Free a hand to use the doorway assist."));
             }
             else foreach (var speed in speeds.Keys)
-                if (e.IsActionPressed($"speed_{speed}")) clock.SetSpeed(speed);
+                if (e.IsActionPressed($"speed_{speed}")) Speed(speed);
         }
         if (e is InputEventMouseButton { Pressed: true } mouse)
         {
-            if (observing && mouse.ButtonIndex == MouseButton.Left)
-                residentView.Select(GetCanvasTransform().AffineInverse() * mouse.Position);
+            var at = GetCanvasTransform().AffineInverse() * mouse.Position;
+            if (mouse.ButtonIndex == MouseButton.Left)
+            {
+                var hit = childView.Hit(at) && childView.Sprite.Visible ? childView : residentView.Hit(at) && residentView.Sprite.Visible ? residentView : null;
+                if (hit != null && observing) { SelectResident(hit); return; }
+                if (hit != null && Talk(hit == childView ? family.Mio : resident)) return;
+            }
             if (mouse.ButtonIndex is MouseButton.Left or MouseButton.Right && !clock.IsPaused && !observing)
             {
                 threshold = null;
@@ -254,7 +321,7 @@ public partial class MovementSandbox : Node2D
         }
         if (observing && e is InputEventMouseMotion motion && motion.ButtonMask.HasFlag(MouseButtonMask.Middle))
         {
-            residentView.Follow(false);
+            selected.Follow(false);
             camera.Position -= motion.Relative / camera.Zoom.X;
         }
     }
@@ -286,12 +353,18 @@ public partial class MovementSandbox : Node2D
         {
             var button = new Button { Text = text, Flat = true, FocusMode = Control.FocusModeEnum.None,
                 MouseDefaultCursorShape = Control.CursorShape.PointingHand };
-            button.Pressed += click;
+            button.Pressed += () => { if (!dialogue.Visible && !settings.IsOpen) click(); };
             row.AddChild(button);
             return button;
         }
         pause = AddButton("Pause", TogglePause);
-        foreach (var speed in new[] { 1, 2, 4, 8 }) speeds[speed] = AddButton($"{speed}×", () => clock.SetSpeed(speed));
+        foreach (var speed in new[] { 1, 2, 4, 8 }) speeds[speed] = AddButton($"{speed}×", () => Speed(speed));
+        AddButton("Save", SaveGame).Name = "SaveGame";
+        AddButton("Load", LoadGame).Name = "LoadGame";
+        var conditions = new OptionButton { Name = "Weather", FocusMode = Control.FocusModeEnum.None, TooltipText = "Preview weather" };
+        foreach (var sky in new[] { "Auto", "Clear", "Rain", "Mist" }) conditions.AddItem(sky);
+        conditions.ItemSelected += index => weather = (int)index;
+        row.AddChild(conditions);
         var help = Panel(16, 487);
         hint.AddThemeFontSizeOverride("font_size", 14);
         hud.AddChild(help);

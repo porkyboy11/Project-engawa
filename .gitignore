@@ -12,6 +12,9 @@ export_credentials.cfg
 
 # Local exports and signing material
 /src/Game/assets/third_party/
+# Local recordings and source attachments are not release assets.
+/src/Game/assets/original/audio/
+/.codex-attachments/
 /art/inbox/
 /build/
 /exports/

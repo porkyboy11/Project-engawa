@@ -21,6 +21,10 @@ if (document.Supplies is { } supplies)
     var map = new CoastalMap(document);
     var world = new PhysicalWorld(map, supplies);
     Console.WriteLine($"Physical world: {world.Items.Count()} individual items across {world.Stations.Count} fixtures.");
+    var family = new Household(document);
+    family.AdvanceTicks(3 * 1440 * SimulationClock.DefaultTicksPerGameMinute);
+    foreach (var r in new[] { family.Aki, family.Mio })
+        Console.WriteLine($"{r.Name} after 3 days: meals={r.Meals}, drinks={r.Drinks}, sleeps={r.Naps}, conversations={r.Conversations}, page={r.Page}, joint walks={family.FamilyWalks}; {r.Goal}: {r.Reason}");
     foreach (var scenario in new[] { "normal", "missing mug", "no cups" })
     {
         var morning = new PhysicalWorld(map, supplies);

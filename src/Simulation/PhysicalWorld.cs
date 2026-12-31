@@ -36,8 +36,9 @@ public readonly record struct Outcome(bool Success, string Message);
 
 /// <summary>Shared physical actions for people in this world. Preview never mutates state;
 /// execution repeats the same checks, including reach and possession.</summary>
-public sealed class PhysicalWorld
+public sealed partial class PhysicalWorld
 {
+    public event Action<Person, Command, PhysicalItem?>? Committed;
     private readonly Dictionary<string, PhysicalItem> items = [];
     private readonly HashSet<Station> open = [];
     private readonly CoastalMap map;
@@ -72,7 +73,8 @@ public sealed class PhysicalWorld
 
     public PhysicalItem? At(ItemPlace place) => items.Values.FirstOrDefault(i => i.Place == place);
     public PhysicalItem? InHand(Person actor, Hand hand) => At(new Held(actor.Id, hand));
-    public bool HasFreeHand(Person actor) => InHand(actor, Hand.Left) is null || InHand(actor, Hand.Right) is null;
+    public bool HandFree(Person actor, Hand hand) => InHand(actor, hand) is null && !Linked(actor, hand);
+    public bool HasFreeHand(Person actor) => HandFree(actor, Hand.Left) || HandFree(actor, Hand.Right);
     public bool IsOpen(Station station) => open.Contains(station);
 
     public bool CanReach(Person actor, Station station)
@@ -91,8 +93,13 @@ public sealed class PhysicalWorld
     public Outcome Preview(Person actor, Command command) => Apply(actor, command, false);
     public Outcome Execute(Person actor, Command command)
     {
+        var before = command.ItemId is { } id ? items.GetValueOrDefault(id) : null;
         var result = Apply(actor, command, true);
-        if (result.Success) Revision++;
+        if (result.Success)
+        {
+            Revision++;
+            Committed?.Invoke(actor, command, before);
+        }
         return result;
     }
 
@@ -106,6 +113,7 @@ public sealed class PhysicalWorld
         var other = new Held(actor.Id, hand == Hand.Left ? Hand.Right : Hand.Left);
         var current = At(here);
         var second = At(other);
+        if (Linked(actor, hand) && verb is not (Verb.Open or Verb.Close)) return Fail("Holding hands.");
         var item = id is null ? null : items.GetValueOrDefault(id);
         if (verb is Verb.Take or Verb.Place or Verb.Store or Verb.Open or Verb.Close or Verb.Fill or Verb.Empty)
         {
@@ -114,7 +122,7 @@ public sealed class PhysicalWorld
             if (verb is Verb.Open or Verb.Close)
             {
                 if (fixture.StorageSlots == 0) return Fail("No cupboard here.");
-                if (current is not null && second is not null) return Fail("Free a hand for the cupboard.");
+                if (!HasFreeHand(actor)) return Fail("Free a hand for the cupboard.");
                 if (IsOpen(station) == (verb == Verb.Open)) return Fail("Cupboard already in that state.");
                 if (commit)
                 {
@@ -149,7 +157,7 @@ public sealed class PhysicalWorld
         switch (verb)
         {
             case Verb.SwitchHand:
-                if (second is not null) return Fail("Other hand is full.");
+                if (!HandFree(actor, other.Hand)) return Fail("Other hand is full.");
                 return Change(item with { Place = other }, $"Moved {name} to the other hand.");
             case Verb.Store:
             case Verb.Place:
@@ -183,7 +191,7 @@ public sealed class PhysicalWorld
         if ((verb is Verb.Fill or Verb.Empty) && !station!.Definition.Tap) return Fail("Find a sink.");
         if (verb == Verb.Fill)
         {
-            if (second is not null) return Fail("Free a hand for the tap.");
+            if (!HandFree(actor, other.Hand)) return Fail("Free a hand for the tap.");
             if (vessel.VolumeMl == vessel.CapacityMl) return Fail("Already full.");
             return Change(item with { Contents = vessel.Fill() }, $"Filled {name} to {vessel.CapacityMl} ml.");
         }

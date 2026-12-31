@@ -52,6 +52,7 @@ public sealed record FixtureDefinition(
     bool Tap = false)
 {
     public const int MaxSlotsPerType = 4;
+    public const int MaxStored = 48;
 
     public IReadOnlyList<string> Validate()
     {
@@ -63,7 +64,7 @@ public sealed record FixtureDefinition(
         if (string.IsNullOrWhiteSpace(ObjectId)) errors.Add($"{label} object id is required.");
         if (string.IsNullOrWhiteSpace(Name)) errors.Add($"{label} must have a name.");
         if (SurfaceSlots < 0 || SurfaceSlots > MaxSlotsPerType) errors.Add($"{label} surface slots must be between 0 and {MaxSlotsPerType}.");
-        if (StorageSlots < 0 || StorageSlots > MaxSlotsPerType) errors.Add($"{label} storage slots must be between 0 and {MaxSlotsPerType}.");
+        if (StorageSlots < 0 || StorageSlots > MaxStored) errors.Add($"{label} storage slots must be between 0 and {MaxStored}.");
         if (!Tap && SurfaceSlots == 0 && StorageSlots == 0) errors.Add($"{label} must provide a tap, surface slots, or storage slots.");
         return errors;
     }
@@ -76,7 +77,8 @@ public sealed record ItemSeed(
     string ObjectId,
     int Slot,
     bool Stored = false,
-    string? Owner = null)
+    string? Owner = null,
+    int Count = 1)
 {
     public IReadOnlyList<string> Validate()
     {
@@ -87,6 +89,7 @@ public sealed record ItemSeed(
         if (string.IsNullOrWhiteSpace(RoomId)) errors.Add($"{label} room id is required.");
         if (string.IsNullOrWhiteSpace(ObjectId)) errors.Add($"{label} object id is required.");
         if (Slot < 0) errors.Add($"{label} slot must not be negative.");
+        if (Count is < 1 or > FixtureDefinition.MaxStored) errors.Add($"{label} invalid stack seed count.");
         if (Owner is not null && string.IsNullOrWhiteSpace(Owner)) errors.Add($"{label} owner must not be blank when provided.");
         return errors;
     }
