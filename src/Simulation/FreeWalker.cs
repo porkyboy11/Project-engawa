@@ -10,6 +10,8 @@ public sealed class FreeWalker
     public double X { get; private set; }
     public double Y { get; private set; }
     public GridPosition Tile => new((int)Math.Floor(X), (int)Math.Floor(Y));
+    /// <summary>The direction the person most recently tried to face, even into a wall.</summary>
+    public GridPosition FacingDirection { get; private set; }
     public GridPosition LastDirection { get; private set; }
     public double DistanceTravelled { get; private set; }
 
@@ -30,6 +32,7 @@ public sealed class FreeWalker
         if (dx is < -1 or > 1) throw new ArgumentOutOfRangeException(nameof(dx));
         if (dy is < -1 or > 1) throw new ArgumentOutOfRangeException(nameof(dy));
         if (dx == 0 && dy == 0) return;
+        FacingDirection = new(dx, dy);
 
         var remaining = seconds * Speed / (dx != 0 && dy != 0 ? Math.Sqrt(2) : 1);
         while (remaining > Epsilon)

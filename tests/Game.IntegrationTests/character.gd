@@ -105,6 +105,14 @@ func run() -> void:
 	for sample in 56: await process_frame
 	check(player.position == Vector2(464, 768), "Stop at the water: %s" % player.position)
 	await check_idle(0)
+	# Move away, then look back into the blocked shoreline. The body must stay
+	# put, but the idle pose must turn towards the thing being faced.
+	await hold(["walk_up"], 5)
+	Input.action_press("walk_down")
+	for sample in 8: await process_frame
+	Input.action_release("walk_down")
+	check(player.frame >= 0 and player.frame < 4, "Blocked input must turn the sprite toward the water")
+	check(player.position == Vector2(464, 768), "Blocked input must not move through the water")
 	Input.action_release("walk_down")
 	if not failed: print("Engawa character passed")
 	quit(1 if failed else 0)

@@ -45,7 +45,10 @@ internal sealed class CharacterSprite
         var walking = distance > 0;
         stride = walking ? (stride + distance / TilesPerStride) % 1 : 0;
         idleSeconds = walking ? 0 : (idleSeconds + delta) % 1;
-        var direction = walker.LastDirection;
+        // Looking is intent; walking is what collision permitted. A character
+        // should still turn towards a cabinet they are trying to reach.
+        var direction = walker.FacingDirection.X != 0 || walker.FacingDirection.Y != 0
+            ? walker.FacingDirection : walker.LastDirection;
         if (!animated)
         {
             if (direction.X != 0) sprite.FlipH = direction.X < 0;
