@@ -164,3 +164,12 @@ for y,row in enumerate(pixels):
     for x,ch in enumerate(row):
         if ch!='.':box(x,y,1,1,colors[ch])
 save('traveller')
+
+# Standalone neighbour for installs without optional character sheets.
+canvas(16,24)
+colors.update(h='383545', b='6d5869', r='205264', e='31928d', d='354159', w='f5c568')
+for y,row in enumerate(pixels):
+    for x,ch in enumerate(row):
+        if ch!='.':box(x,y,1,1,colors[ch])
+box(2,4,3,1,gold);box(4,3,1,1,cream)
+save('aki')

@@ -7,6 +7,7 @@ public partial class MovementSandbox : Node2D
 {
     [ExportGroup("Character preview")]
     [Export(PropertyHint.Range, "0,10,1")] public int PlayerAppearance { get; set; } = 1;
+    [Export(PropertyHint.Range, "0,10,1")] public int NeighbourAppearance { get; set; } = 4;
     [Export] public Texture2D? PlayerSheetOverride { get; set; }
 
     [ExportGroup("Movement")]
@@ -30,22 +31,26 @@ public partial class MovementSandbox : Node2D
     private InteractionHud interactions = null!;
     private PhysicalWorld world = null!;
     private Person traveller = null!;
+    private Resident resident = null!;
+    private ResidentView residentView = null!;
 
     public override void _Ready()
     {
         var content = WorldContentJson.Read(Godot.FileAccess.GetFileAsString("res://content/generated/world.json"));
         var map = new CoastalMap(content);
         walker = new(CoastalMap.Spawn, map.CanEnter, WalkingSpeed);
-        traveller = new("traveller", walker);
+        traveller = new("traveller", walker) { Needs = new(hunger: 30, thirst: 35) };
         world = new(map, content.Supplies ?? new([], [], []));
+        resident = new(map, world, traveller);
         BuildWorld(map);
         AddChild(camera);
         AddChild(hud);
         interactions = new(this, hud, world, traveller, clock);
+        residentView = new(resident, world, Sprite("aki", Vector2.Zero, 0), NeighbourAppearance, hud);
         BuildHud();
         UpdateView();
         camera.ResetSmoothing();
-        GD.Print("Project Engawa Milestone 2 sandbox loaded");
+        GD.Print("Project Engawa Milestone 3 sandbox loaded");
     }
 
     private static Vector2 Centre(double x, double y) => new((float)(x + .5) * TileSize, (float)(y + .5) * TileSize);
@@ -99,9 +104,14 @@ public partial class MovementSandbox : Node2D
         var dx = Axis("walk_left", "walk_right");
         var dy = Axis("walk_up", "walk_down");
         if (!AnyMovementHeld() && !settings.IsOpen) waitForRelease = false;
-        clock.AdvanceRealSeconds(delta);
+        var elapsed = clock.AdvanceRealSeconds(delta);
+        traveller.Needs.Advance(elapsed);
+        resident.Advance(elapsed);
         if (observing && !settings.IsOpen)
+        {
+            if (dx != 0 || dy != 0) residentView.Follow(false);
             camera.Position += new Vector2(dx, dy).Normalized() * (float)delta * 430 / camera.Zoom.X;
+        }
         else if (!clock.IsPaused && !observing && !waitForRelease)
         {
             // Keep player controls comfortable even while fast-forwarding the calendar.
@@ -111,7 +121,7 @@ public partial class MovementSandbox : Node2D
         }
         if (!clock.IsPaused) character.Advance(walker, delta);
         interactions.Update(delta, dx != 0 || dy != 0);
-        UpdateView();
+        UpdateView(elapsed);
     }
 
     private static bool AnyMovementHeld() => Input.IsActionPressed("walk_left") || Input.IsActionPressed("walk_right") ||
@@ -131,16 +141,22 @@ public partial class MovementSandbox : Node2D
         if (walker.DistanceTravelled == before || (!align && distance <= delta * walker.Speed)) threshold = null;
     }
 
-    private void UpdateView()
+    private void UpdateView(long elapsed = 0)
     {
         var centre = new Vector2((float)walker.X, (float)walker.Y) * TileSize;
         player.Position = (centre + Vector2.Down * (float)(TileSize * FreeWalker.HalfSize)).Round();
         player.ZIndex = (int)player.Position.Y;
+        var hidden = false;
+        foreach (var (house, roof) in roofs)
+        {
+            roof.Visible = !observing && !house.Contains(walker.Tile);
+            if (roof.Visible && house.Contains(resident.Actor.Body.Tile)) hidden = true;
+        }
+        residentView.Update(clock, traveller, elapsed, !hidden);
         if (!observing) camera.Position = centre;
+        else if (residentView.Following) camera.Position = residentView.Centre;
         var half = GetViewportRect().Size / (2 * camera.Zoom.X);
         camera.Position = camera.Position.Clamp(half, Bounds - half);
-        foreach (var (house, roof) in roofs)
-            roof.Visible = !observing && !house.Contains(walker.Tile);
 
         var t = clock.Current;
         time.Text = $"DAY {t.TotalGameMinutes / 1440 + 1}    {t.Hour:00}:{t.Minute:00}";
@@ -148,7 +164,7 @@ public partial class MovementSandbox : Node2D
         foreach (var (speed, button) in speeds)
             button.Modulate = speed == clock.SpeedMultiplier ? Colors.White : new Color("8fabad");
         var target = interactions.Nearby();
-        hint.Text = observing ? $"OBSERVING    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
+        hint.Text = observing ? $"{(residentView.Following ? "FOLLOWING AKI" : "OBSERVING")}    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
             : interactions.IsOpen ? "Click an action   ·   Walk or Esc to close"
             : DoorInReach() is not null ? $"{KeySettings.KeyLabel("interact")}   Step onto threshold"
             : target is not null ? $"{KeySettings.KeyLabel("interact")}   {target.Definition.Name}   ·   Click to interact"
@@ -159,6 +175,7 @@ public partial class MovementSandbox : Node2D
     {
         observing = enabled;
         interactions.SetObserving(enabled);
+        residentView.Observe(enabled);
         threshold = null;
         character.Advance(walker, 0);
         waitForRelease = true;
@@ -197,6 +214,8 @@ public partial class MovementSandbox : Node2D
         }
         if (e is InputEventMouseButton { Pressed: true } mouse)
         {
+            if (observing && mouse.ButtonIndex == MouseButton.Left)
+                residentView.Select(GetCanvasTransform().AffineInverse() * mouse.Position);
             if (mouse.ButtonIndex is MouseButton.Left or MouseButton.Right && !clock.IsPaused && !observing)
             {
                 threshold = null;
@@ -207,7 +226,10 @@ public partial class MovementSandbox : Node2D
             camera.Zoom = Vector2.One * Math.Clamp(camera.Zoom.X + step, .75f, 2f);
         }
         if (observing && e is InputEventMouseMotion motion && motion.ButtonMask.HasFlag(MouseButtonMask.Middle))
+        {
+            residentView.Follow(false);
             camera.Position -= motion.Relative / camera.Zoom.X;
+        }
     }
 
     internal static PanelContainer Panel(float x, float y)

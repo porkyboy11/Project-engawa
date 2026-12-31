@@ -61,6 +61,7 @@ func run() -> void:
 	var sheet := ImageTexture.create_from_image(Image.create(384, 240, false, Image.FORMAT_RGBA8))
 	var scene: Node = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	scene.set("PlayerSheetOverride", sheet)
+	scene.set("NeighbourAppearance", 0)
 	root.add_child(scene)
 	await process_frame
 	await process_frame

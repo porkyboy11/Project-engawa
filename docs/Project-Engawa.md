@@ -1,10 +1,10 @@
 # Project Engawa — prototype action plan
 
-**Baseline:** 2026-12-31 · Draft 0.3 · Milestone 2 kitchen sandbox; no playable town yet.
+**Baseline:** 2026-12-31 · Draft 0.3 · Milestone 3 resident sandbox; no full town yet.
 
 This is the current prototype brief. The [earlier timber-route idea](design.md) and its experiment concern a possible future medieval fantasy game, not the first playable milestone. Keep them for reference. The working title is **Project Engawa**; the town name is undecided.
 
-**Current work:** Milestone 2 physical interaction playtest. See the [kitchen walkthrough](../README.md#try-the-kitchen) and [art folder guide](art-and-assets.md). The map is assembled at runtime; movement, doors and cutaways are a first pass, not the final town editor.
+**Current work:** Milestone 3 resident playtest. See [Aki and the missing mug](../README.md#aki-and-the-missing-mug), the [kitchen walkthrough](../README.md#try-the-kitchen) and the [art folder guide](art-and-assets.md). The map is assembled at runtime; movement, doors and cutaways are a first pass, not the final town editor.
 
 ## 1. What we are testing
 
@@ -151,7 +151,8 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 
 ### 3 — First autonomous resident
 
-- [ ] Add one NPC, navigation, interaction points, hunger, thirst, perception, basic planning, failed-plan recovery, NPC camera follow and a decision inspector.
+- [x] Add one NPC, navigation, interaction points, hunger, thirst, perception, basic planning, failed-plan recovery, NPC camera follow and a decision inspector.
+- **First pass:** Aki starts at the beach with memories of the items initially on the home table. Inspection is deliberate and requires reach; stored items also require an open cupboard. The routine selects a need and tries at most two places, with a game-hour cooldown after failure. No continuous sight, attribution, social reaction, broader town search or save/load yet. A* respects static obstacles; Aki can detour or hesitate for the player and then pass rather than permanently block a doorway. Inspecting the world with the camera does not affect memory.
 - **Pass:** move the resident's cup unseen. They check the expected location, visibly communicate confusion, discover it missing and seek a viable alternative without magically knowing where it went. Remove every available cup and run for several hours: no endless search loop or magical solution.
 
 ### 4 — A living household

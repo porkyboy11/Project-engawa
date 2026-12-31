@@ -39,6 +39,7 @@ func run() -> void:
 	scene = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	# Always exercise the portable fallback, even when optional art is installed.
 	scene.set("PlayerAppearance", 0)
+	scene.set("NeighbourAppearance", 0)
 	root.add_child(scene)
 	await process_frame
 	await process_frame

@@ -2,7 +2,7 @@
 
 Project Engawa is a small technical prototype for a living contemporary Japanese coastal town. You inherit a cottage by the beach and live alongside twenty residents whose needs, commitments, possessions, knowledge and relationships continue without you.
 
-**Status:** Milestone 2 kitchen prototype. Two furnished cottages, a road, a beach, two hands and a working tap. No residents, needs or saves yet. Read the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
+**Status:** Milestone 3 prototype. Two furnished cottages, a beach, working kitchens and one autonomous neighbour, Aki. Hunger and thirst are active; saves and the rest of the town are still to come. Read the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
 
 ## Local setup
 
@@ -22,6 +22,16 @@ Walk north with **W** through the blue cottage entrance. Walk south past the fen
 **WASD** moves freely, including between tile centres. Release to stop, or change direction immediately. Doors are automatic thresholds; tap **E** while standing just above or below a doorway for a short alignment assist. WASD cancels the assist. To experiment with pace, adjust **Movement → Walking Speed** on the sandbox root before running (default 4 tiles per second).
 
 To preview another character, open `scenes/movement_sandbox.tscn`, select the root node and set **Character Preview → Player Appearance** in the Inspector before running. **1–10** select [optional local sheets](docs/art-and-assets.md#local-character-preview); **0** or a missing sheet uses the original traveller. No download is needed to play.
+
+## Aki and the missing mug
+
+Press **O**, then click **Follow Aki** or click Aki on the beach below the red cottage. The inspector is a developer view: it compares Aki's belief about the coral mug with its actual location. Drag or use WASD to release follow; **Home** restores the player camera. **Space** pauses both people. Higher speeds accelerate Aki and the calendar, not your walking controls.
+
+1. For a normal morning, watch at 2× or 4×. Starting at 08:00, Aki gets thirsty at about 08:12 and hungry around 08:30. Aki searches the home table, uses the sink, drinks, puts the cup back and returns to the shore.
+2. Restart at 1×. You have about 31 real seconds before Aki sets off. Walk east along the road and into the red cottage. Take the coral mug from the table and step clear. Press **O** and follow. Aki still expects it at home until inspecting the table. Watch for the question and the cupboard search. Slow down to 1× to see the reaction.
+3. For a harder test, also take the spare blue cup from the cupboard under the red cottage sink. Aki defers an unsuccessful search for an hour of game time rather than checking every frame. Try returning a cup before the next search. Run `dotnet run --project src/SimulationRunner` to compare the three six-hour scenarios without Godot.
+
+Perception here means deliberate, in-reach inspections, not continuous vision or recognising who took an item. Aki only searches home. People can pass one another after a brief yield if a path is blocked. The character preview setting **Neighbour Appearance** defaults to 4, with a teal-shirted original fallback when local sheets are absent.
 
 ## Try the kitchen
 

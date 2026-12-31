@@ -25,6 +25,7 @@ internal sealed class InteractionHud
     private Hand active;
     private bool handMenu;
     private double remaining;
+    private long revision;
     public bool IsOpen => menu.Visible;
 
     public InteractionHud(Node2D scene, CanvasLayer hud, PhysicalWorld world, Person person, SimulationClock clock)
@@ -103,6 +104,7 @@ internal sealed class InteractionHud
 
     private void Refresh()
     {
+        revision = world.Revision;
         foreach (var prop in props.Values) prop.Visible = false;
         foreach (var item in world.Items)
         {
@@ -194,6 +196,11 @@ internal sealed class InteractionHud
     public void Update(double delta, bool walking)
     {
         if (IsOpen && (clock.IsPaused || walking)) Close();
+        if (revision != world.Revision)
+        {
+            Refresh();
+            if (IsOpen) BuildMenu();
+        }
         remaining -= delta;
         toast.Visible = remaining > 0 && bar.Visible;
     }

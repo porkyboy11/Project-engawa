@@ -47,6 +47,7 @@ func click(id: String) -> void:
 func run() -> void:
 	scene = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	scene.set("PlayerAppearance", 0)
+	scene.set("NeighbourAppearance", 0)
 	root.add_child(scene)
 	for i in 3: await process_frame
 	menu = scene.find_child("ActionMenu", true, false)
