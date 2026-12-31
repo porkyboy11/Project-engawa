@@ -17,7 +17,9 @@ pwsh -File tools/run-godot.ps1
 
 The launcher looks for `ENGAWA_GODOT_PATH`, PATH or the default Windows installation. The verification script also runs the content compiler and standalone runner. The old health check remains a separate scene.
 
-Walk north with **W** through the blue cottage entrance. Walk south past the fence to the beach. The red cottage is east along the road. **O** toggles observation (WASD or middle drag to pan, wheel to zoom); **Home** returns to your character. **Space** pauses; **1–4** change the calendar speed without speeding up walking. **Esc** opens key settings. Bindings save locally. Doors are automatic thresholds, not lockable objects.
+Walk north with **W** through the blue cottage entrance. Walk south past the fence to the beach. The red cottage is east along the road. **O** toggles observation (WASD or middle drag to pan, wheel to zoom); **Home** returns to your character. **Space** pauses; **1–4** change the calendar speed without speeding up walking. **Esc** opens key settings. Bindings save locally.
+
+**WASD** moves freely, including between tile centres. Release to stop, or change direction immediately. Doors are automatic thresholds; tap **E** while standing just above or below a doorway for a short alignment assist. WASD cancels the assist. To experiment with pace, adjust **Movement → Walking Speed** on the sandbox root before running (default 4 tiles per second).
 
 To preview another character, open `scenes/movement_sandbox.tscn`, select the root node and set **Character Preview → Player Appearance** in the Inspector before running. **1–10** select [optional local sheets](docs/art-and-assets.md#local-character-preview); **0** or a missing sheet uses the original traveller. No download is needed to play.
 

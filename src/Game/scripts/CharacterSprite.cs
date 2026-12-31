@@ -38,11 +38,10 @@ internal sealed class CharacterSprite
         sprite.Offset = new(0, Cell / 2 - 41); // The last seven rows are below the foot line.
     }
 
-    public void Advance(TileWalker walker, double delta)
+    public void Advance(FreeWalker walker, double delta)
     {
         var distance = walker.DistanceTravelled - lastDistance;
         lastDistance = walker.DistanceTravelled;
-        // Moving can be false at an exact tile boundary, even during a continuous walk.
         var walking = distance > 0;
         stride = walking ? (stride + distance / TilesPerStride) % 1 : 0;
         idleSeconds = walking ? 0 : (idleSeconds + delta) % 1;

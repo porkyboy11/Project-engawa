@@ -28,7 +28,7 @@ The longer-term ambition is a fantasy life sim with a living economy, generated 
 - Handcrafted, compact, contemporary rural Japanese coastal town. Include homes, a church, graveyard, supermarket, bar and beach. Give every building a usable interior on the same continuous map. Single storey; no door teleports or interior loading screens.
 - Simple original three-quarter top-down pixel art. Prioritise readable actions and placement over polish. Shelves may use static graphics regardless of stock. Decorative foliage need not be interactive.
 - Twenty NPCs **plus** the player. Handcraft households and occupations; generate personal details and coherent histories from a seed. Include children and family ties.
-- Eight-directional WASD movement, logical tiles with smooth transitions. Prevent diagonal corner cutting and diagonal speed advantages. Mouse movement is a later option, not required now.
+- Continuous eight-directional WASD movement. Stop, turn or reverse immediately, even mid-tile. Use a small foot collision box, wall sliding and normalised diagonals. The grid is for tracking items, placing furniture, possible future building and planning routes, not for locking people to tile centres. Mouse movement is a later option, not required now.
 - Default camera follows the player. Observation mode supports free pan, zoom, selecting and following an NPC through buildings, and returning to the player. Keep a visible indicator of the current mode and follow target. Following does not grant control or transfer knowledge.
 - Dollhouse visibility for the prototype. Keep roof and wall presentation independent of physical collision and sight so a more restrictive camera policy can be substituted later.
 - Real time with pause, visible clock and speed controls. One game day lasts **60 real minutes at 1×**. Conversations pause the world. Opening and closing a conversation must preserve any existing pause or speed setting.
@@ -93,7 +93,7 @@ At setup, reconcile the old root `project.godot` and README with the new layout.
 - Trial values: 32×32 pixel tiles, roughly 32×48 character sprites, four initial facing sprites for eight movement directions, approximately 192×192 tiles and 12 buildings. Test at cottage scale before locking art or map dimensions.
 - Use TileMapLayer for terrain and floors, reusable scenes/resources for rooms, doors, furniture and interactive objects. Separate roofs, occluders, visual layers and physical footprints. Sort sprites by their feet. Define interaction points, such as the space in front of the refrigerator.
 - Build a core-owned grid from map data. Plan paths using eight-way A* with diagonal costs and corner constraints. Track static blockers, dynamic doors/furniture and temporary occupants separately. Handle waiting, yielding, replanning and contention. The headless runner must not depend on Godot navigation nodes.
-- Persist logical positions and actions independently from render interpolation. Off-camera people still use the same world. Test invalid furniture layouts and blocked approaches during content validation.
+- Persist continuous positions in tile units, independently of pixel rounding; floor each coordinate to find the occupied cell. A route can use tile waypoints without forcing movement to finish on them. Off-camera people still use the same world. Test invalid furniture layouts and blocked approaches during content validation.
 
 ### Time and state
 
@@ -139,6 +139,7 @@ Each milestone is a proposed checkpoint. Verify the result before expanding scop
 
 - [x] Build a beach, road, furnished cottage and neighbouring building with entrances, cutaways and collision. Add smooth eight-way movement, follow/free cameras, clock, speed controls and editable bindings.
 - [x] Preview optional four-direction character sheets with distance-based walking and directional idle poses. Keep the original traveller available without external art.
+- [x] Replace forced tile steps in the sandbox with responsive continuous walking, preserving grid collision and door interaction. Keep `TileWalker` separate for discrete movement experiments.
 - **Later art direction:** male and female base dolls with clothing drawn over the body, sharing a foot pivot and pose timing. Flattened sheets are temporary. Character generation and any authoring tool are deferred.
 - **Pass:** walk from bed to beach to another interior without a load or crossing a wall. Confirm saved keybindings, diagonal speed, pause, clock and camera return. Observation mode cannot move or interact through the player, and returning requires fresh movement input.
 

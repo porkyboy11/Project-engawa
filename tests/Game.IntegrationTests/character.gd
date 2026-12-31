@@ -1,5 +1,5 @@
 extends SceneTree
-## At 20 fps a cardinal tile takes exactly five frames. No external art required.
+## Continuous walking at 20 fps: 6.4 px per frame, 32 px per tile. No external art required.
 const DIRECTIONS := ["walk_down", "walk_up", "walk_left", "walk_right"]
 const AXES := [Vector2.DOWN, Vector2.UP, Vector2.LEFT, Vector2.RIGHT]
 var player: Sprite2D
@@ -30,14 +30,17 @@ func check_idle(direction: int) -> void:
 		seen[player.frame] = true
 	check(seen.size() == 4, "Expected all four idle poses")
 
+func hold(actions: Array, frames: int) -> void:
+	for action in actions: Input.action_press(action)
+	for sample in frames: await process_frame
+	for action in actions: Input.action_release(action)
+
 func walk(direction: int) -> void:
 	var start := player.position
 	var first := 16 + 6 * direction
 	var seen := {}
 	Input.action_press(DIRECTIONS[direction])
 	for sample in 10:
-		# Release during the second tile. Its remaining distance must still animate.
-		if sample == 7: Input.action_release(DIRECTIONS[direction])
 		await process_frame
 		check(player.frame >= first and player.frame < first + 6, "Walk interrupted at frame %d" % player.frame)
 		seen[player.frame] = true
@@ -49,8 +52,9 @@ func walk(direction: int) -> void:
 				await process_frame
 				check(player.position == position and player.frame == pose, "Pause must freeze mid-stride")
 			toggle_pause()
+	Input.action_release(DIRECTIONS[direction])
 	check(seen.size() == 6, "Expected a full walk cycle")
-	check(player.position == start + AXES[direction] * 64, "Release must finish the second tile")
+	check(player.position == start + AXES[direction] * 64, "Ten frames must cover two tiles")
 	await check_idle(direction)
 
 func run() -> void:
@@ -62,23 +66,44 @@ func run() -> void:
 	await process_frame
 	player = scene.get_node("Traveller") as Sprite2D
 	check(player.texture == sheet and player.hframes == 8 and player.vframes == 5, "Expected synthetic sheet")
-	check(player.position == Vector2(464, 440) and player.offset == Vector2(0, -17), "Check foot pivot at spawn")
+	check(player.position == Vector2(464, 440) and player.offset == Vector2(0, -17), "Feet must sit 8 px below logical centre at spawn")
 	await check_idle(0)
 	for direction in 4: await walk(direction)
+	# Releasing mid-tile stops at once; the old step-finishing rule is gone.
+	await hold(["walk_right"], 2)
+	check(player.position == Vector2(477, 440), "Two frames right is 12.8 px, rounded to 477")
+	await check_idle(3)
+	await hold(["walk_left"], 2)
+	# Turning mid-tile takes effect on the very next frame, including into and out of diagonals.
+	await hold(["walk_right"], 2)
+	check(player.position == Vector2(477, 440), "Mid-tile before turning")
+	await hold(["walk_left", "walk_down"], 1)
+	check(player.position == Vector2(472, 445), "Immediate diagonal turn mid-tile: %s" % player.position)
+	check(player.frame >= 28 and player.frame < 34, "Diagonal must face left: %d" % player.frame)
+	await hold(["walk_down"], 1)
+	check(player.position == Vector2(472, 451), "Immediate turn from diagonal to down: %s" % player.position)
+	check(player.frame >= 16 and player.frame < 22, "Down turn must face down: %d" % player.frame)
+	await hold([], 1)
+	check(player.position == Vector2(472, 451), "Release after turning must stop at once")
+	await hold(["walk_up"], 1)
+	await hold(["walk_right", "walk_up"], 1)
+	await hold(["walk_left"], 2)
+	# Diagonal movement starts on its first frame at normalised speed (4.525 px per axis).
 	Input.action_press("walk_right")
 	Input.action_press("walk_down")
-	for sample in 4:
+	for sample in 10:
 		await process_frame
-		check(player.frame >= 34 and player.frame <= 39, "Diagonal must face right")
+		if sample == 0: check(player.position == Vector2(469, 445), "Diagonal must move on its first frame: %s" % player.position)
+		check(player.frame >= 34 and player.frame < 40, "Diagonal must face right: %d" % player.frame)
 	Input.action_release("walk_right")
 	Input.action_release("walk_down")
-	for sample in 5: await process_frame
-	check(player.position == Vector2(496, 472), "Diagonal must finish one tile")
+	check(player.position == Vector2(509, 485), "Ten diagonal frames cover two tiles along the diagonal")
 	await check_idle(3)
-	# Walk south until blocked at the sea, then keep holding the key.
+	await hold(["walk_left", "walk_up"], 10)
+	# Hold south through the gap until the sea stops us at logical y = 23.75 tiles (sprite y = 768).
 	Input.action_press("walk_down")
-	for sample in 50: await process_frame
-	check(player.position.y == 760, "Stop at the water")
+	for sample in 56: await process_frame
+	check(player.position == Vector2(464, 768), "Stop at the water: %s" % player.position)
 	await check_idle(0)
 	Input.action_release("walk_down")
 	if not failed: print("Engawa character passed")

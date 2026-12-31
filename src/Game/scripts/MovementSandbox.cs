@@ -9,18 +9,22 @@ public partial class MovementSandbox : Node2D
     [Export(PropertyHint.Range, "0,10,1")] public int PlayerAppearance { get; set; } = 1;
     [Export] public Texture2D? PlayerSheetOverride { get; set; }
 
+    [ExportGroup("Movement")]
+    [Export(PropertyHint.Range, "1,8,0.25")] public double WalkingSpeed { get; set; } = 4;
+
     private const int TileSize = 32;
     private static readonly Vector2 Bounds = new(CoastalMap.Width * TileSize, CoastalMap.Height * TileSize);
     private readonly SimulationClock clock = new(initialTicks: 8 * 60 * SimulationClock.DefaultTicksPerGameMinute);
     private readonly List<(House House, Sprite2D Roof)> roofs = [];
-    private readonly Camera2D camera = new() { Name = "Camera", PositionSmoothingEnabled = true, PositionSmoothingSpeed = 10, Zoom = Vector2.One * .75f };
+    private readonly Camera2D camera = new() { Name = "Camera", PositionSmoothingEnabled = true, PositionSmoothingSpeed = 18, Zoom = Vector2.One * .75f };
     private readonly KeySettings settings = new();
     private readonly CanvasLayer hud = new();
     private readonly Label time = new(), hint = new();
     private readonly Dictionary<int, Button> speeds = [];
     private Button pause = null!;
     private Sprite2D player = null!;
-    private TileWalker walker = null!;
+    private FreeWalker walker = null!;
+    private GridPosition? threshold;
     private bool observing, waitForRelease;
     private CharacterSprite character = null!;
 
@@ -28,7 +32,7 @@ public partial class MovementSandbox : Node2D
     {
         var content = WorldContentJson.Read(Godot.FileAccess.GetFileAsString("res://content/generated/world.json"));
         var map = new CoastalMap(content);
-        walker = new(CoastalMap.Spawn, map.CanEnter);
+        walker = new(CoastalMap.Spawn, map.CanEnter, WalkingSpeed);
         BuildWorld(map);
         AddChild(camera);
         AddChild(hud);
@@ -87,7 +91,9 @@ public partial class MovementSandbox : Node2D
         else if (!clock.IsPaused && !observing && !waitForRelease)
         {
             // Keep player controls comfortable even while fast-forwarding the calendar.
-            walker.Advance(delta, dx, dy);
+            if (dx != 0 || dy != 0) threshold = null;
+            if (threshold is { } door) ApproachDoor(door, delta);
+            else walker.Advance(delta, dx, dy);
         }
         if (!clock.IsPaused) character.Advance(walker, delta);
         UpdateView();
@@ -97,16 +103,29 @@ public partial class MovementSandbox : Node2D
         Input.IsActionPressed("walk_up") || Input.IsActionPressed("walk_down");
     private static int Axis(string minus, string plus) => (Input.IsActionPressed(plus) ? 1 : 0) - (Input.IsActionPressed(minus) ? 1 : 0);
 
+    // E is an optional short assist. Line up with the opening, then step onto
+    // the threshold with the same collision checks as walking. WASD cancels it.
+    private void ApproachDoor(GridPosition door, double delta)
+    {
+        var dx = door.X + .5 - walker.X;
+        var dy = door.Y + .5 - walker.Y;
+        var align = Math.Abs(dx) > 1e-8;
+        var distance = Math.Abs(align ? dx : dy);
+        var before = walker.DistanceTravelled;
+        walker.Advance(Math.Min(delta, distance / walker.Speed), align ? Math.Sign(dx) : 0, align ? 0 : Math.Sign(dy));
+        if (walker.DistanceTravelled == before || (!align && distance <= delta * walker.Speed)) threshold = null;
+    }
+
     private void UpdateView()
     {
-        var centre = Centre(walker.X, walker.Y);
-        player.Position = (centre + Vector2.Down * (TileSize / 4)).Round();
+        var centre = new Vector2((float)walker.X, (float)walker.Y) * TileSize;
+        player.Position = (centre + Vector2.Down * (float)(TileSize * FreeWalker.HalfSize)).Round();
         player.ZIndex = (int)player.Position.Y;
         if (!observing) camera.Position = centre;
         var half = GetViewportRect().Size / (2 * camera.Zoom.X);
         camera.Position = camera.Position.Clamp(half, Bounds - half);
         foreach (var (house, roof) in roofs)
-            roof.Visible = !observing && !house.Contains(walker.Tile) && !house.Contains(walker.Target);
+            roof.Visible = !observing && !house.Contains(walker.Tile);
 
         var t = clock.Current;
         time.Text = $"DAY {t.TotalGameMinutes / 1440 + 1}    {t.Hour:00}:{t.Minute:00}";
@@ -121,7 +140,7 @@ public partial class MovementSandbox : Node2D
     private void Observe(bool enabled)
     {
         observing = enabled;
-        walker.Stop();
+        threshold = null;
         character.Advance(walker, 0);
         waitForRelease = true;
         camera.PositionSmoothingEnabled = !enabled;
@@ -140,12 +159,12 @@ public partial class MovementSandbox : Node2D
             else if (e.IsActionPressed("observe")) Observe(!observing);
             else if (e.IsActionPressed("home_camera")) Observe(false);
             else if (e.IsActionPressed("pause_time")) TogglePause();
-            else if (e.IsActionPressed("interact") && !observing && !clock.IsPaused && !walker.Moving)
+            else if (e.IsActionPressed("interact") && !observing && !clock.IsPaused && !AnyMovementHeld())
             {
                 // Step across an adjacent threshold; doors also open automatically when walking.
                 foreach (var (house, _) in roofs)
                     if (walker.Tile.X == house.Door.X && Math.Abs(walker.Tile.Y - house.Door.Y) == 1)
-                        walker.Advance(.001, 0, house.Door.Y - walker.Tile.Y);
+                        threshold = house.Door;
             }
             else foreach (var speed in speeds.Keys)
                 if (e.IsActionPressed($"speed_{speed}")) clock.SetSpeed(speed);
@@ -199,6 +218,7 @@ public partial class MovementSandbox : Node2D
         settings.VisibilityChanged += () =>
         {
             shade.Visible = settings.IsOpen;
+            threshold = null;
             clock.SetPaused(PauseReason.Menu, settings.IsOpen);
             waitForRelease = true;
         };

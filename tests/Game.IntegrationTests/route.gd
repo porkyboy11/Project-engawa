@@ -76,18 +76,27 @@ func run() -> void:
 	for frame in 10: await process_frame
 	check(clock.text.ends_with("08:01"), "8x speed advances the visible clock")
 	key("speed_1")
-	await walk("walk_up", 8)
-	check(!cottage.visible and neighbour.visible and player.position.y == 184, "Enter cottage and stop at back wall")
+	await walk("walk_up", 1)
+	Input.action_press("walk_right")
+	await process_frame
+	Input.action_release("walk_right")
+	key("interact")
+	for frame in 9: await process_frame
+	check(!cottage.visible and player.position == Vector2(464, 376), "E aligns an off-centre approach to the threshold")
+	await walk("walk_up", 7)
+	check(!cottage.visible and neighbour.visible and player.position.y == 176, "Enter cottage and stop at back wall")
 	await walk("walk_down", 20)
-	check(cottage.visible and player.position.y == 760, "Reach beach and stop at water")
+	check(cottage.visible and player.position.y == 768, "Reach beach and stop at water")
 	await walk("walk_up", 10)
 	await walk("walk_right", 16)
 	await walk("walk_up", 4)
-	check(!neighbour.visible and player.position == Vector2(976, 312), "Enter neighbour's house")
+	check(!neighbour.visible and player.position == Vector2(976, 320), "Enter neighbour's house")
+	Input.action_press("walk_left")
+	await process_frame
 	var here := player.position
+	check(here.x < 976 and here.x > 960, "One frame starts a partial step")
 	var old_camera := camera.position
 	key("observe")
-	Input.action_press("walk_left")
 	for frame in 8: await process_frame
 	check(player.position == here and camera.position.x < old_camera.x and !cottage.visible, "Observation must move only the camera")
 	key("home_camera")
