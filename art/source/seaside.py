@@ -104,7 +104,8 @@ for name,shades,wall in [('cottage',('273647','405268','566f7c','809396'),'ecd39
     for y in range(133,144,4):
         rim(7,y,162,5,wood);box(8,y,160,1,'d59761')
     rim(68,141,24,5,'b28363');box(69,141,22,1,'fbd598')
-    box(8,74,160,9,'36304959')
+    # Shade the opaque plaster and beams, not the scenery behind the house.
+    img.alpha_composite(Image.new('RGBA',(160,9),'#36304959'),(8,74))
     for x in (64,95):
         box(x,78,1,10,ink);oval(x-4,85,9,13,'9a3b36');oval(x-3,85,6,12,'ec6641');box(x-1,86,2,9,'ffae52');box(x-2,96,5,2,ink)
     a,b,c,e=shades
@@ -120,6 +121,7 @@ for name,shades,wall in [('cottage',('273647','405268','566f7c','809396'),'ecd39
     for x in range(16,161,10):box(x,12,2,5,a)
     pot(16,142);pot(106,141);pot(118,141)
     rim(142,120,16,16,'85563e');box(143,122,14,1,gold)
+    assert img.getchannel('A').crop((8,74,168,83)).getextrema() == (255,255), f'{name}: translucent eaves'
     save(name)
 
 canvas(160,128)
