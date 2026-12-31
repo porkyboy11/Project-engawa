@@ -1,11 +1,14 @@
 # Engawa art and asset workflow
 
+The [master document](Project-Engawa.md#art-and-sound) sets the visual direction. The project owner made the added locale, landscape and room artwork with ChatGPT Codex. Its drawing sources, PNGs, Godot palettes and example scenes are part of the repository. This does not change the rules for third-party packs or local recordings.
+
 ## Where to put things (relative to the repository root)
 
 | What | Folder | Git |
 | --- | --- | --- |
 | Your own editable art (`.pvx`, `.pxo`, `.psd`) | `art/source/` | Can be committed |
 | Your own exported PNGs for the game | `src/Game/assets/original/` (`res://assets/original/`) | Can be committed |
+| Optional local recordings | `src/Game/assets/original/audio/` | Ignored; [sound guide](audio.md) |
 | Found packs, ZIPs and licences awaiting review | `art/inbox/<pack>/` | Ignored, outside Godot |
 | Locally imported third-party files for manual use | `src/Game/assets/third_party/<pack>/` | Ignored, visible to Godot |
 
@@ -21,13 +24,11 @@ In `movement_sandbox.tscn`, select the root node and change **Character Preview 
 
 The prototype reads a row-major grid of eight 48×48 cells per row. Start at frame 0: down, up, left, right with four idle frames each, then the same order with six walking frames each. Walking crosses row boundaries. The foot anchor is (24, 41) within each cell. Diagonals use the side-facing animation. This is a test format, not a commitment to use flattened characters for the finished game.
 
-## Current recommendation
+## Art used in play
 
-The playable coast uses [two editable Godot layers](paint-your-town.md), not `coast.png`. Keep the old blockout as reference. Original terrain and garden art can be rebuilt with Pillow: `python art/source/terrain.py`, `python art/source/garden.py`, then `python art/source/brushes.py`. The last script derives only the palette icons. Terrain is 16 px at source, displayed at 32 px. In `terrain.png`, rows 0–4 are material variants, 5–7 are grass/path/water masks (NW=1, NE=2, SW=4, SE=8), 8 is road trim, and 9–12 hold the continuous meadow. Each 64 × 80 cell in `garden.png` uses the same (32,72) pivot. Keep material/brush order stable: the scene stores brush coordinates.
+The [playable town](paint-your-town.md) uses Ground and Garden for physical terrain and props. Ornaments and LocaleArt add decorative strokes. `coast.png` is an old blockout. Terrain is 16 px at source, displayed at 32 px. In `terrain.png`, rows 0–4 are material variants, 5–7 are grass/path/water masks (NW=1, NE=2, SW=4, SE=8), 8 is road trim, and 9–12 hold the continuous meadow. Garden uses the 64 × 80 `garden.png` atlas for fence connections (pivot 32,72) and the `wilds` and `grove` sheets for plants. Keep material/brush order stable: the scene stores brush coordinates.
 
-Use simple original placeholder art for Milestone 1 while the physical architecture is being tested. Pivxel is a strong collaborative tool for exact pixel-grid drawing, previews, linting, sprite sheets and CLI/MCP automation. Pixelorama and Photoshop remain good manual editors; Photoshop is already installed. Blender is not part of the 2D prototype workflow.
-
-Pivxel and Pixelorama were both tested locally on 2026-12-31. A small Pivxel neko was created, previewed and exported as PNG; Pixelorama opened the PNG headlessly. The test output lives outside the repository and is not game content.
+The included traveller, Aki and Mio sprites work without external sheets. Use **0** for both appearance settings when capturing original-only screenshots. Photoshop, Pixelorama and Pivxel are optional editors, not build dependencies.
 
 ## Locale tilesets
 
@@ -35,13 +36,29 @@ Open `res://world/art/hillside_lane.tscn` for an editable [street with cottages,
 
 Open `res://world/art/flowering_grove.tscn` for an editable [planting example](images/flowering-grove.png). Select **Flowering trees and understory** for ten canopy shapes, ferns, shrubs, flower clumps and fallen petals.
 
-Open `res://world/art/locale_showcase.tscn` in Godot for six painted examples, or browse the [full tile catalog](images/locale-tilesets.png).
+Open `res://world/art/locale_showcase.tscn` in Godot for [six painted examples](images/locale-showcase.png), or browse the [full tile catalog](images/locale-tilesets.png).
 
 In `res://world/town.tscn`, expand **LocaleArt** in the Scene tree. Pick **Scenery** or **Details**, then use **TileMap → Tiles** to pick a category and paint its individual brushes. Each stroke places a sprite at the centre of the selected cell. Use **Details** to stack a second sprite on a cell, such as a tea set on a table. Use **Surfaces** for flooring and ground finishes. Choose among the four swatches in each row to vary the surface pattern.
 
 The paint palettes contain 145 scenery and furniture brushes and 32 surfaces. Locale paint is decorative. Use the existing Ground and Garden layers for water and obstacles, and the room tools for usable furniture. The new harbour and cedar cottages are the two playable houses. The separate cottage textures in `res://assets/original/locales/` share a 176 × 160 canvas and a door anchor at (80, 144). Select **PlayerCottage** or **FamilyCottage** and assign any of the five cottage textures to **Cottage → Facade Art** to swap its exterior.
 
-Run `python -B art/source/terrain.py`, `python -B art/source/locales.py` and `python -B art/source/brushes.py` in order with Pillow to rebuild the pack, brush resources, sample scene and catalog. The native art uses 16 px per ground cell. Each scenery sheet has 192 × 176 regions with a foot pivot at (96, 160). Godot renders the native pixels at 2×. Add brushes at the end of their category so existing paint keeps its original atlas coordinates.
+The native art uses 16 px per ground cell. Each scenery sheet has 192 × 176 regions with a foot pivot at (96, 160). Godot renders the native pixels at 2×. Append brushes to the end of their category so existing paint keeps its atlas coordinates.
+
+## Optional source rebuild
+
+Playing or painting does **not** require Python. To change generated art, work in a copy first, with Python and Pillow installed. These scripts write directly over their outputs, including the three example scenes. Duplicate an example under another name before using it as your own map. Run from the repository root:
+
+```powershell
+python -B art/source/seaside.py     # blockout, room, furnishings, traveller, Aki
+python -B art/source/household.py   # Mio, futon, almanac and ornaments
+python -B art/source/kitchen.py     # portable kitchen item icons
+python -B art/source/garden.py      # garden and fence atlas
+python -B art/source/terrain.py     # terrain and continuous meadow
+python -B art/source/locales.py     # locale atlases, palettes, examples and catalog
+python -B art/source/brushes.py     # Ground/Garden swatches; run last
+```
+
+Review both the pixels and the diff before replacing tracked art. PNG encoders and label rendering can differ between environments; a full rebuild may also change older blockout sprites. Do not commit unrelated output churn. Reimport in Godot and check a painted path, doorway and cutaway at gameplay scale.
 
 ## Candidate furniture pack
 

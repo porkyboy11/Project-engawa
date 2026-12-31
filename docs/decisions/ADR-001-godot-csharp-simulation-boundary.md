@@ -10,6 +10,8 @@ Project Engawa needs a hand-authored 2D world and an autonomous simulation. The 
 
 Use Godot 4.8 .NET as the visual client and editor, with a standalone C# simulation library targeting .NET 10. The simulation library has no Godot reference. A headless content compiler converts authored JSON into validated generated JSON consumed by both the Godot client and the simulation runner.
 
+**4.0 implementation note:** the client overlays the saved town scene's layout and interiors on compiled content for immediate F5 iteration. The runner uses the exported snapshot. The client and compiler both use `WorldContentJson.WithTown` to assemble that content. See [content flow](../Project-Engawa.md#content-flow) and the [repository map](../repository-map.md) for the export step.
+
 The initial implementation stays single-threaded and uses ordinary C# types. We will not introduce an ECS framework, a custom logic language or native code until profiling or authoring evidence justifies it.
 
 ## Consequences

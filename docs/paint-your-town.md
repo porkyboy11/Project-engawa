@@ -20,6 +20,7 @@ For a navigation experiment, put **one** fence post on the path directly above A
 | Ground | Grass, dirt path, sand, water, asphalt, wood decking | Water blocks movement. Erasing restores grass inside Map Size, empty space outside unless Garden is painted. Paint straight roads three squares wide for automatic kerbs and a dashed line. |
 | Garden | Tree, fence, hydrangea, wild grass | Only the tree's base square and the fence block movement. Each square holds one garden brush, independent of its ground. Erase at the trunk or foot, not the leaves. |
 | Ornaments | Small trees, flowers, grasses, stones and garden details | Decorative only. These can overlap Garden without replacing it. They do not extend the map or change collision. |
+| LocaleArt → Surfaces, Scenery, Details | [Floor finishes and scenery palettes](art-and-assets.md#locale-tilesets) | Decorative only. Paint over playable ground, not instead of it. A painted table has no slots; a painted house has no room. |
 
 **Fencing a garden:** Use the second Garden brush for every direction. Draw along a row, then straight up or down from the last square. Corners, ends, T-junctions and crossings appear automatically. Diagonally touching squares stay separate. Right-click one square to open a gap for a path; the neighbouring ends will cap themselves.
 
@@ -49,4 +50,6 @@ If **F5** shows a layout message, read the coordinates, press **F8**, then erase
 dotnet run --project src/ContentCompiler
 ```
 
-Alternatively `pwsh -File tools/verify-foundation.ps1` builds, imports, exports, validates and runs the full suite. `content/authored/town.json` is an **export** in normalized coordinates, not a second map to edit. The compiler combines it with the authored rooms and supplies into `content/generated/world.json`. Commit both snapshots with the scene. Some regression tests drive precise routes on the original starting map: intentional changes to spawns, furniture, water or those routes can require updating the tests. A failing recorded walk doesn't necessarily mean your new map is invalid.
+Alternatively `pwsh -File tools/verify-foundation.ps1` builds, imports, exports, validates and runs the full suite. `content/authored/town.json` is an **export** in normalized coordinates, not a second map to edit. Its `interiors` replace the base rooms from `rooms.json`. The compiler combines the result with `supplies.json` to produce `content/generated/world.json`. Commit both snapshots when they change alongside the scene. See the [repository map](repository-map.md) for the two loading paths.
+
+Some regression tests drive precise routes on the starting map. Intentional changes to spawns, furniture, water or those routes can require updating the tests. A failing recorded walk doesn't necessarily mean your new map is invalid.

@@ -2,7 +2,11 @@
 
 Project Engawa is a life-simulation prototype set in a contemporary Japanese coastal town. You inherit a cottage by the beach. Your neighbours, Aki and his daughter Mio, live their own lives next door. Twenty residents are the longer-term goal.
 
-**Status: Milestone 4.0, household prototype.** [Paint the coast](docs/paint-your-town.md), [place and furnish cottages](docs/furnish.md) or [set up optional local audio](docs/audio.md). See the [prototype plan](docs/Project-Engawa.md) and [art folder guide](docs/art-and-assets.md). The earlier [fantasy design brief](docs/design.md) remains for reference.
+**Milestone 4.0 · Living household complete at prototype scale.** The next planned milestone is the town. A painted shop is currently scenery, not a trading business.
+
+- **[Master design & technical document](docs/Project-Engawa.md)** — the vision, design decisions, current build, limits and acceptance checks for what comes next.
+- **[Repository map](docs/repository-map.md)** — where to start, which files to edit, what gets generated and how to verify a change.
+- **Make something:** [paint the coast](docs/paint-your-town.md) · [furnish a cottage](docs/furnish.md) · [browse the art palettes](docs/art-and-assets.md#locale-tilesets) · [set up local audio](docs/audio.md).
 
 ## Local setup
 
@@ -15,7 +19,7 @@ pwsh -File tools/verify-foundation.ps1
 pwsh -File tools/run-godot.ps1
 ```
 
-The launcher looks for `ENGAWA_GODOT_PATH`, PATH or the default Windows installation. The verification script also runs the content compiler and standalone runner. The old health check remains a separate scene.
+The launcher looks for `ENGAWA_GODOT_PATH`, PATH or the default Windows installation. Set `ENGAWA_GODOT_PATH` to the Godot .NET executable for integration tests on a nonstandard installation. Verification exports the saved town and rebuilds both tracked JSON snapshots. The original sprites are included; a fresh checkout is deliberately silent without the optional recordings.
 
 Walk north with **W** through the blue cottage entrance. Walk south past the fence to the beach. The red cottage is east along the road. **O** toggles observation (WASD or middle drag to pan, wheel to zoom); **Home** returns to your character. **Space** pauses; **1–4** change the calendar speed without speeding up walking. **Esc** opens key settings. Bindings save locally.
 
@@ -47,7 +51,7 @@ Perception here means deliberate, in-reach inspections, not continuous vision or
 3. Return to the table for the coral mug. Click the hand holding the blue cup (or press **Q** for left, **R** for right). Drink once, then pour twice: 250 ml minus 50 ml leaves 200 ml, but the mug only fits 180 ml. The blue cup should keep 20 ml, even after you put it down and pick it up again.
 4. Try eating a rice ball or wearing the straw hat from the cupboard under the sink. Hands and worn items appear in the HUD, not as layers on the character yet. The hand menus also let you choose which hand to use for pickup.
 
-Walking or **Esc** dismisses the action menu. Item actions are immediate, unavailable during pause or observation, and reset when you restart. A full surface or occupied hand won't silently displace an item. Table and cupboard slots are assigned first-free.
+Walking or **Esc** dismisses the action menu. Item actions are immediate and unavailable during pause or observation. A full surface or occupied hand won't silently displace an item. Table and cupboard slots are assigned first-free. Save before quitting and use **Load** to resume.
 
 ### Authoring supplies
 

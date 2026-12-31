@@ -1,5 +1,7 @@
 # A life in a changing world
 
+> **Historical concept.** This is the earlier fantasy and timber-trade experiment. The current coastal prototype, its scope and its roadmap live in the [Project Engawa master document](Project-Engawa.md).
+
 ## Creative direction
 
 Medieval fantasy with a Japanese RPG sensibility. Three-quarter top-down pixel art: look down onto the path while seeing the faces of characters and the fronts of houses. Aim for hand-placed details, layered foliage and strong contrasts between open daylight and lamplit interiors. Camera angle does not dictate grid movement or turn order.
