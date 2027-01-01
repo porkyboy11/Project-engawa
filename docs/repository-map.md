@@ -12,8 +12,14 @@ src/
   ContentCompiler/Program.cs      Assemble and validate the portable world
   Game/
     project.godot                 Open this in Godot 4.8 .NET; build, then F5
+    addons/engawa/                Build & Buy, resident autocomplete, family links and editor undo
     scenes/movement_sandbox.tscn  Playable entry point; health_check.tscn is a probe
     world/                        Town, reusable cottage, editor scripts, shaders
+      destination.tscn            Place under Town for an outdoor activity area
+      resident_spec.gd            Household Inspector resource for extra cottages
+      family_tie.gd               One directed or symmetric Town-level family/care link
+      outdoor_object.gd           Individual Town furniture outside buildings
+      object_art.gd               Cardinal textures used by editor and game
       art/                        Locale brush resources and three sample scenes
     content/authored/             Base rooms, supplies, exported town snapshot
     content/generated/            Compiled world.json for client and runner
@@ -38,6 +44,7 @@ experiments/timber_route.gd       Separate fantasy economy experiment, not the g
 | Change walking, reach or transfers | `FreeWalker.cs`, `GridPath.cs`, `PhysicalWorld.cs`, `Vessel.cs`, `Companions.cs` | Movement, path, vessel and item tests; `InteractionHud.cs` presents choices |
 | Change a routine or what someone knows | `Household.cs` orders ticks; `ResidentProfiles.cs` assigns homes and household owners; `Resident.cs`, `Pastimes.cs`, `Needs.cs`, `ItemMemory.cs` decide behaviour | `ResidentTests`, `HouseholdTests`, `SecondHouseholdTests`, `resident.gd`, `third_household.gd`; `ResidentView.cs` explains it |
 | Add persistent state | `HouseholdSave.cs` and `PhysicalSnapshots.cs`; clock and walker own their snapshots | Round-trip **and continue** a session. File I/O lives in `HouseholdHud.cs` |
+| Change the population or a family routine | `PopulationRoster.cs` compiles the cast; `HouseholdSocial.cs` schedules local conversations and caregiver walks; `Pastimes.cs` handles participants | `TownHouseholdTests`, `PopulationRosterTests`, editor probe and [family design](population-and-families.md) |
 | Change controls, camera or conversations | `MovementSandbox.cs`, `KeySettings.cs`, `InteractionHud.cs`, `HouseholdHud.cs` | `character.gd`, `route.gd`, `household.gd` |
 | Change a sprite, sky or sound | [Art workflow](art-and-assets.md), `CharacterSprite.cs`, `SeasideLight.cs`, `world/*.gdshader`, [TownAudio](audio.md) | Run F5; inspect the actual picture and mix, not only a headless pass |
 
@@ -49,7 +56,8 @@ experiments/timber_route.gd       Separate fantasy economy experiment, not the g
 From the root in PowerShell, with .NET 10 and Godot 4.8 .NET installed:
 
 ```powershell
-pwsh -File tools/verify-foundation.ps1      # build, import, export, compile, test, run, diff check
+pwsh -File tools/verify-reference.ps1 -CheckIsland  # isolated suite + morning and save/reload on an island copy
+pwsh -File tools/verify-foundation.ps1      # writes exports to THIS checkout; use only when explicitly updating snapshots
 pwsh -File tools/run-godot.ps1              # launch the built client
 dotnet run --project src/SimulationRunner  # fast scenarios on the last compiled world
 dotnet test tests/Simulation.Tests          # core only; does not refresh content

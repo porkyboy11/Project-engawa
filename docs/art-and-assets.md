@@ -12,7 +12,9 @@ The [master document](Project-Engawa.md#art-and-sound) sets the visual direction
 | Found packs, ZIPs and licences awaiting review | `art/inbox/<pack>/` | Ignored, outside Godot |
 | Locally imported third-party files for manual use | `src/Game/assets/third_party/<pack>/` | Ignored, visible to Godot |
 
-Back up ignored folders separately; they are not in a clone. Keep the original archive and licence in your own library. Git ignore is **not** an access control or an export filter. Never depend on local-only art in tracked scenes; keep an original fallback. New clones can create the ignored folders as needed. For original game assets use lowercase filenames, transparent PNG at native resolution, no smoothing or baked-in backdrop. Keep sprite dimensions and the intended foot pivot in a note alongside source sheets. Trial grid: 32 px tiles, not a restriction on how tall a sprite can be.
+Back up ignored folders separately; they are not in a clone. Keep the original archive and licence in your own library. Git ignore is **not** an access control or an export filter. Never depend on local-only art in tracked scenes; keep an original fallback. New clones can create the ignored folders as needed. For original game assets use lowercase filenames, transparent PNG at native resolution, no smoothing or baked-in backdrop.
+
+Author new art on a **32 × 32 source-pixel grid** and use 1× world scale with nearest-neighbour sampling. A two-cell-wide fixture spans 64 source pixels across its footprint. Give tall sprites enough canvas for their overhang, and document the physical footprint, canvas dimensions, and intended foot or attachment anchor alongside the source sheets. See the [market resolution study](../art/commissions/04-market-resolution-study/README.md).
 
 [Memao Home Decor](https://memao.itch.io/memao-home-decor-asset-pack): keep any purchased files outside AI workflows. Its terms prohibit submitting assets for AI use and standalone redistribution. Keep these outside the workspace unless manually importing for your own use; don't share the files, previews or captures with agents. Before any distributable build review the bundled licence and export contents.
 
@@ -42,7 +44,7 @@ In `res://world/town.tscn`, expand **LocaleArt** in the Scene tree. Pick **Scene
 
 The paint palettes contain 145 scenery and furniture brushes and 32 surfaces. Locale paint is decorative. Use the existing Ground and Garden layers for water and obstacles, and the room tools for usable furniture. The new harbour and cedar cottages are the two playable houses. The separate cottage textures in `res://assets/original/locales/` share a 176 × 160 canvas and a door anchor at (80, 144). Select **PlayerCottage** or **FamilyCottage** and assign any of the five cottage textures to **Cottage → Facade Art** to swap its exterior.
 
-The native art uses 16 px per ground cell. Each scenery sheet has 192 × 176 regions with a foot pivot at (96, 160). Godot renders the native pixels at 2×. Append brushes to the end of their category so existing paint keeps its atlas coordinates.
+The existing locale sheets use 16 source pixels per ground cell and render at 2×. Each sheet has 192 × 176 regions with a foot pivot at (96, 160). Append compatible brushes to the end of their category so existing paint keeps its atlas coordinates. For new 32 px-per-cell sheets, use a resource configured for the new scale and document its region size and pivot.
 
 ## Optional source rebuild
 
@@ -84,3 +86,23 @@ For now:
 - Prefer a small custom editor tool when the workflow is specific to Engawa.
 - Pin extension versions and licences before committing them.
 - Keep the game runnable if an editor-only extension is unavailable.
+
+## Directional furniture
+
+The [orientation sheet](images/directional-furniture.png) shows the south originals alongside west, north and east. Luna made the first directional set and the stone water fountain. Sol refined the 33 alternate views. Run `python -B art/source/directional_furniture.py` to rebuild the alternates and fountain. `world/object_art.gd` supplies the same native image to the catalogue, ghost, editor and running game. The fountain keeps one silhouette; rotating it moves the approach marker. Keep the original south sprites in place.
+
+## Town Details and facade finishes
+
+Sol authored the roof/front combinations, Luna the garden and palette tooling, and DeepSeek the street furniture. Sola reviewed the street set in Godot and adjusted the scale, sign, shelter and bicycle. Rebuild with `python -B art/source/facade_kit.py`, `python -B art/source/engawa_garden.py`, `python -B art/source/engawa_street.py`, then `python -B art/source/town_details.py --street` for both palettes. The standalone `town_details.tscn` layer uses the existing scenery renderer; no original palette is replaced.
+
+## Road, boardwalk and partition artwork
+
+Rebuild these original pixel assets from the repository root with Pillow:
+
+```powershell
+python -B art/source/road_turns.py
+python -B art/source/boardwalk.py
+python -B art/source/partitions.py
+```
+
+Sol authored the road turns. Luna created the boardwalk atlas and neighbour masks, with a timber detailing pass by Sol. The shoji partition uses the project's existing joinery palette. `town.gd` selects bends from the painted asphalt footprint; `boardwalk.gd` uses separate cardinal masks for adjoining decking and water. These are generated display tiles, not new logical brush IDs. See the [painting guide](paint-your-town.md) and [house layouts](furnish.md).

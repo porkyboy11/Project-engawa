@@ -1,6 +1,6 @@
 # Project Engawa · Master design and technical document
 
-**1 January 2027 · Milestone 5 underway: first multi-household slice playable.** Four residents in two households and one player inhabit a small stretch of coast. The twenty-resident town, work and economy remain planned.
+**1 January 2027 · Milestone 5 underway: authorable families and caregiver walks.** The reference town has four residents in two households plus the player. The twenty-resident town, work and economy remain planned.
 
 This is the reference for **what we are making, why it works this way, what exists and what still needs proving**. For controls and a playable walkthrough see the [README](../README.md). For file locations, build commands and handoffs see the [repository map](repository-map.md).
 
@@ -59,11 +59,16 @@ The future last loaf of bread is the same design problem at town scale. Someone 
 | 3.5A · Paintable coast | Complete | Ground/Garden brushes, dual-grid borders, connected fences and an expandable canvas | A bounded rectangle with impassable gaps, not world streaming |
 | 3.5B · Living landscape | Complete | Wind, reactive vegetation, foreground cutaways, foot and landscape shadows, sea motion | Visual response, not plant growth or physical wind |
 | 3.5C · Atmosphere | Complete | Time-of-day colour, windows, mist, rain and drying reflective puddles | Scheduled visual demonstration, not a climate model |
-| 3.5D · Authoring | Complete | Place, duplicate and furnish cottages, preview interiors, snap, undo and validate | Fixed shell and five furniture types; decorative palettes are not gameplay objects |
+| 3.5D · Authoring | Complete | Place, duplicate and furnish cottages, preview interiors, snap, undo and validate | Originally a fixed shell; extended by 5.2B/C |
 | 3.6 · Sound | Complete | Optional music, ambience, spatial steps, doors, action cues and mixer | Recordings local; no acoustic simulation through walls |
 | 3.7 · Recreation | Complete | Two leisure profiles, recent-visit preferences, a real almanac, reading progress and shore activities | No general hobby or collecting system |
 | 4.0 · Household | Complete | Aki and Mio share finite supplies, sleep, talk, walk together and resume from a save | One named family, one hand link, one specific loan and one save slot |
-| 5 · Town | In progress | A second independent household, four residents, a third furnished cottage, shared clock and roster saves | Twenty residents, town destinations, occupations, seeding and crowd handling remain |
+| 5 · Town | In progress | Four default residents, authorable households, modular buildings, indoor/outdoor objects and public destinations | Twenty residents, working occupations and wider crowd handling remain |
+| 5.2B · Hybrid buildings | First pass complete | Adjustable rectangular shells, south entrance, window overrides, floor/wall finishes, names and purposes | One floor and one exterior door. Purposes are metadata; no operating businesses |
+| 5.2C · Furniture | First pass complete | Chairs, benches, counters, cupboards and wardrobes | One occupant per seat. No new autonomous shopping or cupboard-search behaviour |
+| 5.2D · Build & Buy | Editor | [Place furniture](furnish.md#furnish-with-the-mouse), rotate it, move it through the house boundary and inspect access. Public fountain and garden fixtures | Godot authoring only. Saved games require their matching layout |
+| 5.3 · Destinations | Simulation | [Mark places](paint-your-town.md#give-residents-a-place-to-visit), advertise public buildings, remember visits and use local seats and water | No workplace schedules, trading or general crowd reservations |
+| 5.4 · Population | First pass | [Author residents and family ties](furnish.md#residents-and-family-ties), vary starting details, meet relatives and walk home with a caregiver | One linked pair at a time; no ageing, job simulation or directed trust |
 | 6 · Working life | Planned | Shifts, breaks, wages, yen, stock, checkout and replenishment | No live economy yet |
 | 7 · Social lives | Planned | Directed relationships, memories, obligations, meaningful interactions and journal | Today's short exchanges are not a relationship model |
 | 8 · Evaluation | Planned | Multi-day, multi-seed and human playtests; decide what to retain | Begin testing comprehension now |
@@ -76,7 +81,7 @@ At **08:00** the player starts outside the blue cottage. The kitchen has a blue 
 
 The red cottage belongs to Aki and his daughter Mio. Aki starts close to thirsty and hungry. On an undisturbed morning he goes home for water and breakfast, then returns to the shore. From about **08:42** the household can attempt a walk home together if both are available and in place. This is a scheduled opportunity with physical conditions, not an emergent appointment or a guaranteed cutscene.
 
-Farther east, **Hana and her grandmother Sachi** share the farmhouse-fronted third cottage. They have their own table, cupboard, cups, finite pantry, bed and futon. Hana favours the garden; Sachi favours the shore. They make independent choices, remember only their own inspections and can be observed, greeted or invited for a walk. They do not yet have a family walk, occupation, directed relationship or authored household conversations. The cottage's grass extension is deliberately sparse, not a completed town street.
+Farther east, **Hana and her grandmother Sachi** share the farmhouse-fronted third cottage. They have their own table, cupboard, cups, finite pantry, bed and futon. Hana favours the garden; Sachi favours the shore. They can chat when they meet, but remember only their own inspections. Their grandparent tie does not grant a caregiver role or initiate a walk home. The cottage's grass extension is deliberately sparse, not a completed town street.
 
 The present loop is **look after yourself → notice someone's routine → choose whether to join in → see the consequence**. Walk, use the kitchen, wear the hat, read the book, watch the tide, sleep at home, greet a neighbour or offer a hand. The longer loop of earning, shopping, maintaining friendships and building a life is still ahead.
 
@@ -101,7 +106,7 @@ Aki can fetch the almanac from a remembered place, carry it to a reading spot, a
 | WASD · E | Walk freely; interact with a nearby fixture or request short doorway alignment. Movement cancels the assist. |
 | Q / R · mouse | Left/right hand menu; click a fixture or nearby person. Disabled item choices explain why. |
 | Space · 1 / 2 / 3 / 4 | Manual pause; 1× / 2× / 4× / 8×. The player still walks at a comfortable real-time speed. |
-| O · Home | Toggle observation; return to the player. Select or follow any of the four residents; WASD or middle drag pans, wheel zooms. |
+| O · Home | Toggle observation; return to the player. Select or follow any resident; WASD or middle drag pans, wheel zooms. |
 | Esc | Close the current interaction or open key settings. Remapping supports conflict checks, cancel and reset. |
 | On-screen controls | Talk, hold hands, let go, borrow, read, rest and watch the tide when applicable. Save, Load, weather preview and optional Sound. |
 
@@ -109,7 +114,9 @@ Observation stops player locomotion and physical interaction, not the clock. Ret
 
 ## Art and sound
 
-**Hydrangeas at Dusk** is the visual direction: three-quarter top-down pixel art, legible faces and building fronts, restrained planting, clear paths, warm window light and a cooler coast. Group detail where someone might tend a garden. Leave enough lawn and sand for a moving figure to be readable. If a character vanishes behind vegetation, improve the cutaway before adding another layer of leaves.
+**Hydrangeas at Dusk** uses three-quarter top-down pixel art, legible faces and building fronts, restrained planting, clear paths, warm window light and a cooler coast. Group detail where someone might tend a garden. Leave enough lawn and sand for a moving figure to be readable. If a character vanishes behind vegetation, improve the cutaway before adding another layer of leaves.
+
+New artwork uses **32 × 32 source pixels per placement tile** and renders at 1× world scale with nearest-neighbour sampling. Sprite canvases can extend beyond their physical footprints. Record the footprint and visual anchor with the art. The [market resolution study](../art/commissions/04-market-resolution-study/comparison-native.png) shows the reference scale.
 
 The playable town uses three cottage facades, furnished cutaways, dual-grid terrain, cedar fences and an independent 18-brush ornament layer. The third cottage reuses the original farmhouse texture; Hana and Sachi have distinct original placeholder sprites recoloured from our Aki figure by `art/source/household_newcomers.py`. Their feet cast shadows, but do not yet push foliage (the breeze shader has only three character uniforms). The [locale catalog](images/locale-tilesets.png) adds 145 decorative brushes and 32 surface materials with four variants each. Five cottage textures fit the playable shell. The [hillside lane](images/hillside-lane.png), [grove](images/flowering-grove.png) and [showcase](images/locale-showcase.png) are authoring examples, **not additional playable districts**. A painted supermarket has no interior, cashier or stock until those are separately authored and simulated.
 
@@ -149,16 +156,20 @@ Godot authoring: world/town.tscn + cottage children
 ### Space and movement
 
 - **World:** 32 displayed pixels per grid cell; native terrain is 16 px at 2×. X increases east, Y south. Feet determine depth. A person's position is continuous in tile units; flooring X/Y gives their occupied cell. `FreeWalker` normalizes diagonals, checks a half-tile-wide foot box at crossed edges and slides along walls. `TileWalker` is a separate discrete experiment.
-- **Terrain:** Ground codes are `G` grass, `P` path, `S` sand, `W` water, `R` road, `D` decking and `.` void. Garden uses `T` tree base, `F` fence, `B` bush, `L` tuft and `.` empty. Water, void, trunks and fences block walking. Four neighbouring corners select a rounded tile on a half-cell-offset display grid. Roads and decking keep hard edges. The physics grid stays square.
+- **Terrain:** Ground codes are `G` grass, `P` path, `S` sand, `W` water, `R` road, `D` decking and `.` void. Garden uses `T` tree base, `F` fence, `B` bush, `L` tuft and `.` empty. Water, void, trunks and fences block walking. Four neighbouring corners select a rounded tile on a half-cell-offset display grid. Three-wide asphalt elbows get curved kerbs and dashes; water-facing decking gets cedar planks and rails with sea drawn underneath. The physics grid stays square. [Paint examples](paint-your-town.md#try-a-bend-bridge-and-fishing-pier).
 - **Extent:** Map Size supplies default grass. Ground or Garden strokes extend the bounds, including north and west; Garden alone implies grass. Unpainted gaps beyond Map Size stay void. Runtime and export subtract the minimum corner from paint, sites and markers. Editor positions stay put. The rectangular snapshot is limited to **512 cells per axis**; decorative layers do not enlarge it.
-- **Houses:** a 10 × 8 shell contains an 8 × 6 floor inset one cell. From the top left, the door is at `(4, 7)` and the outside step at `(4, 8)`. The interior approach is room cell `(3, 5)`. Validation checks collisions, reachable approaches and routes from spawn to the beach and doorsteps. Leave space beside the shore marker for Mio. See [painting](paint-your-town.md) and [furnishing](furnish.md).
-- **Routing:** bounded eight-way A* uses cardinal cost 1, diagonal cost √2 and no cutting through closed corners. Residents walk to interaction points with continuous collision. A single resident can hesitate, detour or eventually pass a temporary occupant. A linked pair can release and wait at a blocked door. This is not general crowd avoidance.
+- **Houses:** outer width 6–24, depth 6–20; subtract two on each axis for the interior. Door `(entranceX, depth − 1)`, outside step `(entranceX, depth)`, local indoor approach `(entranceX − 1, depth − 3)`. Defaults remain 10 × 8 and column 4. Validate the site against its actual room, including collision, door clearance and reachability. [Painting](paint-your-town.md) · [Building guide](furnish.md).
+- **Furniture:** `FurnitureCatalog` assigns surface and storage capabilities. Chairs and benches have one place each. The walker stays at the adjacent interaction marker; the seated sprite uses the furniture cell. Occupancy and retries persist in v2 saves. Residents choose seats at home and check availability on arrival.
+- **Partitions:** each wall segment occupies one solid cell without an interaction marker. A gap is an open doorway. Disconnected floors are advisory in the editor. The export marks affected rooms with `allowBlocked`; strict content stays strict. The resulting spaces share one room ID, roof and floor. Solid overlap, invalid footprints and missing required household fixtures are still errors.
+- **Outdoor objects:** `outdoorObjects` uses normalized town coordinates and the same template IDs as indoor furniture. `__outdoors` is reserved for physical references and seats. It creates no house or roof. A fountain provides a tap, a sink adds storage. Residents learn a tap at its approach, then can return with a physical vessel. A blocked tap preserves the vessel and its contents.
+- **Destinations:** public familiar places start known. Other public places must be discovered near an arrival. Static location knowledge never provides a list of current visitors, available seats or items. Inspecting a resident reads their own plan. Recent visits and an unfinished trip are part of the saved day.
+- **Routing:** bounded eight-way A* uses cardinal cost 1, diagonal cost √2 and no cutting through closed corners. At cottage entrances, autonomous residents yield to a linked resident pair, then to the nearer traveller, breaking ties by stable ID. A blocked resident can walk aside within four cells and replan to the original goal. This does not guarantee progress in a packed corridor, prevent overlap elsewhere or steer the player.
 
 ### Clock and coordination
 
 The session begins at Day 1, 08:00. At 1× there are 20 ticks per real second and 50 ticks per game minute: **72,000 ticks or 60 real minutes per day**. At 2×, 4× and 8× a day takes 30, 15 and 7½ real minutes. Fractional progress carries between frames. Manual pause, dialogue, settings and developer pause are distinct reasons. Ending one must not cancel another or change speed.
 
-`Household` advances one shared tick at a time: player needs/activity, possible Aki/Mio joint walk and trail sample, then residents in the stable order Aki, Mio, Hana, Sachi, then following or the Aki/Mio social opportunity. Running one person for a whole afternoon before the others would change who gets a contested cup. The current order is stable but not a fairness policy for twenty people. Player movement uses real frame time while the world is running. Do not infer fully deterministic input replay from deterministic scenario tests.
+`Household` advances one shared tick at a time: player needs/activity, a possible caregiver walk and trail sample, then the roster in stable order (originals, then authored residents), following and local conversation opportunities. Running one person for a whole afternoon before the others would change who gets a contested cup. The current order is stable but not a fairness policy for twenty people. Player movement uses real frame time while the world is running. Do not infer fully deterministic input replay from deterministic scenario tests.
 
 ### Physical actions and hands
 
@@ -195,18 +206,30 @@ The client writes `user://household-v2.json` via a temporary file and retains th
 
 ## Verification
 
+**5.4:** `pwsh -File tools/verify-reference.ps1 -CheckIsland` passed 312 simulation tests, 24 Godot integration cases and the separate editor probe, with zero build warnings/errors. The probe covers the Town picker, preview, census, invalid ties and undo/redo. A real earlier v2 save resumed Aki and Mio's walk in a separate compatibility check. See [editor](images/family-editor.png) and [in-game inspector](images/family-inspector.png) captures from test households.
+
+On the 202 × 183 island copy, all eleven residents drank at least twice by 14:00, with maximum thirst 59 rather than 100. Reloading at noon matched uninterrupted play at 14:00. Four people were still yielding at that instant; crowd flow remains 5.6 work. The one occupied cottage with zero starting meals ran out of food immediately. These figures describe a particular saved island, not a population-wide guarantee.
+
+**5.2D / 5.3:** `pwsh -File tools/verify-reference.ps1 -CheckIsland` passed 288 simulation tests, 22 Godot integration cases and a separate editor-plugin probe with zero build warnings/errors. The original town's snapshots stayed unchanged. A copy of the 202 × 183 island opened successfully. The simulated outings and two-day save/reload case use test destinations; the island owner places their own markers. The [outdoor scene](images/public-place.png) is a separate Godot test layout.
+
+**5.2B/C:** 257 simulation tests and 19 integration cases passed on the isolated 57 × 28 reference map, with no build warnings or errors. `hybrid.gd` checks a 14 × 10 house with the entrance moved to column 9; `furniture.gd` exercises both seats and opens both new storage types. The reference export and compiled world stayed unchanged. The artist's separate 162 × 110 layout was launch-tested, not used as the fixed-route test fixture.
+
+**5.1 household authoring:** 194 simulation tests and 16 integration cases passed on an isolated reference map. `move_in.gd` adds a furnished cottage with two same-named residents, cycles the inspector and checks six saved identities and eleven new items. `authoring.gd` covers editor resources and nine facade finishes. `details.gd` checks the separate decorative palette. The default map still has four residents. [Author a household](furnish.md#move-in-a-household).
+
 **4.0 reference run:** 44 × 28 cells, two rooms, nine furniture objects, four fixtures, 47 portable items. Local verification with Godot available: **166 simulation tests and 10 integration cases** (one project contract and nine engine launches). These counts describe this checkpoint, not an acceptance target. [How to run the checks](repository-map.md#avoid-the-two-stale-data-traps).
 
 **5.0 first-slice run:** 57 × 28 cells, three rooms, thirteen furniture objects, six fixtures and 91 portable items (including finite 36-item pantries in each resident household). **175 simulation tests and 11 integration cases**, zero build warnings/errors. The third home is connected from the original road without removing the other two cottages. Its isolated Godot case exercises observing, selecting, following, greeting both newcomers, save/reload and preserving the v1 save file. The master image above remains a **4.0 screenshot**, not evidence of the new cottage's appearance.
+
+**5.0 authoring pass:** 180 simulation tests and 13 integration cases passed on an isolated copy of the reference town. `crossing.gd` paints a test bridge, walks the player across, enters the two-room house, tests its wall and doorway, then rotates and repaints road bends. `rooms.gd` checks editor layout exports and warnings. The [crossing](images/shore-crossings.png) and [interior](images/seaside-house.png) captures show test layouts, not edits to the saved town.
 
 | Three days without player intervention | Meals | Drinks | Sleeps | Conversations | Walks together |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Aki | 9 | 17 | 3 | 20 | 3 |
 | Mio | 8 | 15 | 3 | 20 | 3 |
-| Hana | 9 | 17 | 3 | 0 | — |
-| Sachi | 9 | 17 | 3 | 0 | — |
+| Hana | 9 | 17 | 3 | 16 | - |
+| Sachi | 9 | 17 | 3 | 16 | - |
 
-Those are the **same three Aki/Mio walks**, not six; Hana and Sachi have no automatic pair activity yet. Aki reached page 134. Each pantry is finite and stocked for a demonstration, not an infinite economy. The runner also tests Aki alone for six hours:
+Those are the **same three Aki/Mio walks**, not six. In 5.4, Hana and Sachi now have 16 exchanges each instead of zero as home conversations no longer require a special pair. Aki reached page 133 rather than 134 with local yielding extended to other residents. Each pantry is finite and stocked for a demonstration, not an infinite economy. The runner also tests Aki alone for six hours:
 
 | Aki's kitchen | Drinks | Meals | Surprises | Checks |
 | --- | ---: | ---: | ---: | ---: |
@@ -236,12 +259,14 @@ The milestones below describe outcomes. The suggested order within them is a pro
 
 ### 5 · The town
 
-- [x] First pass: resident profiles assign identity, home, sleeping place, leisure and household ownership; the shared tick, inspectors, presentation and v2 saves accept the four-person roster. **Still needed:** authored household membership, general pair/social rules, scalable seeding and migration policy. One automatic pair and one Aki-only mug loan remain.
+**5.4 — [Population and family structures](population-and-families.md):** hybrid authoring. [Autocomplete](furnish.md#autocomplete-a-resident) previews individual details. The population seed only varies opted-in starting needs and leisure preferences. The town does not invent relatives or fill empty beds.
+
+- [x] Profiles, household permissions, direct family and caregiver ties, optional seeded details, household conversations and caregiver walks. One active hand link town-wide and one Aki-only mug loan remain. Matching saves only.
 - [ ] Handcraft a connected town and usable interiors, including homes, supermarket, bar and church, with the beach and graveyard as destinations. Decorative examples are useful source art, not completed locations.
 - [ ] Populate twenty residents plus the player. Author households, family ties and occupations; generate coherent personal details from a seed. Keep authored constraints intact across seeds.
 - [ ] Handle crowded doorways, temporary occupants, blocked destinations and shared resources. Measure long waits, unreachable targets, exhausted supplies and persistently unmet needs.
 
-**First step delivered:** a second household has its own table, food and beds. Tests move Aki's mug without teaching Hana or Sachi, save/reload a four-person day, and compare resumed plans. **Proposed next step:** test congestion where two households meet at a doorway, then design authored membership and destinations before multiplying residents.
+**Next:** 5.5 tests twenty autonomous residents plus the player on a separate fixture. 5.6 covers crowd movement and shared resources; 5.7 evaluates the town over multiple days and seeds. Older art scale differences remain a later review item.
 
 **Exit check:** on multiple seeds, every person can reach relevant locations. A linked parent and child meet another entering resident at a narrow doorway and everyone eventually passes without overlap or relocation. A multi-day report identifies unresolved waits and needs. Adding a resident does not require a new hardcoded branch in every system.
 

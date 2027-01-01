@@ -2,7 +2,7 @@
 
 Project Engawa is a life-simulation prototype set in a contemporary Japanese coastal town. You inherit a cottage by the beach. Aki and his daughter Mio live next door; Hana and her grandmother Sachi share another cottage farther east. Twenty residents are the longer-term goal.
 
-**Milestone 5 underway · First multi-household slice playable.** Four residents share one clock but keep separate homes, supplies and memories. The twenty-resident town, employment and economy are not yet implemented. A painted shop is currently scenery, not a trading business.
+**Milestone 5.4 · Authorable households and family ties.** The reference town has four residents with separate memories across two households. Use [Build & Buy](docs/furnish.md) to furnish homes, add residents and set up [family ties](docs/population-and-families.md). Residents can visit authored destinations, but shops don't trade yet. Next up is a separate twenty-resident simulation test.
 
 - **[Master design & technical document](docs/Project-Engawa.md)** — the vision, design decisions, current build, limits and acceptance checks for what comes next.
 - **[Repository map](docs/repository-map.md)** — where to start, which files to edit, what gets generated and how to verify a change.
@@ -12,14 +12,15 @@ Project Engawa is a life-simulation prototype set in a contemporary Japanese coa
 
 Use Godot 4.8 stable .NET, .NET SDK 10 and Git. Import `src/Game/project.godot`, build, double-click `world/town.tscn` in FileSystem and press **F5**. Edit that scene directly, not its instance under `movement_sandbox.tscn`. **F6** runs only the open scene, so it won't load the player or the simulation when editing the town.
 
-From the repository root, build, import, test and launch:
+From the repository root, build locally, verify in a disposable checkout, then launch:
 
 ```powershell
-pwsh -File tools/verify-foundation.ps1
+dotnet build ProjectEngawa.sln
+pwsh -File tools/verify-reference.ps1 -CheckIsland
 pwsh -File tools/run-godot.ps1
 ```
 
-The launcher looks for `ENGAWA_GODOT_PATH`, PATH or the default Windows installation. Set `ENGAWA_GODOT_PATH` to the Godot .NET executable for integration tests on a nonstandard installation. Verification exports the saved town and rebuilds both tracked JSON snapshots. The original sprites are included; a fresh checkout is deliberately silent without the optional recordings.
+The launcher looks for `ENGAWA_GODOT_PATH`, PATH or the default Windows installation. Set `ENGAWA_GODOT_PATH` to the Godot .NET executable for integration tests on a nonstandard installation. `verify-reference.ps1` uses the original town from commit `29731d6` and a fixed two-room test house. It needs a Git checkout containing that commit. `-CheckIsland` also imports and launches a copy of your saved town. The separate `verify-foundation.ps1` **exports the current scene and rewrites tracked snapshots**; use it only when intentionally rebuilding them. The original sprites are included; a fresh checkout is silent without the optional recordings.
 
 Walk north with **W** through the blue cottage entrance. Walk south past the fence to the beach. The red cottage is east along the road; Hana and Sachi's farmhouse-fronted cottage is farther east and north. **O** toggles observation (WASD or middle drag to pan, wheel to zoom); **Home** returns to your character. Cycle through the four residents in the inspector. **Space** pauses; **1–4** change the calendar speed without speeding up walking. **Esc** opens key settings. Bindings save locally.
 
@@ -36,7 +37,7 @@ To preview another character, open `scenes/movement_sandbox.tscn`, select the ro
 
 ### Visit the second household
 
-From the road, head east past the red cottage, then north to the farmhouse-fronted home. Hana and Sachi use their own cups, food and sleeping places, and do not learn about Aki's missing mug just because you looked at it. Press **O** to observe either resident, or speak to them in person near the shore. Their grandmother/granddaughter relationship is authored background for now, **not** a simulated family-ties system. Both can accept a walk if awake, available and able to spare a hand. They have no job, shop or special joint routine yet.
+From the road, head east past the red cottage, then north to the farmhouse-fronted home. Hana and Sachi use their own cups, food and sleeping places, and do not learn about Aki's missing mug just because you looked at it. Press **O** to observe either resident, or speak to them in person near the shore. Sachi is recorded as Hana's grandmother. Their family tie can shape their conversations without sharing memories or granting access to each other's belongings. Both can accept a walk if awake, available and able to spare a hand.
 
 ## Aki and the missing mug
 
