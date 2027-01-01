@@ -2,7 +2,8 @@ namespace ProjectEngawa.Simulation;
 
 /// <summary>Personal identity, home, sleeping place and starting needs. A resident only
 /// uses stations in its own home and picks up unowned items or items owned by members
-/// of its own household.</summary>
+/// of its own household. Life stage is independent of bed, home, personality or ties;
+/// only a child uses the child routines and presentation.</summary>
 public sealed record ResidentProfile(
     string Id,
     string Name,
@@ -12,11 +13,18 @@ public sealed record ResidentProfile(
     double StartThirst,
     LeisureProfile Leisure,
     IReadOnlyList<string> OwnerIds,
-    bool IsChild = false,
     string Interest = "Reading by the sea",
     string DefaultGoal = "Enjoy the sea",
     string DefaultReason = "Taking a quiet morning by the water.",
-    int? NearbyShoreSlot = null);
+    int? NearbyShoreSlot = null,
+    int Appearance = 0,
+    bool IsAuthored = false,
+    string LifeStage = "adult",
+    int Age = 0,
+    string Occupation = "")
+{
+    public bool IsChild => LifeStage == "child";
+}
 
 public static class ResidentProfiles
 {
@@ -33,9 +41,9 @@ public static class ResidentProfiles
     public static readonly ResidentProfile Mio = new(
         "mio", "Mio", FirstHouseRoomId, "futon", 34, 19,
         new LeisureProfile(70, 65, 50, 0, 28), ["neighbour", "mio"],
-        IsChild: true, Interest: "Shells & wildflowers",
+        Interest: "Shells & wildflowers",
         DefaultGoal: "Look for shells", DefaultReason: "I like the tiny pink ones.",
-        NearbyShoreSlot: 0);
+        NearbyShoreSlot: 0, LifeStage: "child");
 
     public static readonly ResidentProfile Hana = new(
         "hana", "Hana", ThirdCottageRoomId, "bed", 48, 58,
@@ -49,5 +57,5 @@ public static class ResidentProfiles
         new LeisureProfile(90, 45, 60, 0, 40), ["hana", "sachi"],
         Interest: "Walking the shore",
         DefaultGoal: "Enjoy the sea", DefaultReason: "The tide is turning.",
-        NearbyShoreSlot: 2);
+        NearbyShoreSlot: 2, LifeStage: "elder");
 }

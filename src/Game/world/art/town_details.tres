@@ -1,0 +1,57 @@
+[gd_resource type="TileSet" format=3 uid="uid://b82ktiukljdyr"]
+
+[ext_resource type="Texture2D" uid="uid://bmktlp7xbjitd" path="res://assets/original/locales/engawa_garden.png" id="garden_art"]
+[ext_resource type="Texture2D" uid="uid://deg6tjii8sgjw" path="res://assets/original/locales/engawa_garden_brushes.png" id="garden_brushes"]
+[ext_resource type="Texture2D" uid="uid://0fjtanve05ok" path="res://assets/original/locales/engawa_street.png" id="street_art"]
+[ext_resource type="Texture2D" uid="uid://ko2gy85vno13" path="res://assets/original/locales/engawa_street_brushes.png" id="street_brushes"]
+
+[sub_resource type="TileSetAtlasSource" id="garden"]
+resource_name = "Town Details · Garden"
+texture = ExtResource("garden_brushes")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "Mossy stone lantern"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Stone water basin"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Potted maple"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Flowering hydrangea planter"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Timber cosmos planter"
+5:0/0 = 0
+5:0/0/custom_data_0 = "Bamboo screen"
+6:0/0 = 0
+6:0/0/custom_data_0 = "Weathered stone steps"
+7:0/0 = 0
+7:0/0/custom_data_0 = "Seaside grasses and rocks"
+metadata/artwork = ExtResource("garden_art")
+
+[sub_resource type="TileSetAtlasSource" id="street"]
+resource_name = "Town Details · Street"
+texture = ExtResource("street_brushes")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "Red postbox"
+1:0/0 = 0
+1:0/0/custom_data_0 = "Navy vending machine"
+2:0/0 = 0
+2:0/0/custom_data_0 = "Timber bench"
+3:0/0 = 0
+3:0/0/custom_data_0 = "Lamp post"
+4:0/0 = 0
+4:0/0/custom_data_0 = "Bus stop sign"
+5:0/0 = 0
+5:0/0/custom_data_0 = "Timetable shelter"
+6:0/0 = 0
+6:0/0/custom_data_0 = "Parked bicycle"
+7:0/0 = 0
+7:0/0/custom_data_0 = "Noticeboard"
+metadata/artwork = ExtResource("street_art")
+
+[resource]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "Name"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("garden")
+sources/1 = SubResource("street")

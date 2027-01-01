@@ -115,7 +115,11 @@ internal sealed class InteractionHud
             var prop = props[item.Id];
             var origin = p.Station.Origin;
             var size = new Vector2(p.Station.Furniture.Width, p.Station.Furniture.Height);
-            var offset = new Vector2(.28f + .44f * (p.Slot % 2), .21f + .37f * (p.Slot / 2));
+            var offset = p.Station.Furniture.Template == "counter"
+                ? size.X > size.Y ? new Vector2((p.Slot + .5f) / 4, .03f) : new Vector2(.5f, (p.Slot + .25f) / 4)
+                : new Vector2(.28f + .44f * (p.Slot % 2), .21f + .37f * (p.Slot / 2));
+            prop.ZIndex = p.Station.House.IsOutdoor
+                ? MovementSandbox.Depth((origin.Y + size.Y) * MovementSandbox.TileSize) : -1;
             prop.Position = ((new Vector2(origin.X, origin.Y) + size * offset) * MovementSandbox.TileSize).Round();
             prop.Visible = true;
         }
@@ -277,7 +281,9 @@ internal sealed class InteractionHud
             foreach (var worn in Equipped()) Offer($"Remove {worn.Definition.Name}", new(Verb.Remove, hand, worn.Id), worn);
         }
         if (focus is not null) StationActions(focus, hand);
-        if (rows.GetChildCount() == 0) rows.AddChild(new Label { Text = "Approach a table or sink to interact." });
+        if (rows.GetChildCount() == 0) rows.AddChild(new Label { Text = focus is null
+            ? "Approach a surface or cupboard."
+            : focus.Definition.Tap ? "Hold a cup to fill it here." : "Nothing here yet." });
         menu.Visible = true;
         menu.ResetSize();
     }
@@ -298,13 +304,16 @@ internal sealed class InteractionHud
             if (fixture.Tap && item.Contents is { } cup)
             {
                 Offer($"Fill {label}  ·  {cup.CapacityMl} ml", new(Verb.Fill, hand, item.Id, station), item);
-                if (cup.VolumeMl > 0) Offer($"Empty {label} into sink", new(Verb.Empty, hand, item.Id, station), item);
+                if (cup.VolumeMl > 0) Offer($"Empty {label} here", new(Verb.Empty, hand, item.Id, station), item);
             }
             if (fixture.SurfaceSlots > 0) Offer($"Set down {label}", new(Verb.Place, hand, item.Id, station), item);
             if (open) Offer($"Store {label}", new(Verb.Store, hand, item.Id, station), item);
         }
         if (fixture.StorageSlots > 0)
-            Offer(open ? "Close cupboard" : "Open cupboard", new(open ? Verb.Close : Verb.Open, pickup, Station: station));
+        {
+            var noun = station.Furniture.Template == "wardrobe" ? "wardrobe" : "cupboard";
+            Offer((open ? "Close " : "Open ") + noun, new(open ? Verb.Close : Verb.Open, pickup, Station: station));
+        }
         if (handMenu && world.InHand(person, active) is not null) return;
         var available = world.Items.Where(i => i.Place is Placed p && p.Station == station && (!p.Stored || open));
         foreach (var group in available.GroupBy(i => i.Definition.Edible && i.Place is Placed { Stored: true } ? (i.Definition.Id, i.Owner) : (i.Id, i.Owner)))

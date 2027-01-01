@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="TileSet" path="res://world/art/town_details.tres" id="1_details"]
+[ext_resource type="Script" path="res://world/art/locale_scenery.gd" id="2_scenery"]
+
+[node name="TownDetails" type="TileMapLayer"]
+self_modulate = Color(1, 1, 1, 0)
+collision_enabled = false
+navigation_enabled = false
+tile_set = ExtResource("1_details")
+script = ExtResource("2_scenery")

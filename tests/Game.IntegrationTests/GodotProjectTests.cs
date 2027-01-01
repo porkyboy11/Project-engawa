@@ -26,6 +26,19 @@ public sealed class GodotProjectTests
     [InlineData("Engawa cottages passed", "cottages.gd")]
     [InlineData("Engawa household passed", "household.gd")]
     [InlineData("Engawa third household passed", "third_household.gd")]
+    [InlineData("Engawa crossing passed", "crossing.gd")]
+    [InlineData("Engawa rooms passed", "rooms.gd")]
+    [InlineData("Engawa move in passed", "move_in.gd")]
+    [InlineData("Engawa family view passed", "family_view.gd")]
+    [InlineData("Engawa family authoring passed", "family_authoring.gd")]
+    [InlineData("Engawa Town Details palette passed", "details.gd")]
+    [InlineData("Engawa authoring passed", "authoring.gd")]
+    [InlineData("Engawa hybrid passed", "hybrid.gd")]
+    [InlineData("Engawa buildings passed", "buildings.gd")]
+    [InlineData("Engawa functional furniture passed", "furniture.gd")]
+    [InlineData("Engawa public places passed", "public_places.gd")]
+    [InlineData("Engawa destinations passed", "destinations.gd")]
+    [InlineData("Engawa object nodes passed", "object_nodes.gd")]
     public async Task GodotSceneSmokeTest(string expected, string mode)
     {
         var root = FindRepositoryRoot();

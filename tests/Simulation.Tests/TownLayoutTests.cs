@@ -167,10 +167,10 @@ public sealed class TownLayoutTests
         var withNull = town with { Cottages = [null!, new("next_door", new(18, 2))] };
         Assert.Contains(withNull.Validate(), error => error.Contains("null cottage at index 0", StringComparison.OrdinalIgnoreCase));
 
-        var tinyRoom = new RoomDefinition("tiny", 4, 4, []);
+        var tinyRoom = new RoomDefinition("tiny", 3, 4, []);
         var tiny = town with { Cottages = [new("tiny", new(2, 2)), new("next_door", new(18, 2))] };
         Assert.Contains(tiny.Validate([.. Rooms, tinyRoom]), error => error.Contains("uses room 'tiny'", StringComparison.OrdinalIgnoreCase) &&
-            error.Contains("4x4", StringComparison.Ordinal) && error.Contains("8x6", StringComparison.Ordinal));
+            error.Contains("3x4", StringComparison.Ordinal) && error.Contains("outer 5x6", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -193,47 +193,47 @@ public sealed class TownLayoutTests
         var town = ValidTown();
 
         var outside = town with { Cottages = [new("engawa_cottage_kitchen", new(25, 2)), new("next_door", new(18, 2))] };
-        Assert.Contains(outside.Validate(), error => error.Contains("does not fit", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(outside.Validate(Rooms), error => error.Contains("does not fit", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("10x8", StringComparison.OrdinalIgnoreCase));
 
         var negative = town with { Cottages = [new("engawa_cottage_kitchen", new(-1, 2)), new("next_door", new(18, 2))] };
-        Assert.Contains(negative.Validate(), error => error.Contains("does not fit", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(negative.Validate(Rooms), error => error.Contains("does not fit", StringComparison.OrdinalIgnoreCase));
 
         var overlap = town with { Cottages = [new("engawa_cottage_kitchen", new(2, 2)), new("next_door", new(8, 6))] };
-        Assert.Contains(overlap.Validate(), error => error.Contains("overlap", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(overlap.Validate(Rooms), error => error.Contains("overlap", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("engawa_cottage_kitchen", StringComparison.Ordinal) && error.Contains("next_door", StringComparison.Ordinal));
 
         var flooded = town with { Ground = Put(town.Ground, 4, 5, 'W') };
-        Assert.Contains(flooded.Validate(), error => error.Contains("built over water at (4, 5)", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(flooded.Validate(Rooms), error => error.Contains("built over water at (4, 5)", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("engawa_cottage_kitchen", StringComparison.Ordinal));
 
         var treeInside = town with { Props = Put(town.Props, 3, 3, 'T') };
-        Assert.Contains(treeInside.Validate(), error => error.Contains("overlaps a tree ('T')", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(treeInside.Validate(Rooms), error => error.Contains("overlaps a tree ('T')", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("(3, 3)", StringComparison.Ordinal) && error.Contains("engawa_cottage_kitchen", StringComparison.Ordinal));
 
         var fenceInside = town with { Props = Put(town.Props, 20, 8, 'F') };
-        Assert.Contains(fenceInside.Validate(), error => error.Contains("overlaps a fence ('F')", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(fenceInside.Validate(Rooms), error => error.Contains("overlaps a fence ('F')", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("next_door", StringComparison.Ordinal));
 
         var waterAtDoor = town with { Ground = Put(town.Ground, 6, 10, 'W') };
-        Assert.Contains(waterAtDoor.Validate(), error => error.Contains("front door of cottage 'engawa_cottage_kitchen' at (6, 10)", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(waterAtDoor.Validate(Rooms), error => error.Contains("front door of cottage 'engawa_cottage_kitchen' at (6, 10)", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("water ('W')", StringComparison.OrdinalIgnoreCase));
 
         var treeAtDoor = town with { Props = Put(town.Props, 22, 10, 'T') };
-        Assert.Contains(treeAtDoor.Validate(), error => error.Contains("front door of cottage 'next_door' at (22, 10)", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(treeAtDoor.Validate(Rooms), error => error.Contains("front door of cottage 'next_door' at (22, 10)", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("tree ('T')", StringComparison.OrdinalIgnoreCase));
 
         var fenceAtDoor = town with { Props = Put(town.Props, 22, 10, 'F') };
-        Assert.Contains(fenceAtDoor.Validate(), error => error.Contains("front door of cottage 'next_door'", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(fenceAtDoor.Validate(Rooms), error => error.Contains("front door of cottage 'next_door'", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("fence ('F')", StringComparison.OrdinalIgnoreCase));
 
         var coveredDoor = town with { Cottages = [new("engawa_cottage_kitchen", new(2, 2)), new("next_door", new(2, 10))] };
-        Assert.Contains(coveredDoor.Validate(), error => error.Contains("front door of cottage 'engawa_cottage_kitchen' at (6, 10)", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(coveredDoor.Validate(Rooms), error => error.Contains("front door of cottage 'engawa_cottage_kitchen' at (6, 10)", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("footprint of cottage 'next_door'", StringComparison.OrdinalIgnoreCase));
 
         var noDoorstepRow = new TownLayout(Blank(Height, Width, 'G'), Blank(Height, Width, '.'), new(6, 12), new(22, 14),
             [new("engawa_cottage_kitchen", new(2, 2)), new("next_door", new(18, 12))]);
-        Assert.Contains(noDoorstepRow.Validate(), error => error.Contains("front door of cottage 'next_door' at (22, 20)", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(noDoorstepRow.Validate(Rooms), error => error.Contains("front door of cottage 'next_door' at (22, 20)", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("outside the map", StringComparison.OrdinalIgnoreCase));
     }
 
@@ -267,7 +267,7 @@ public sealed class TownLayoutTests
             error.Contains("fence ('F')", StringComparison.OrdinalIgnoreCase));
 
         var spawnInCottage = town with { Spawn = new GridPosition(4, 4) };
-        Assert.Contains(spawnInCottage.Validate(), error => error.Contains("Spawn at (4, 4)", StringComparison.OrdinalIgnoreCase) &&
+        Assert.Contains(spawnInCottage.Validate(Rooms), error => error.Contains("Spawn at (4, 4)", StringComparison.OrdinalIgnoreCase) &&
             error.Contains("footprint of cottage 'engawa_cottage_kitchen'", StringComparison.OrdinalIgnoreCase));
 
         var beachWater = town with { Ground = Put(town.Ground, 22, 14, 'W') };
@@ -281,7 +281,7 @@ public sealed class TownLayoutTests
         var ground = town.Ground;
         for (var y = 0; y < 16; y++) ground = Put(ground, 16, y, 'W');
         var split = town with { Ground = ground };
-        var splitErrors = split.Validate();
+        var splitErrors = split.Validate(Rooms);
         Assert.Contains(splitErrors, error => error.Contains("beach at (22, 14) cannot be reached on foot", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(splitErrors, error => error.Contains("front door of cottage 'next_door' at (22, 10) cannot be reached on foot", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(splitErrors, error => error.Contains("cottage 'engawa_cottage_kitchen'", StringComparison.OrdinalIgnoreCase));
@@ -290,7 +290,7 @@ public sealed class TownLayoutTests
         fenced = fenced with { Props = Put(fenced.Props, 21, 10, 'F') };
         fenced = fenced with { Props = Put(fenced.Props, 23, 10, 'F') };
         fenced = fenced with { Props = Put(fenced.Props, 22, 11, 'F') };
-        Assert.Contains(fenced.Validate(), error => error.Contains("front door of cottage 'next_door' at (22, 10) cannot be reached on foot", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(fenced.Validate(Rooms), error => error.Contains("front door of cottage 'next_door' at (22, 10) cannot be reached on foot", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]

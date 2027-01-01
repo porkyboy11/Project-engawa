@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://world/cottage.tscn" id="1_cottage"]
+[ext_resource type="Texture2D" path="res://assets/original/locales/cottage_plaster.png" id="2_facade"]
+[ext_resource type="Script" path="res://world/cottage.gd" id="3_furniture"]
+
+[node name="SeasideHouse" instance=ExtResource("1_cottage")]
+preview_interior = true
+facade_art = ExtResource("2_facade")
+
+[node name="kitchen_sink" type="Node2D" parent="."]
+position = Vector2(32, 32)
+script = ExtResource("3_furniture")
+furniture_type = 2
+interaction_offset = Vector2i(0, 1)
+
+[node name="table" type="Node2D" parent="."]
+position = Vector2(32, 96)
+script = ExtResource("3_furniture")
+furniture_type = 1
+interaction_offset = Vector2i(0, 2)
+
+[node name="pot" type="Node2D" parent="."]
+position = Vector2(96, 32)
+script = ExtResource("3_furniture")
+furniture_type = 3
+interaction_offset = Vector2i(0, 1)
+
+[node name="pot_2" type="Node2D" parent="."]
+position = Vector2(192, 32)
+script = ExtResource("3_furniture")
+furniture_type = 3
+interaction_offset = Vector2i(0, 1)
+
+[node name="bed" type="Node2D" parent="."]
+position = Vector2(224, 32)
+script = ExtResource("3_furniture")
+furniture_type = 0
+interaction_offset = Vector2i(0, 3)
+
+[node name="futon" type="Node2D" parent="."]
+position = Vector2(192, 160)
+script = ExtResource("3_furniture")
+furniture_type = 4
+interaction_offset = Vector2i(2, 0)
+
+[node name="partition" type="Node2D" parent="."]
+position = Vector2(160, 32)
+script = ExtResource("3_furniture")
+furniture_type = 5
+
+[node name="partition_2" type="Node2D" parent="."]
+position = Vector2(160, 64)
+script = ExtResource("3_furniture")
+furniture_type = 5
+
+[node name="partition_3" type="Node2D" parent="."]
+position = Vector2(160, 96)
+script = ExtResource("3_furniture")
+furniture_type = 5
+
+[node name="partition_4" type="Node2D" parent="."]
+position = Vector2(160, 160)
+script = ExtResource("3_furniture")
+furniture_type = 5
+
+[node name="partition_5" type="Node2D" parent="."]
+position = Vector2(160, 192)
+script = ExtResource("3_furniture")
+furniture_type = 5

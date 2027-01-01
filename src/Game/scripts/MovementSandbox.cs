@@ -90,12 +90,11 @@ public partial class MovementSandbox : Node2D
         foreach (var person in family.Residents)
         {
             var (art, appearance) = ResidentArt(person);
-            var view = new ResidentView(person, world, Sprite(art, Vector2.Zero, 0), appearance, hud, residentNames);
+            var view = new ResidentView(person, world, Sprite(art, Vector2.Zero, 0), appearance, hud, residentNames, family.Roster);
             views.Add(view);
             viewsById[person.Actor.Id] = view;
         }
-        // Aki and Mio keep their original two-way labels; additional residents
-        // join the same cycle in roster order.
+        // Additional residents join the same cycle in roster order.
         for (var i = 0; i < views.Count; i++)
         {
             var view = views[i];
@@ -123,7 +122,10 @@ public partial class MovementSandbox : Node2D
         if (person == family.Mio) return ("mio", 0);
         if (person == family.Hana) return ("hana", HanaAppearance);
         if (person == family.Sachi) return ("sachi", SachiAppearance);
-        return ("aki", Math.Clamp(NeighbourAppearance, 1, 10));
+        // Children use the existing child silhouette, recoloured to their own
+        // appearance by ResidentView, so a new child never gets adult artwork.
+        if (person.IsChild) return ("mio", person.Appearance);
+        return ("aki", person.Appearance);
     }
 
     // Keep depths in the canvas range even on a 512-row town.
@@ -151,17 +153,38 @@ public partial class MovementSandbox : Node2D
     private void BuildWorld(CoastalMap map)
     {
         var town = GetNode("Town");
+        var art = GD.Load<GDScript>("res://world/object_art.gd");
+        Texture2D Artwork(InteractiveObjectDefinition item) =>
+            (Texture2D)art.Call("texture", item.Template, item.Facing).AsGodotObject();
+        if (map.OutdoorHouse is { } outdoors)
+        {
+            foreach (var item in outdoors.Room.Objects.OfType<InteractiveObjectDefinition>())
+            {
+                var texture = Artwork(item);
+                var bottom = (item.Position.Y + item.Height) * TileSize;
+                var topLeft = new Vector2(item.Position.X * TileSize, bottom - texture.GetHeight() * 2);
+                // Keep a seated character and goods on a surface above the object.
+                var depth = Depth(bottom) - (FurnitureCatalog.IsSeat(item.Template) ? 2 : 1);
+                var prop = Sprite(item.Template, topLeft, depth, texture);
+                prop.Name = "Outdoor_" + item.Id;
+            }
+        }
         foreach (var house in map.Houses)
         {
             var top = new Vector2(house.Origin.X, house.Origin.Y) * TileSize;
-            var floor = Sprite("inside", top, -3);
+            var interior = town.HasMethod("interior_texture")
+                ? town.Call("interior_texture", house.Room.Id).AsGodotObject() as Texture2D : null;
+            var floor = Sprite("inside", top, -3, interior);
             foreach (var item in house.Room.Objects.OfType<InteractiveObjectDefinition>())
             {
                 var at = house.World(item.Position);
-                var prop = Sprite(item.Template == "kitchen_sink" ? "sink" : item.Template, Vector2.Zero, -2);
-                prop.Position = new Vector2(at.X, at.Y + item.Height) * TileSize - Vector2.Down * prop.Texture.GetHeight() * 2;
+                var prop = Sprite(item.Template, Vector2.Zero, -2, Artwork(item));
+                // Only the back row can rise into the outer wall. A tall panel
+                // elsewhere would paint over a one-cell doorway directly behind it.
+                var height = item.IsPartition && item.Position.Y > 0 ? TileSize : prop.Texture.GetHeight() * 2;
+                prop.Position = new Vector2(at.X, at.Y + item.Height) * TileSize - Vector2.Down * height;
                 prop.Reparent(floor, false);
-                prop.Scale = Vector2.One;
+                prop.Scale = new(1, height / (2f * prop.Texture.GetHeight()));
                 prop.Position = (prop.Position - top) / 2;
                 prop.ZIndex = 1;
             }
@@ -231,6 +254,7 @@ public partial class MovementSandbox : Node2D
     {
         var centre = new Vector2((float)walker.X, (float)walker.Y) * TileSize;
         player.Position = (centre + Vector2.Down * (float)(TileSize * FreeWalker.HalfSize)).Round();
+        if (family.PlayerSeatPlace is { } seat) player.Position = SeatedFeet(seat);
         player.ZIndex = Depth(player.Position.Y);
         foreach (var (house, roof, floor) in roofs)
         {
@@ -272,6 +296,9 @@ public partial class MovementSandbox : Node2D
             : target is not null ? $"{KeySettings.KeyLabel("interact")}   {target.Definition.Name}   ·   Click to interact"
             : $"{KeySettings.KeyLabel("walk_up")} {KeySettings.KeyLabel("walk_left")} {KeySettings.KeyLabel("walk_down")} {KeySettings.KeyLabel("walk_right")}   Walk   ·   {KeySettings.KeyLabel("interact")}   Interact   ·   {KeySettings.KeyLabel("observe")}   Observe   ·   Esc   Controls";
     }
+
+    // The walker stays at the approach marker; only the picture sits on the seat.
+    internal static Vector2 SeatedFeet(GridPosition cell) => new((cell.X + .5f) * TileSize, (cell.Y + .8f) * TileSize);
 
     private void Observe(bool enabled)
     {

@@ -1,6 +1,17 @@
+using System.Text.Json.Serialization;
+
 namespace ProjectEngawa.Simulation;
 
-public sealed record CottageSite(string RoomId, GridPosition Origin);
+public sealed record CottageSite(
+    string RoomId,
+    GridPosition Origin,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? EntranceX = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Purpose = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? DisplayName = null)
+{
+    [JsonIgnore]
+    public int EffectiveEntranceX => EntranceX ?? TownLayout.DefaultEntranceX;
+}
 
 /// <summary>
 /// Authored town grid. Ground characters: G grass, P path, S sand, W water, R road, D decking, . void.
@@ -11,17 +22,42 @@ public sealed record TownLayout(
     string[] Props,
     GridPosition Spawn,
     GridPosition Beach,
-    CottageSite[] Cottages)
+    CottageSite[] Cottages,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] InteractiveObjectDefinition[]? OutdoorObjects = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] TownDestination[]? Destinations = null)
 {
     public const int MinDimension = 1;
     public const int MaxDimension = 512;
+    // Default 8x6 floor and 10x8 shell. Room.Width/Height are floor dimensions;
+    // the outer footprint adds a one-tile shell on every side.
     public const int RoomWidth = 8;
     public const int RoomHeight = 6;
-    // A cottage is its 8x6 floor plus a one-tile shell all the way around.
     public const int CottageWidth = RoomWidth + 2;
     public const int CottageHeight = RoomHeight + 2;
+    public const int DefaultEntranceX = 4;
+    public const int MinCottageWidth = 6;
+    public const int MaxCottageWidth = 24;
+    public const int MinCottageHeight = 6;
+    public const int MaxCottageHeight = 20;
+    public const int MinRoomWidth = MinCottageWidth - 2;
+    public const int MaxRoomWidth = MaxCottageWidth - 2;
+    public const int MinRoomHeight = MinCottageHeight - 2;
+    public const int MaxRoomHeight = MaxCottageHeight - 2;
     public const string GroundCharacters = "GPSWRD.";
     public const string PropCharacters = ".TFBL";
+
+    private sealed record Placement(
+        CottageSite Site,
+        string Label,
+        GridPosition Origin,
+        int FloorWidth,
+        int FloorHeight,
+        int? EntranceX)
+    {
+        public int OuterWidth => FloorWidth + 2;
+        public int OuterHeight => FloorHeight + 2;
+        public GridPosition Doorstep => new(Origin.X + EntranceX!.Value, Origin.Y + OuterHeight);
+    }
 
     internal bool BlocksWalking(int x, int y) => Ground[y][x] is 'W' or '.' || Props[y][x] is 'T' or 'F';
 
@@ -35,13 +71,27 @@ public sealed record TownLayout(
         if (grid is not { } size) return errors;
 
         var (width, height) = size;
-        ValidateCottageFootprints(errors, placements, width, height);
-        ValidateOverlaps(errors, placements);
+        // Footprints, doors, overlaps and routes depend on each room's floor
+        // dimensions and entrance. Without rooms, defer them until a document,
+        // town snapshot or map supplies the interiors.
+        if (rooms is not null)
+        {
+            ValidateCottageFootprints(errors, placements, width, height);
+            ValidateOverlaps(errors, placements);
+        }
         var spawnUsable = ValidateSpot(errors, "Spawn", Spawn, width, height, placements,
             "Choose a walkable land tile that is not water, a tree, a fence or inside a cottage.");
         var beachUsable = ValidateSpot(errors, "Beach", Beach, width, height, placements,
             "Choose a walkable land tile that is not water, a tree, a fence or inside a cottage.");
-        if (spawnUsable && beachUsable) ValidateConnectivity(errors, placements, width, height);
+        if (rooms is not null && spawnUsable && beachUsable)
+            ValidateConnectivity(errors, placements, width, height);
+
+        if (errors.Count == 0)
+        {
+            errors.AddRange(TownDestination.Validate(this));
+            if (rooms is not null && OutdoorObjects is { Length: > 0 })
+                errors.AddRange(OutdoorRules.Validate(this, rooms));
+        }
 
         return errors;
     }
@@ -138,9 +188,9 @@ public sealed record TownLayout(
 
     private static string Printable(char value) => char.IsControl(value) ? $"\\u{(int)value:X4}" : value.ToString();
 
-    private List<(CottageSite Site, string Label)> ValidateCottages(List<string> errors, IReadOnlyList<RoomDefinition?>? rooms)
+    private List<Placement> ValidateCottages(List<string> errors, IReadOnlyList<RoomDefinition?>? rooms)
     {
-        var placements = new List<(CottageSite Site, string Label)>();
+        var placements = new List<Placement>();
         if (Cottages is null)
         {
             errors.Add("Town layout is missing its cottages list ('cottages'). Use an empty list if there are no cottages.");
@@ -169,7 +219,7 @@ public sealed record TownLayout(
             var label = string.IsNullOrWhiteSpace(site.RoomId) ? $"Cottage at index {index}" : $"Cottage '{site.RoomId}'";
             if (string.IsNullOrWhiteSpace(site.RoomId))
             {
-                errors.Add($"{label} has no room id. Set 'roomId' to the id of an {RoomWidth}x{RoomHeight} room from rooms.json.");
+                errors.Add($"{label} has no room id. Set 'roomId' to the id of a room from rooms.json.");
             }
             else if (!seenRooms.Add(site.RoomId))
             {
@@ -181,27 +231,47 @@ public sealed record TownLayout(
                 if (!roomsById.TryGetValue(site.RoomId, out var room))
                 {
                     errors.Add($"Cottage '{site.RoomId}' references room '{site.RoomId}', which is not in rooms.json.");
+                    continue;
                 }
-                else if (room.Width != RoomWidth || room.Height != RoomHeight)
+
+                var outerWidth = (long)room.Width + 2;
+                var outerHeight = (long)room.Height + 2;
+                var validDimensions = outerWidth is >= MinCottageWidth and <= MaxCottageWidth &&
+                    outerHeight is >= MinCottageHeight and <= MaxCottageHeight;
+                if (!validDimensions)
                 {
-                    errors.Add($"Cottage '{site.RoomId}' uses room '{site.RoomId}', which is {room.Width}x{room.Height}; cottage rooms must be {RoomWidth}x{RoomHeight} tiles.");
+                    errors.Add($"Cottage '{site.RoomId}' uses room '{site.RoomId}', which is {room.Width}x{room.Height} (outer {outerWidth}x{outerHeight}); cottage outer footprints must be between {MinCottageWidth} and {MaxCottageWidth} tiles wide and {MinCottageHeight} and {MaxCottageHeight} tiles deep.");
+                    ValidateEntrance(errors, site, label, room.Width);
+                    continue;
                 }
-                else
-                {
-                    ValidateDoorClearance(errors, room, label);
-                }
+
+                var entrance = site.EntranceX ?? DefaultEntranceX;
+                var validEntrance = ValidateEntrance(errors, site, label, room.Width);
+                if (validEntrance && room.Width > 0 && room.Height > 0)
+                    ValidateDoorClearance(errors, room, label, entrance);
+                placements.Add(new Placement(site, label, site.Origin, room.Width, room.Height, validEntrance ? entrance : null));
             }
-            placements.Add((site, label));
         }
 
         return placements;
     }
 
-    private static void ValidateDoorClearance(List<string> errors, RoomDefinition room, string label)
+    private static bool ValidateEntrance(List<string> errors, CottageSite site, string label, int roomWidth)
     {
-        // The door sits on the bottom wall at local x=3; the floor tile just inside is (3, 5).
-        const int insideX = 3;
-        const int insideY = RoomHeight - 1;
+        if (roomWidth <= 0) return false;
+        var entrance = site.EntranceX ?? DefaultEntranceX;
+        if (entrance >= 1 && entrance <= roomWidth) return true;
+        errors.Add($"{label} has entranceX {entrance} outside the south wall door range 1..{roomWidth} for its {roomWidth}-tile-wide floor.");
+        return false;
+    }
+
+    private static void ValidateDoorClearance(List<string> errors, RoomDefinition room, string label, int entrance)
+    {
+        if (room.AllowBlocked) return;
+        // The entrance is the shell offset along the south wall; its floor cell
+        // just inside is entranceX - 1 on the bottom floor row.
+        var insideX = entrance - 1;
+        var insideY = room.Height - 1;
         foreach (var item in room.Objects ?? [])
         {
             if (item is null) continue;
@@ -215,26 +285,30 @@ public sealed record TownLayout(
 
     private void ValidateCottageFootprints(
         List<string> errors,
-        List<(CottageSite Site, string Label)> placements,
+        List<Placement> placements,
         int width,
         int height)
     {
-        foreach (var (site, label) in placements)
+        foreach (var placement in placements)
         {
-            var origin = site.Origin;
+            var site = placement.Site;
+            var label = placement.Label;
+            var origin = placement.Origin;
+            var outerWidth = placement.OuterWidth;
+            var outerHeight = placement.OuterHeight;
             var fits = origin.X >= 0 && origin.Y >= 0 &&
-                (long)origin.X + CottageWidth <= width && (long)origin.Y + CottageHeight <= height;
+                (long)origin.X + outerWidth <= width && (long)origin.Y + outerHeight <= height;
             if (!fits)
             {
-                errors.Add($"{label} at ({origin.X}, {origin.Y}) does not fit on the {width}x{height} map. A cottage needs a {CottageWidth}x{CottageHeight} area ({RoomWidth}x{RoomHeight} room plus a one-tile wall all around).");
+                errors.Add($"{label} at ({origin.X}, {origin.Y}) does not fit on the {width}x{height} map. A cottage needs a {outerWidth}x{outerHeight} area ({placement.FloorWidth}x{placement.FloorHeight} room plus a one-tile wall all around).");
             }
 
             var reportedWater = false;
             var reportedProp = false;
             var minX = Math.Max(0, origin.X);
             var minY = Math.Max(0, origin.Y);
-            var maxX = (int)Math.Min(width, (long)origin.X + CottageWidth);
-            var maxY = (int)Math.Min(height, (long)origin.Y + CottageHeight);
+            var maxX = (int)Math.Min(width, (long)origin.X + outerWidth);
+            var maxY = (int)Math.Min(height, (long)origin.Y + outerHeight);
             for (var y = minY; y < maxY; y++)
             for (var x = minX; x < maxX; x++)
             {
@@ -255,8 +329,10 @@ public sealed record TownLayout(
                 }
             }
 
-            var entryX = origin.X + 4;
-            var entryY = origin.Y + CottageHeight;
+            if (placement.EntranceX is null) continue;
+            var entry = placement.Doorstep;
+            var entryX = entry.X;
+            var entryY = entry.Y;
             if (entryX < 0 || entryX >= width || entryY < 0 || entryY >= height)
             {
                 if (fits)
@@ -273,11 +349,11 @@ public sealed record TownLayout(
             {
                 blockers.Add(Props[entryY][entryX] == 'T' ? "a tree ('T') on the props layer" : "a fence ('F') on the props layer");
             }
-            foreach (var (other, otherLabel) in placements)
+            foreach (var other in placements)
             {
-                if (!ReferenceEquals(other, site) && ContainsFootprint(other.Origin, entryX, entryY))
+                if (!ReferenceEquals(other, placement) && ContainsFootprint(other, entryX, entryY))
                 {
-                    blockers.Add($"the footprint of {LowerFirst(otherLabel)}");
+                    blockers.Add($"the footprint of {LowerFirst(other.Label)}");
                 }
             }
             if (blockers.Count > 0)
@@ -287,15 +363,15 @@ public sealed record TownLayout(
         }
     }
 
-    private static void ValidateOverlaps(List<string> errors, List<(CottageSite Site, string Label)> placements)
+    private static void ValidateOverlaps(List<string> errors, List<Placement> placements)
     {
         for (var first = 0; first < placements.Count; first++)
         for (var second = first + 1; second < placements.Count; second++)
         {
-            var (a, aLabel) = placements[first];
-            var (b, bLabel) = placements[second];
-            if (!Overlaps(a.Origin, b.Origin)) continue;
-            errors.Add($"{aLabel} and {LowerFirst(bLabel)} overlap. Move one so their {CottageWidth}x{CottageHeight} footprints do not share any tiles.");
+            var a = placements[first];
+            var b = placements[second];
+            if (!Overlaps(a, b)) continue;
+            errors.Add($"{a.Label} and {LowerFirst(b.Label)} overlap. Move one so their {a.OuterWidth}x{a.OuterHeight} and {b.OuterWidth}x{b.OuterHeight} footprints do not share any tiles.");
         }
     }
 
@@ -305,7 +381,7 @@ public sealed record TownLayout(
         GridPosition point,
         int width,
         int height,
-        List<(CottageSite Site, string Label)> placements,
+        List<Placement> placements,
         string hint)
     {
         if (point.X < 0 || point.X >= width || point.Y < 0 || point.Y >= height)
@@ -321,9 +397,9 @@ public sealed record TownLayout(
         {
             blockers.Add(Props[point.Y][point.X] == 'T' ? "a tree ('T') on the props layer" : "a fence ('F') on the props layer");
         }
-        foreach (var (site, label) in placements)
+        foreach (var placement in placements)
         {
-            if (ContainsFootprint(site.Origin, point.X, point.Y)) blockers.Add($"the footprint of {LowerFirst(label)}");
+            if (ContainsFootprint(placement, point.X, point.Y)) blockers.Add($"the footprint of {LowerFirst(placement.Label)}");
         }
         if (blockers.Count == 0) return true;
         errors.Add($"{name} at ({point.X}, {point.Y}) is not usable because it is blocked by {string.Join(" and ", blockers)}. {hint}");
@@ -332,7 +408,7 @@ public sealed record TownLayout(
 
     private void ValidateConnectivity(
         List<string> errors,
-        List<(CottageSite Site, string Label)> placements,
+        List<Placement> placements,
         int width,
         int height)
     {
@@ -341,18 +417,19 @@ public sealed record TownLayout(
         {
             errors.Add($"The beach at ({Beach.X}, {Beach.Y}) cannot be reached on foot from the spawn at ({Spawn.X}, {Spawn.Y}). Connect them with walkable land (grass, path, sand, road or decking) and keep water, trees, fences and cottages out of the way.");
         }
-        foreach (var (site, label) in placements)
+        foreach (var placement in placements)
         {
-            var entry = new GridPosition(site.Origin.X + 4, site.Origin.Y + CottageHeight);
+            if (placement.EntranceX is null) continue;
+            var entry = placement.Doorstep;
             if (entry.X < 0 || entry.X >= width || entry.Y < 0 || entry.Y >= height) continue;
             if (!IsWalkable(entry.X, entry.Y, placements, width, height)) continue;
             if (reachable.Contains(entry)) continue;
-            errors.Add($"The front door of {LowerFirst(label)} at ({entry.X}, {entry.Y}) cannot be reached on foot from the spawn at ({Spawn.X}, {Spawn.Y}). Add a walkable route from the spawn to the door.");
+            errors.Add($"The front door of {LowerFirst(placement.Label)} at ({entry.X}, {entry.Y}) cannot be reached on foot from the spawn at ({Spawn.X}, {Spawn.Y}). Add a walkable route from the spawn to the door.");
         }
     }
 
     private HashSet<GridPosition> ReachableFromSpawn(
-        List<(CottageSite Site, string Label)> placements,
+        List<Placement> placements,
         int width,
         int height)
     {
@@ -375,24 +452,24 @@ public sealed record TownLayout(
         return reachable;
     }
 
-    private bool IsWalkable(int x, int y, List<(CottageSite Site, string Label)> placements, int width, int height)
+    private bool IsWalkable(int x, int y, List<Placement> placements, int width, int height)
     {
         if (x < 0 || x >= width || y < 0 || y >= height) return false;
         if (BlocksWalking(x, y)) return false;
-        foreach (var (site, _) in placements)
+        foreach (var placement in placements)
         {
-            if (ContainsFootprint(site.Origin, x, y)) return false;
+            if (ContainsFootprint(placement, x, y)) return false;
         }
         return true;
     }
 
-    private static bool ContainsFootprint(GridPosition origin, int x, int y) =>
-        x >= origin.X && x < (long)origin.X + CottageWidth &&
-        y >= origin.Y && y < (long)origin.Y + CottageHeight;
+    private static bool ContainsFootprint(Placement placement, int x, int y) =>
+        x >= placement.Origin.X && x < (long)placement.Origin.X + placement.OuterWidth &&
+        y >= placement.Origin.Y && y < (long)placement.Origin.Y + placement.OuterHeight;
 
-    private static bool Overlaps(GridPosition a, GridPosition b) =>
-        a.X < (long)b.X + CottageWidth && (long)a.X + CottageWidth > b.X &&
-        a.Y < (long)b.Y + CottageHeight && (long)a.Y + CottageHeight > b.Y;
+    private static bool Overlaps(Placement a, Placement b) =>
+        a.Origin.X < (long)b.Origin.X + b.OuterWidth && (long)a.Origin.X + a.OuterWidth > b.Origin.X &&
+        a.Origin.Y < (long)b.Origin.Y + b.OuterHeight && (long)a.Origin.Y + a.OuterHeight > b.Origin.Y;
 
     private static string LowerFirst(string text) =>
         string.IsNullOrEmpty(text) ? text : char.ToLowerInvariant(text[0]) + text[1..];

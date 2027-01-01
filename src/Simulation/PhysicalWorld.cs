@@ -52,11 +52,12 @@ public sealed partial class PhysicalWorld
     public PhysicalWorld(CoastalMap map, PhysicalContent content)
     {
         this.map = map;
-        var errors = content.Validate(map.Houses.Select(h => h.Room).ToArray());
+        var areas = map.FurnishingAreas.ToArray();
+        var errors = content.Validate(areas.Select(h => h.Room).ToArray());
         if (errors.Count != 0) throw new InvalidDataException(string.Join(Environment.NewLine, errors));
         var fixtures = content.Fixtures.ToDictionary(f => (f.RoomId, f.ObjectId), f =>
         {
-            var house = map.Houses.Single(h => h.Room.Id == f.RoomId);
+            var house = areas.Single(h => h.Room.Id == f.RoomId);
             return new Station(f, house, house.Room.Objects.OfType<InteractiveObjectDefinition>().Single(o => o.Id == f.ObjectId));
         });
         Stations = fixtures.Values.ToArray();
@@ -84,6 +85,12 @@ public sealed partial class PhysicalWorld
     public bool CanReach(Person actor, Station station)
     {
         if (!Stations.Contains(station) || station.DistanceTo(actor) > 1.05) return false;
+        // A permissive or outdoor placement whose authored approach tile is
+        // blocked uses its own footprint cell as a placeholder port and cannot
+        // be used. Strict rooms already guarantee an open adjacent marker.
+        if ((station.House.Room.AllowBlocked || station.House.IsOutdoor) &&
+            !map.CanEnter(station.House.World(station.Furniture.InteractionPoint)))
+            return false;
         // The nearest occupied cell must share an edge with the actor's cell or
         // have a clear diagonal approach. Do not reach through furniture corners.
         var p = actor.Body.Tile;

@@ -171,8 +171,11 @@ public partial class MovementSandbox
         nearby.Visible = canAct && (nearest is { Sleeping: false } || family.Companion != null);
         nearby.Disabled = family.Companion != null && clock.IsPaused;
         nearby.Text = family.Companion != null ? "Let go" : $"Talk to {nearest?.Name}";
-        activity.Visible = canAct && !clock.IsPaused && (family.AtBed() && family.Companion == null || family.AtShore() || family.HasBook);
-        activity.Text = family.PlayerResting ? "Wake up" : family.WatchingTide ? "Stop watching" : family.Reading ?
+        var seat = family.Companion == null && family.AtSeat();
+        activity.Visible = canAct && !clock.IsPaused && (seat || family.PlayerSitting || family.AtBed() && family.Companion == null || family.AtShore() || family.HasBook);
+        activity.Text = family.PlayerSitting ? family.Reading ? $"Stand up · p.{family.ReadTicks / 150 + 1}" : "Stand up"
+            : seat && !family.Reading ? family.HasBook ? "Sit and read" : "Sit down"
+            : family.PlayerResting ? "Wake up" : family.WatchingTide ? "Stop watching" : family.Reading ?
             $"Close book · p.{family.ReadTicks / 150 + 1}" : family.HasBook ? "Read the almanac" : family.AtShore() ? "Watch the tide" : "Sleep";
         joined.Visible = false;
         if (world.Link is not { } link) return;

@@ -29,6 +29,12 @@ internal sealed class SeasideLight
         shadow = new GradientTexture2D { Gradient = new Gradient { Colors = [Colors.White, Colors.White, new Color(1,1,1,0)], Offsets = [0,.62f,1] },
             Width = 32, Height = 32, Fill = GradientTexture2D.FillEnum.Radial, FillFrom = new(.5f,.5f), FillTo = new(.5f,0) };
         foreach (var person in people) feet.Add((person, Shadow(Vector2.Zero, 1, .27f, 0)));
+        foreach (var item in map.Layout.OutdoorObjects ?? [])
+        {
+            var foot = new Vector2(item.Position.X + item.Width * .5f, item.Position.Y + item.Height - .15f);
+            var length = item.Template is "wardrobe" or "cupboard" or "partition" ? 16 : 7;
+            shade.Add((Shadow(foot * MovementSandbox.TileSize, item.Width + .12f, .32f, -5), length));
+        }
         var town = root.GetNode<Node2D>("Town");
         town.GetNode<TileMapLayer>("Sea").Material = sea;
         var plants = town.GetChildren().Concat(town.GetNode("Ornaments").GetChildren());
@@ -53,14 +59,22 @@ internal sealed class SeasideLight
             houses.Add((roof,windows));
             var additive = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add, LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };
             var cedar = roof.Texture.ResourcePath.EndsWith("cottage_cedar.png");
-            var harbour = roof.Texture.ResourcePath.EndsWith("cottage_harbour.png");
+            // The mix-and-match fronts share the harbour shell's window band.
+            var harbour = roof.Texture.ResourcePath.EndsWith("cottage_harbour.png") ||
+                roof.Texture.ResourcePath.StartsWith("res://assets/original/locales/facade_kit_", StringComparison.Ordinal);
             var original = roof.Texture.ResourcePath.EndsWith("/seaside/cottage.png") || roof.Texture.ResourcePath.EndsWith("/seaside/neighbour.png");
             // Localised light pools, plus glass only where this particular facade
             // actually has panes. Don't paint a bright grid over custom artwork.
-            foreach (var x in new[] {37, 80, 120})
+            var doorX = (home.Door.X - home.Origin.X + 1) * 16;
+            var depthOffset = (home.Room.Height - 6) * MovementSandbox.TileSize;
+            // Generated fronts may have solid bays instead of windows. Only
+            // light the entrance unless we know where the panes are.
+            var modular = string.IsNullOrEmpty(roof.Texture.ResourcePath) ||
+                home.Room.Width != 8 || home.Room.Height != 6 || doorX != 80;
+            foreach (var x in modular ? new[] { doorX } : new[] {37, 80, 120})
             {
-                var window = x != 80;
-                var p = origin + new Vector2(x * 2, window ? 214 : 230);
+                var window = x != doorX;
+                var p = origin + new Vector2(x * 2, depthOffset + (window ? 214 : 230));
                 var glow = new Sprite2D { Position = p, Texture = halo, Material = additive, Scale = window ? new(1.75f,1.45f) : new(1.25f,1.95f), Modulate = new Color("ff8c3d8a") };
                 windows.AddChild(glow);
             }
@@ -79,7 +93,8 @@ internal sealed class SeasideLight
                 windows.AddChild(new Sprite2D { Texture = ImageTexture.CreateFromImage(panes), Centered = false,
                     Position = origin, Scale = new(2,2), Material = additive });
             }
-            shade.Add((Shadow(origin + new Vector2(176,278), 11, 1.25f, -6), 28));
+            var centreX = roof.Texture.GetWidth(); // Half of the displayed 2x width.
+            shade.Add((Shadow(origin + new Vector2(centreX,278 + depthOffset), centreX / 16f, 1.25f, -6), 28));
         }
         for (int y=0;y<map.Height;y++)
         for (int x=1;x<map.Width-1;x++)

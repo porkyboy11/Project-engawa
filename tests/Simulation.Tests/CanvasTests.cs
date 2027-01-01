@@ -127,7 +127,7 @@ public sealed class CanvasTests
             error.Contains("outside the 30x20 map", StringComparison.Ordinal));
 
         var offMapCottage = town with { Cottages = [new("engawa_cottage_kitchen", new(25, 2))] };
-        Assert.Contains(offMapCottage.Validate(), error =>
+        Assert.Contains(offMapCottage.Validate([Kitchen]), error =>
             error.Contains("does not fit on the 30x20 map", StringComparison.Ordinal) &&
             error.Contains("10x8", StringComparison.OrdinalIgnoreCase));
     }

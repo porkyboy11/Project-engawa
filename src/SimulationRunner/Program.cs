@@ -13,6 +13,23 @@ clock.SetPaused(PauseReason.Manual, false);
 var generatedPath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../src/Game/content/generated/world.json"));
 var document = WorldContentJson.Read(File.ReadAllText(generatedPath));
 
+if (args is ["--morning", var snapshot])
+{
+    var island = WorldContentJson.WithTown(document, File.ReadAllText(snapshot));
+    var run = new Household(island);
+    const int hour = 60 * SimulationClock.DefaultTicksPerGameMinute;
+    run.AdvanceTicks(4 * hour);
+    var resumed = Household.Load(island, run.SaveJson());
+    run.AdvanceTicks(2 * hour);
+    resumed.AdvanceTicks(2 * hour);
+    if (run.SaveJson() != resumed.SaveJson()) throw new InvalidDataException("The island morning diverged after reload.");
+    Console.WriteLine($"Island morning: {run.Residents.Count} residents, {run.Residents.Select(r => r.HomeRoomId).Distinct().Count()} homes; noon save matched at 14:00.");
+    foreach (var r in run.Residents)
+        Console.WriteLine($"{r.Name} at 14:00: meals={r.Meals}, drinks={r.Drinks}, chats={r.Conversations}, " +
+            $"hunger={r.Actor.Needs.Hunger:0.#}, thirst={r.Actor.Needs.Thirst:0.#}; {r.Goal} / {r.Plan}");
+    return;
+}
+
 Console.WriteLine("Project Engawa foundation runner");
 Console.WriteLine($"Clock sample: {pausedAt.Hour:00}:{pausedAt.Minute:00} before paused interval; preserved={pausePreserved}.");
 Console.WriteLine($"Validated generated world: {document.Rooms.Count} room(s), {document.Rooms.Sum(room => room?.Objects.Count ?? 0)} interactive object(s)");
@@ -27,7 +44,7 @@ if (document.Supplies is { } supplies)
         Console.WriteLine($"{r.Name} ({r.HomeRoomId}) after 3 days: meals={r.Meals}, drinks={r.Drinks}, " +
             $"sleeps={r.Naps}, conversations={r.Conversations}, hunger={r.Actor.Needs.Hunger:0}, " +
             $"thirst={r.Actor.Needs.Thirst:0}, checks={r.Inspections}; {r.Goal}: {r.Reason}");
-    Console.WriteLine($"Aki and Mio joint walks: {family.FamilyWalks}.");
+    Console.WriteLine($"Caregiver joint walks: {family.FamilyWalks}.");
     foreach (var scenario in new[] { "normal", "missing mug", "no cups" })
     {
         var morning = new PhysicalWorld(map, supplies);

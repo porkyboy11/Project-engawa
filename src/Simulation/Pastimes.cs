@@ -13,15 +13,17 @@ public sealed partial class Resident
     private int readingTicks;
     private long lastShore, lastGarden = -120 * Minute;
     private string place = "beach";
-    internal Resident? Peer { get; set; }
+    private bool SeekCompany => Actor.Needs.Loneliness > 42 && hasHousemates;
     public bool IsChild => Profile.IsChild;
     public string Name => Profile.Name;
     public bool Sleeping { get; private set; }
     public int Naps { get; private set; }
     public int Conversations { get; private set; }
     public int Page => readingTicks / (3 * Minute) + 1;
-    public bool Reading => task == Task.Rest && now < pastimeUntil && Goal == "Read the tide almanac" && world.Link?.Follower != Actor.Id;
-    public bool Available => task == Task.Rest && !Sleeping && route.Count == 0;
+    public bool Reading => ((task == Task.Rest && now < pastimeUntil && Goal == "Read the tide almanac") ||
+        (task == Task.Visit && visitArrived && visitActivity == "read" && now < pastimeUntil)) &&
+        world.Link?.Follower != Actor.Id;
+    public bool Available => (task == Task.Rest || task == Task.Visit && visitArrived) && !Sleeping && route.Count == 0;
     public string Interest => Profile.Interest;
     public GridPosition? SleepingPlace => Sleeping ? sleepingSpot : null;
     private bool HasBook => world.InHand(Actor, Hand.Left)?.Definition.Id == "book";
@@ -40,6 +42,8 @@ public sealed partial class Resident
 
     private void Go(GridPosition target, Task arrival, string where, string goal, string why)
     {
+        LeaveSeat();
+        ClearDestinationIntent();
         destination = null;
         place = where;
         Goal = goal;
@@ -56,6 +60,8 @@ public sealed partial class Resident
 
     private void Sleep()
     {
+        LeaveSeat();
+        ClearDestinationIntent();
         if (Actor.Body.Tile == bedSpot)
         {
             Sleeping = true;
@@ -65,7 +71,7 @@ public sealed partial class Resident
             bedRetry = (now / day + 1) * day;
             Naps++;
             Goal = "Sleeping";
-            Reason = IsChild ? "Curled up on the futon." : "Asleep in my own bed.";
+            Reason = bedKind == "futon" ? "Curled up on the futon." : "Asleep in my own bed.";
             Say("Zzz…", 5);
         }
         pastimeUntil = 0;
@@ -74,14 +80,17 @@ public sealed partial class Resident
 
     private void FreeTime()
     {
+        if (residentSeat is not null && (Actor.Body.Tile != residentSeat.InteractionTile || HandLinked))
+            LeaveSeat();
         if (now < pastimeUntil)
         {
             Actor.Needs.Enjoy(1);
             if (Reading && HasBook) readingTicks++;
             return;
         }
-        if (HasBook) { ReturnBook(); return; }
-        if (Preferences.Reading > 0 && now >= nextBook && world.HandFree(Actor, Hand.Left))
+        if (residentSeat is not null) LeaveSeat();
+        if (HasBook && !hasPublicDestinations) { ReturnBook(); return; }
+        if (!HasBook && Preferences.Reading > 0 && now >= nextBook && world.HandFree(Actor, Hand.Left))
         {
             nextBook = now + 240 * Minute;
             var remembered = Memory.Known.FirstOrDefault(s => s.Definition.Id == "book");
@@ -91,7 +100,9 @@ public sealed partial class Resident
             destination = at;
             return;
         }
-        var familyTime = Actor.Needs.Loneliness > 42 && Peer != null;
+        var familyTime = SeekCompany;
+        if (!familyTime && hasPublicDestinations && now >= nextVisitSearch && TryStartDestinationVisit()) return;
+        if (HasBook) { ReturnBook(); return; }
         // The front step is a familiar meeting place. Never read a distant person's location.
         double Score(GridPosition p, int affinity, long lastVisit)
         {
@@ -100,6 +111,12 @@ public sealed partial class Resident
             return affinity - Preferences.Novelty * familiar - .4 * distance;
         }
         var outside = !familyTime && Score(shore, Preferences.Sea, lastShore) > Score(garden, Preferences.Garden, lastGarden);
+        if (!outside && TryChooseHomeSeat(out var homeSeat))
+        {
+            Go(homeSeat!.InteractionTile, Task.Settle, "home", IsChild ? "Sit for a bit" : "Take a seat",
+                IsChild ? "A little rest indoors." : "Time to sit down for a while.");
+            return;
+        }
         var spot = outside ? shore : garden;
         if (!outside && IsChild)
         {
@@ -107,12 +124,34 @@ public sealed partial class Resident
             if (map.CanEnter(beside)) spot = beside;
         }
         Go(spot, Task.Settle, outside ? "beach" : "garden", outside ? IsChild ? "Look for shells" : "Watch the tide"
-            : familyTime ? "Wait for family" : IsChild ? "Count the flowers" : "Rest on the veranda",
+            : familyTime ? "Wait for company" : IsChild ? "Count the flowers" : "Rest on the veranda",
             familyTime ? "Maybe we'll meet at home." : outside ? "I've missed the sound of the waves." : "Time for a change of scenery.");
     }
 
     private void Settle()
     {
+        if (residentSeat is { } seat)
+        {
+            if (Actor.Body.Tile != seat.InteractionTile || HandLinked || !SeatRegistry.OwnedBy(seat, Actor.Id))
+            {
+                LeaveSeat();
+                Decide();
+                return;
+            }
+            var tired = Actor.Needs.Fatigue >= (IsChild ? 76 : 84) && bedSpot.HasValue && now >= bedRetry;
+            var water = Actor.Needs.Thirsty && now >= nextDrinkSearch;
+            var food = Actor.Needs.Hungry && now >= nextMealSearch;
+            if (tired || water || food || now >= pastimeUntil)
+            {
+                LeaveSeat();
+                Decide();
+                return;
+            }
+            Actor.Needs.Enjoy(1);
+            Wait(Task.Settle, 1);
+            return;
+        }
+        if (SettleSeat()) return;
         pastimeUntil = now < 60 * Minute ? 60 * Minute : now + Preferences.VisitMinutes * Minute;
         if (Actor.Body.Tile == shore) lastShore = pastimeUntil;
         else lastGarden = pastimeUntil;
@@ -135,6 +174,7 @@ public sealed partial class Resident
         {
             Memory.Forget(book.ItemId);
             CloseCupboard();
+            if (hasPublicDestinations && now >= nextVisitSearch && TryStartDestinationVisit()) return;
             var seaside = Preferences.Sea >= Preferences.Garden && Actor.Needs.Fatigue < 75;
             Go(seaside ? shore : garden, Task.Settle, seaside ? "beach" : "garden", "Find a reading spot",
                 seaside ? "The shore is my favourite reading spot." : "I'd rather stay near my bed.");
@@ -169,44 +209,78 @@ public sealed partial class Resident
         return true;
     }
 
-    internal void Socialise(Resident child)
+    internal bool AtHomeOrStep => table.House.Contains(Actor.Body.Tile) ||
+        Actor.Body.Tile.Y == garden.Y && Math.Abs(Actor.Body.Tile.X - garden.X) <= 1;
+
+    internal bool ReadyToChat => (Available || Sitting) && !HandLinked && !Sleeping &&
+        now >= 3 * Minute && now - lastChat >= 120 * Minute;
+
+    internal void Socialise(Resident other, bool original, string? relation)
     {
-        if (!Available || !child.Available || now - lastChat < 120 * Minute || now - child.lastChat < 120 * Minute ||
-            !world.Beside(Actor, child.Actor)) return;
-        if (now < 3 * Minute) return;
-        var (question, reply) = Reading ? ("Want to see the tide chart?", "Show me, Dad!") :
-            Actor.Body.Tile == shore ? ("Found any shells, Mio?", "A pink one!") :
-            ("How many flowers today?", "I lost count at twelve!");
-        Chat(child.Actor, question);
-        child.Say(reply, 4);
-        child.Conversations++;
-        child.lastChat = now;
+        var (question, reply) = relation switch
+            {
+                _ when original && Reading => ("Want to see the tide chart?", "Show me, Dad!"),
+                _ when original && Actor.Body.Tile == shore => ("Found any shells, Mio?", "A pink one!"),
+                _ when original => ("How many flowers today?", "I lost count at twelve!"),
+                "grandparent" => ($"Have you eaten, {other.Name}?", "You always ask me that!"),
+                "parent" => ($"How's your day going, {other.Name}?", "I'll tell you all about it."),
+                "sibling" => ($"Up for a game later, {other.Name}?", "Only if I get the first move!"),
+                "partner" => ($"There you are, {other.Name}.", "It's good to see you."),
+                "caregiver" => ($"Everything all right, {other.Name}?", "Thanks for checking on me."),
+                _ => ($"Got a minute, {other.Name}?", $"Of course, {Name}.")
+            };
+        if (!Chat(other.Actor, question)) return;
+        other.Say(reply, 4);
+        other.Conversations++;
+        other.lastChat = now;
     }
 
-    internal bool WalkHome(Resident child)
+    internal bool LeadingHome => task == Task.Outing;
+    internal bool NeedsBreak => Actor.Needs.Hungry || Actor.Needs.Thirsty || Actor.Needs.Fatigue >= (IsChild ? 76 : 84);
+    private bool ReadyForWalk => Available && !Sitting && !HasBook && !NeedsBreak;
+
+    internal bool WalkHome(Resident child, bool original)
     {
-        if (!Available || !child.Available || Actor.Body.Tile != shore || child.Actor.Body.Tile != child.shore ||
-            HasBook || !world.Join(Actor, child.Actor).Success) return false;
-        var inside = table.House.World(new(3, 5));
-        Go(inside, Task.Outing, "home", "Walk Mio home", "Through the gate together.");
-        child.Goal = "Walk with Dad";
+        var inside = table.House.InsideDoor;
+        if (!ReadyForWalk || !child.ReadyForWalk || Actor.Body.Tile == child.Actor.Body.Tile || !world.Beside(Actor, child.Actor) ||
+            (original ? Actor.Body.Tile != shore || child.Actor.Body.Tile != child.shore :
+                map.Layout.Ground[Actor.Body.Tile.Y][Actor.Body.Tile.X] != 'S') ||
+            !map.Connected(Actor.Body.Tile, inside) || !world.Join(Actor, child.Actor).Success) return false;
+        Go(inside, Task.Outing, "home", $"Walk {child.Name} home", "Through the gate together.");
+        if (task != Task.Outing) { FinishWalk(); return false; }
+        child.ClearDestinationIntent();
+        child.Wait(Task.Rest, 1);
+        child.Goal = original ? "Walk with Dad" : $"Walk with {Name}";
         child.Reason = "Holding hands on the way home.";
         Say("Home together?", 3);
-        if (task != Task.Outing) FinishWalk();
         return true;
     }
 
     internal void FinishWalk()
     {
-        world.Release(Actor);
+        LeaveSeat();
+        ClearDestinationIntent();
+        if (world.Link is { } link && link.Leader == Actor.Id)
+        {
+            var companion = residents.FirstOrDefault(r => r.Actor.Id == link.Follower);
+            if (companion != null)
+            {
+                companion.pastimeUntil = 0;
+                companion.Wait(Task.Rest, 1);
+                companion.Goal = "Take a break";
+                companion.Reason = "I'm walking on my own again.";
+            }
+            world.Release(Actor);
+        }
         route.Clear();
         pastimeUntil = 0;
         Wait(Task.Rest);
-        if (Peer != null && !IsChild) Peer.pastimeUntil = 0;
     }
 
     internal void EndVisit()
     {
+        LeaveSeat();
+        ClearDestinationIntent();
         pastimeUntil = 0;
         Say("See you soon!");
         Wait(Task.Rest, 1);

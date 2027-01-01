@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace ProjectEngawa.Simulation;
 
@@ -10,7 +11,10 @@ public sealed record ResidentState(string Id, WalkerSnapshot Body, NeedsState Ne
     bool Water, bool Opened, GridPosition? YieldAt, int Detours, long NextAction, long DrinkRetry, long MealRetry,
     long BubbleUntil, string Bubble, string Goal, string Reason, string Failure, int Drinks, int Meals, int Surprises,
     int Checks, long PastimeUntil, long BedRetry, long NextBook, long LastChat, long LastShore, long LastGarden, int ReadingTicks,
-    string Place, bool Sleeping, int Naps, int Chats, long StowRetry);
+    string Place, bool Sleeping, int Naps, int Chats, long StowRetry,
+    StationSnapshot? Seat = null, int SeatAttempts = 0,
+    string[]? PublicTaps = null, bool OutdoorFill = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DestinationMemoryState? Destinations = null);
 
 public sealed partial class Resident
 {
@@ -20,7 +24,10 @@ public sealed partial class Resident
         Memory.Known.Select(Note).ToArray(), candidate == null ? null : Note(candidate), seekingWater, openedHere, yieldingAt,
         detours, nextAction, nextDrinkSearch, nextMealSearch, bubbleUntil, bubble, Goal, Reason, LastFailure, Drinks,
         Meals, Surprises, Inspections, pastimeUntil, bedRetry, nextBook, lastChat, lastShore, lastGarden, readingTicks, place, Sleeping,
-        Naps, Conversations, nextStow);
+        Naps, Conversations, nextStow,
+        residentSeat is { } seat ? new StationSnapshot(seat.RoomId, seat.ObjectId) : null, seatAttempts,
+        knownTaps.Count == 0 ? null : knownTaps.Keys.Order(StringComparer.Ordinal).ToArray(),
+        task == Task.Fill && destination?.House.IsOutdoor == true, CaptureDestinationState());
 
     internal void Restore(ResidentState s, long elapsed)
     {
@@ -51,7 +58,44 @@ public sealed partial class Resident
             s.Destination == null && (Task)s.Action is Task.Inspect or Task.Take or Task.FetchBook or Task.PutAway)
             throw new InvalidDataException("Invalid resident plan.");
 
-        var nextDestination = s.Destination == null ? null : Fixture(s.Destination);
+        var parsedDestinations = ParseDestinationState(s.Destinations, elapsed, (Task)s.Action);
+        if ((Task)s.Action == Task.Visit && (s.Destination is not null || s.Sleeping || parsedDestinations.TargetPlace is null))
+            throw new InvalidDataException("Invalid destination visit.");
+
+        Seat? nextSeat = null;
+        if (s.Seat is not null)
+        {
+            if (string.IsNullOrWhiteSpace(s.Seat.RoomId) || string.IsNullOrWhiteSpace(s.Seat.ObjectId))
+                throw new InvalidDataException("Invalid resident seat.");
+            nextSeat = SeatRegistry.Find(s.Seat.RoomId, s.Seat.ObjectId)
+                ?? throw new InvalidDataException("Invalid resident seat.");
+            var seatTile = new GridPosition((int)Math.Floor(s.Body.X), (int)Math.Floor(s.Body.Y));
+            if (seatTile != nextSeat.InteractionTile)
+                throw new InvalidDataException("Invalid resident seat.");
+            if (nextSeat.RoomId == Profile.HomeRoomId)
+            {
+                if (s.Sleeping || (Task)s.Action != Task.Settle || s.Route.Length > 0 || s.Destination is not null)
+                    throw new InvalidDataException("Invalid resident seat.");
+            }
+            else
+            {
+                if (s.Sleeping || (Task)s.Action != Task.Visit || s.Route.Length > 0 || s.Destination is not null ||
+                    parsedDestinations.TargetPlace is null || !parsedDestinations.Arrived ||
+                    !SeatWithinDestination(nextSeat, parsedDestinations.TargetPlace))
+                    throw new InvalidDataException("Invalid resident seat.");
+            }
+            if (s.SeatAttempts != 0)
+                throw new InvalidDataException("Invalid resident seat.");
+        }
+        if (s.SeatAttempts < 0 || s.SeatAttempts > SeatRegistry.InRoom(Profile.HomeRoomId).Count)
+            throw new InvalidDataException("Invalid resident seat.");
+
+        RestoreWater(s.PublicTaps);
+        if (s.OutdoorFill && ((Task)s.Action != Task.Fill || s.Destination is null || !knownTaps.ContainsKey(s.Destination)))
+            throw new InvalidDataException("Unknown outdoor water source.");
+        var nextDestination = s.Destination == null ? null : s.OutdoorFill ? knownTaps[s.Destination] : Fixture(s.Destination);
+        if ((Task)s.Action == Task.Fill && nextDestination?.Definition.Tap != true)
+            throw new InvalidDataException("A water trip needs a known tap.");
         var nextChecked = s.Checked.Select(Fixture).ToArray();
         var nextMemory = s.Memory.Select(Recall).ToArray();
         var nextCandidate = s.Candidate == null ? null : Recall(s.Candidate);
@@ -75,6 +119,19 @@ public sealed partial class Resident
         pastimeUntil = s.PastimeUntil; bedRetry = s.BedRetry; nextBook = s.NextBook; lastChat = s.LastChat;
         lastShore = s.LastShore; lastGarden = s.LastGarden; readingTicks = s.ReadingTicks; place = s.Place; Sleeping = s.Sleeping;
         Naps = s.Naps; Conversations = s.Chats; nextStow = s.StowRetry;
+        ApplyDestinationState(parsedDestinations);
+        if (nextSeat is not null)
+        {
+            if (!SeatRegistry.TryClaim(nextSeat, Actor.Id))
+                throw new InvalidDataException("Invalid resident seat.");
+            residentSeat = nextSeat;
+            seatAttempts = 0;
+        }
+        else
+        {
+            residentSeat = null;
+            seatAttempts = s.SeatAttempts;
+        }
     }
 }
 
@@ -88,11 +145,14 @@ public sealed partial class Household
 
     private sealed record SaveV2(int Version, string WorldDefinition, ClockSnapshot Clock, PhysicalSnapshot World,
         WalkerSnapshot Player, NeedsState PlayerNeeds, ResidentState[] Residents, HandLink? Hands,
-        Footprint[] Trail, int Walks, int Greetings, long NextWalk, string? BorrowedId, bool PlayerResting, bool WatchingTide, bool Reading, int ReadTicks);
+        Footprint[] Trail, int Walks, int Greetings, long NextWalk, string? BorrowedId, bool PlayerResting, bool WatchingTide, bool Reading, int ReadTicks,
+        bool PlayerSitting = false, StationSnapshot? PlayerSeat = null,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] SocialState? Social = null);
 
     public string SaveJson() => JsonSerializer.Serialize(new SaveV2(2, WorldContentJson.Write(content), Clock.Capture(),
         World.Capture(), Player.Body.Capture(), Player.Needs.Capture(), Residents.Select(r => r.Capture()).ToArray(), World.Link,
-        trail.ToArray(), FamilyWalks, Greetings, nextWalk, BorrowedId, PlayerResting, WatchingTide, Reading, ReadTicks));
+        trail.ToArray(), FamilyWalks, Greetings, OriginalNextWalk, BorrowedId, PlayerResting, WatchingTide, Reading, ReadTicks,
+        PlayerSitting, playerSeat is { } seat ? new StationSnapshot(seat.RoomId, seat.ObjectId) : null, CaptureSocial()));
 
     // Build an independent session first. A truncated save, a moved house or an
     // incompatible world must never partially replace a running world.
@@ -146,12 +206,13 @@ public sealed partial class Household
             throw new InvalidDataException("Invalid resident roster.");
         return Restore(h, data.Clock, data.World, data.Player, data.PlayerNeeds, data.Residents, data.Hands,
             data.Trail, data.Walks, data.Greetings, data.NextWalk, data.BorrowedId, data.PlayerResting,
-            data.WatchingTide, data.Reading, data.ReadTicks);
+            data.WatchingTide, data.Reading, data.ReadTicks, data.PlayerSitting, data.PlayerSeat, data.Social);
     }
 
     private static Household Restore(Household h, ClockSnapshot clock, PhysicalSnapshot world, WalkerSnapshot player,
         NeedsState playerNeeds, ResidentState[] residents, HandLink? hands, Footprint[] trail, int walks, int greetings,
-        long nextWalk, string? borrowedId, bool playerResting, bool watchingTide, bool reading, int readTicks)
+        long nextWalk, string? borrowedId, bool playerResting, bool watchingTide, bool reading, int readTicks,
+        bool playerSitting = false, StationSnapshot? playerSeatSnapshot = null, SocialState? social = null)
     {
         if (clock is null || world is null || player is null || playerNeeds is null || trail is null || residents is null)
             throw new InvalidDataException("This save is incomplete or damaged.");
@@ -182,21 +243,52 @@ public sealed partial class Household
         foreach (var resident in h.Residents) resident.Restore(states[resident.Actor.Id], h.Elapsed);
         Person[] people = [h.Player, .. h.Residents.Select(r => r.Actor)];
         h.World.Restore(world, people);
+        if (h.Residents.Any(r => r.LeadingHome && r.Actor.Id != hands?.Leader &&
+            !(r == h.Mio && hands?.Follower == r.Actor.Id && hands.Leader == h.Aki.Actor.Id)))
+            throw new InvalidDataException("A walk home is missing its companion.");
         if (hands != null)
         {
-            var followerExists = h.Residents.Any(r => r.Actor.Id == hands.Follower);
-            var allowed = followerExists && (hands.Leader == h.Player.Id ||
-                hands.Leader == h.Aki.Actor.Id && hands.Follower == h.Mio.Actor.Id);
+            var follower = h.Residents.FirstOrDefault(r => r.Actor.Id == hands.Follower);
+            var allowed = follower is { Sleeping: false } && (hands.Leader == h.Player.Id || h.homeWalks.Any(w =>
+                hands.Leader == w.Leader.Actor.Id && hands.Follower == w.Follower.Actor.Id &&
+                w.Leader.LeadingHome && !w.Leader.Sleeping && !w.Follower.Sleeping &&
+                Math.Abs(w.Leader.Actor.Body.X - w.Follower.Actor.Body.X) <= 2.5 &&
+                Math.Abs(w.Leader.Actor.Body.Y - w.Follower.Actor.Body.Y) <= 2.5 &&
+                (w.Follower.Available || w.Original && w.Follower.LeadingHome)));
             if (!allowed) throw new InvalidDataException("Invalid walking companions.");
         }
         h.World.RestoreLink(hands, people);
+        if (hands != null && h.Residents.Any(r => r.Sitting &&
+            (r.Actor.Id == hands.Leader || r.Actor.Id == hands.Follower)))
+            throw new InvalidDataException("Invalid hand link.");
+        if (playerSitting != (playerSeatSnapshot is not null))
+            throw new InvalidDataException("Invalid player activity.");
+        Seat? restoredPlayerSeat = null;
+        if (playerSitting)
+        {
+            if (string.IsNullOrWhiteSpace(playerSeatSnapshot!.RoomId) || string.IsNullOrWhiteSpace(playerSeatSnapshot.ObjectId))
+                throw new InvalidDataException("Invalid player activity.");
+            restoredPlayerSeat = h.seats.Find(playerSeatSnapshot.RoomId, playerSeatSnapshot.ObjectId)
+                ?? throw new InvalidDataException("Invalid player activity.");
+            if (h.Player.Body.Tile != restoredPlayerSeat.InteractionTile)
+                throw new InvalidDataException("Invalid player activity.");
+            if (hands != null && (hands.Leader == h.Player.Id || hands.Follower == h.Player.Id))
+                throw new InvalidDataException("Invalid player activity.");
+        }
         if (readTicks < 0 || reading && !h.HasBook || watchingTide && !h.AtShore() ||
             playerResting && (!h.AtBed() || h.Companion != null) ||
             reading && (watchingTide || playerResting) || watchingTide && playerResting ||
+            playerSitting && (watchingTide || playerResting) ||
             borrowedId is not (null or "neighbour_cup"))
             throw new InvalidDataException("Invalid player activity.");
+        if (restoredPlayerSeat is not null)
+        {
+            if (!h.seats.TryClaim(restoredPlayerSeat, h.Player.Id))
+                throw new InvalidDataException("Invalid player activity.");
+            h.RestorePlayerSitting(restoredPlayerSeat);
+        }
         foreach (var p in trail) h.trail.Enqueue(p);
-        h.FamilyWalks = walks; h.Greetings = greetings; h.nextWalk = nextWalk;
+        h.FamilyWalks = walks; h.Greetings = greetings; h.RestoreSocial(social, nextWalk);
         h.BorrowedId = borrowedId; h.PlayerResting = playerResting; h.WatchingTide = watchingTide;
         h.Reading = reading; h.ReadTicks = readTicks;
         return h;
