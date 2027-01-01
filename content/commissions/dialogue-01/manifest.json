@@ -1,0 +1,125 @@
+{
+  "commission": "dialogue-01",
+  "schema_version": 1,
+  "collections": [
+    {
+      "number": 1,
+      "collection": "everyday_greetings",
+      "file": "01_everyday_greetings.jsonl",
+      "target": 400,
+      "entries": 65
+    },
+    {
+      "number": 2,
+      "collection": "physical_needs",
+      "file": "02_physical_needs.jsonl",
+      "target": 500,
+      "entries": 90
+    },
+    {
+      "number": 3,
+      "collection": "physical_objects",
+      "file": "03_physical_objects.jsonl",
+      "target": 400,
+      "entries": 65
+    },
+    {
+      "number": 4,
+      "collection": "household_conversations",
+      "file": "04_household_conversations.jsonl",
+      "target": 500,
+      "entries": 53
+    },
+    {
+      "number": 5,
+      "collection": "family_conversations",
+      "file": "05_family_conversations.jsonl",
+      "target": 800,
+      "entries": 79
+    },
+    {
+      "number": 6,
+      "collection": "public_encounters",
+      "file": "06_public_encounters.jsonl",
+      "target": 400,
+      "entries": 32
+    },
+    {
+      "number": 7,
+      "collection": "weather_and_time",
+      "file": "07_weather_and_time.jsonl",
+      "target": 500,
+      "entries": 52
+    },
+    {
+      "number": 8,
+      "collection": "environmental_observations",
+      "file": "08_environmental_observations.jsonl",
+      "target": 600,
+      "entries": 51
+    },
+    {
+      "number": 9,
+      "collection": "leisure_and_interests",
+      "file": "09_leisure_and_interests.jsonl",
+      "target": 400,
+      "entries": 52
+    },
+    {
+      "number": 10,
+      "collection": "player_conversation",
+      "file": "10_player_conversation.jsonl",
+      "target": 600,
+      "entries": 70
+    },
+    {
+      "number": 11,
+      "collection": "invitations_and_refusals",
+      "file": "11_invitations_and_refusals.jsonl",
+      "target": 400,
+      "entries": 33
+    },
+    {
+      "number": 12,
+      "collection": "companionship",
+      "file": "12_companionship.jsonl",
+      "target": 250,
+      "entries": 42
+    },
+    {
+      "number": 13,
+      "collection": "borrowing_and_ownership",
+      "file": "13_borrowing_and_ownership.jsonl",
+      "target": 250,
+      "entries": 25
+    },
+    {
+      "number": 14,
+      "collection": "shopping_and_local_services",
+      "file": "14_shopping_and_local_services.jsonl",
+      "target": 400,
+      "entries": 50
+    },
+    {
+      "number": 15,
+      "collection": "employment",
+      "file": "15_employment.jsonl",
+      "target": 400,
+      "entries": 30
+    },
+    {
+      "number": 16,
+      "collection": "friendship_and_familiarity",
+      "file": "16_friendship_and_familiarity.jsonl",
+      "target": 500,
+      "entries": 33
+    },
+    {
+      "number": 17,
+      "collection": "quiet_emotional_moments",
+      "file": "17_quiet_emotional_moments.jsonl",
+      "target": 250,
+      "entries": 33
+    }
+  ]
+}

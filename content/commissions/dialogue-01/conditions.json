@@ -1,0 +1,902 @@
+{
+  "acquaintance_newly_established": {
+    "status": "future",
+    "meaning": "The two participants have already met and the speaker has only recently become acquainted through actual local contact."
+  },
+  "active_intent_water": {
+    "status": "current_candidate",
+    "meaning": "The current resident goal really is obtaining drinking water. A source has not been found unless another fact establishes that."
+  },
+  "affection_welcome": {
+    "status": "future",
+    "meaning": "This exact pair and moment support welcome affection, established separately from kinship, caregiving or household membership."
+  },
+  "afternoon_clock": {
+    "status": "current_candidate",
+    "meaning": "The local simulation clock is in the afternoon, outside the morning and evening bands."
+  },
+  "autumn_weather_local": {
+    "status": "future",
+    "meaning": "Future season and local temperature establish a cool autumn spell perceptible to the speaker; no foliage change presumed."
+  },
+  "awkward_contact_now": {
+    "status": "future",
+    "meaning": "A current local interaction has become awkward in a way perceptible to this speaker, with no invented reason or history."
+  },
+  "bamboo_visible_local": {
+    "status": "future",
+    "meaning": "Locally visible plants have an authored bamboo identity exposed to the selector; no grove depth or access inferred."
+  },
+  "basic_needs_fine": {
+    "status": "current_candidate",
+    "meaning": "The resident's own pressing hunger, thirst and fatigue are all below the relevant discomfort bands. No claim about an entire day or mood history."
+  },
+  "beach_at_speaker": {
+    "status": "current_candidate",
+    "meaning": "Speaker is on the walkable sand at the local shore; a remote beach tag or tiny decorative sand patch is not sufficient."
+  },
+  "bedtime_route": {
+    "status": "current_candidate",
+    "meaning": "The speaker is awake and has committed to the current route to their own valid sleeping marker, or just reached it to go to sleep. Does not prove sleep completed."
+  },
+  "boat_visible_local": {
+    "status": "future",
+    "meaning": "A specific visible fishing boat is perceptible from this spot and identified as such; a destination name is insufficient."
+  },
+  "book_discussion_open": {
+    "status": "future",
+    "meaning": "Both people are locally present and the immediate conversation is about a book; no plot facts, common reading history or transfer inferred."
+  },
+  "borrowing_question_open": {
+    "status": "future",
+    "meaning": "A local borrower is actually asking about one specific identifiable item in a future general loan interaction."
+  },
+  "both_hands_unavailable": {
+    "status": "current_candidate",
+    "meaning": "Neither of the speaker's hands is free according to PhysicalWorld.HandFree, including an active hand link if present."
+  },
+  "both_idle_together": {
+    "status": "current_candidate",
+    "meaning": "Both are locally available or seated, awake, and not interrupted by critical needs or active tasks; invitations to stay create no commitment."
+  },
+  "both_seated_nearby": {
+    "status": "current_candidate",
+    "meaning": "Both residents are sitting in separately claimed nearby seats with no spatial barrier; use seat assignments and conversational reach."
+  },
+  "change_received": {
+    "status": "future",
+    "meaning": "The customer actually received the change for their own completed cash transaction. Do not invent an amount."
+  },
+  "checking_table_locally": {
+    "status": "current_candidate",
+    "meaning": "The speaker is at a reachable table and is checking its exposed surface now; storage and unseen contents are out of scope."
+  },
+  "checkout_payment_pending": {
+    "status": "future",
+    "meaning": "The local customer has reached an actual payable checkout and is about to choose a payment method. Supporting a method or accepting payment is separate."
+  },
+  "clear_outdoor_presentation": {
+    "status": "current_candidate",
+    "meaning": "The current effective weather at the speaker is dry and visibly clear, without rendered mist or rain; derive from SeasideLight and overrides."
+  },
+  "colleague_help_requested": {
+    "status": "future",
+    "meaning": "A locally present known colleague asked for immediate help with a real ordinary task. Conversation establishes no completed action."
+  },
+  "company_appreciated_now": {
+    "status": "future",
+    "meaning": "The speaker has welcomed the listener's actual current company and can say so; no assumption about the listener's viewpoint."
+  },
+  "content_after_activity": {
+    "status": "current_candidate",
+    "meaning": "The speaker completed or is enjoying an actual pastime, and their own pressing needs are low enough for quiet satisfaction; no permanent mood is set."
+  },
+  "conversation_closing": {
+    "status": "current_candidate",
+    "meaning": "An actual conversation with this person is ending, by the current speaker's or UI's choice; this doesn't book another meeting."
+  },
+  "cupboard_checked_empty": {
+    "status": "current_candidate",
+    "meaning": "The speaker has just inspected an open, reachable cupboard part and observed zero items in the inspected slots. This is not simply a failed search for a cup."
+  },
+  "customer_exiting_business": {
+    "status": "future",
+    "meaning": "The speaker is actually leaving the operating business after the current visit; no assertion about purchase."
+  },
+  "dawn_light_local": {
+    "status": "current_candidate",
+    "meaning": "Outdoors and the clock-driven dawn light is visibly rising in the present scene; does not assert a sun disk or clear horizon."
+  },
+  "day_view_undecided": {
+    "status": "future",
+    "meaning": "The speaker personally has no settled answer about how today went. Requires a future transient disposition or a directly expressed conversational stance, not invented events."
+  },
+  "different_homes_local": {
+    "status": "current_candidate",
+    "meaning": "The two known relatives live in distinct assigned homes and are both locally present; home IDs do not reveal their current whereabouts from a distance."
+  },
+  "doorway_delaying_pair": {
+    "status": "current_candidate",
+    "meaning": "A local person or blocked threshold is presently delaying passage; use the doorstep/doorway yielding state. The delay is not blame or a promise to clear."
+  },
+  "dusk_light_local": {
+    "status": "current_candidate",
+    "meaning": "The speaker is outdoors during the visible evening fade, from the local clock and ambient tint."
+  },
+  "early_morning_clock": {
+    "status": "current_candidate",
+    "meaning": "Local clock is in the earlier part of morning; subset of morning_clock."
+  },
+  "edible_discovered": {
+    "status": "current_candidate",
+    "meaning": "A local in-reach inspection or successful pickup has just identified a specific edible item the speaker may use. It has not necessarily been eaten."
+  },
+  "employee_arrived": {
+    "status": "future",
+    "meaning": "The employee just reached the physical workplace for a relevant current shift. Being in a building with the right facade is insufficient."
+  },
+  "employee_day_off_known": {
+    "status": "future",
+    "meaning": "The speaker personally knows their next day off from the actual approved schedule. No activity planned or guarantee that the schedule cannot change."
+  },
+  "employee_on_break": {
+    "status": "future",
+    "meaning": "The speaker is actually in a work break assigned by the future schedule; no duration assumed."
+  },
+  "employee_work_busy": {
+    "status": "future",
+    "meaning": "A current work task actually occupies the speaker and makes it hard to stop."
+  },
+  "evening_clock": {
+    "status": "current_candidate",
+    "meaning": "The local simulation clock is in the evening, outside the afternoon and late-evening bands."
+  },
+  "expected_book_absent": {
+    "status": "current_candidate",
+    "meaning": "A book fetch based on a personal expectation is followed by an in-reach inspection of the expected spot that does not find the book; an unsupported guess is not a sighting."
+  },
+  "expected_cup_absent": {
+    "status": "current_candidate",
+    "meaning": "The speaker's own expectation of a specific cup was contradicted by a just-completed in-reach inspection of that surface or open cupboard; do not reveal present location or mover."
+  },
+  "expected_food_absent": {
+    "status": "current_candidate",
+    "meaning": "A prior personal sighting of an edible item was contradicted by a local inspection of the expected fixture part. Does not establish who ate or moved it."
+  },
+  "expected_housemate_away": {
+    "status": "future",
+    "meaning": "A housemate is here now and the speaker had a live, personal expectation they would be elsewhere. No omniscient knowledge of the other's route."
+  },
+  "expected_item_absent": {
+    "status": "current_candidate",
+    "meaning": "ItemMemory or an active pickup candidate establishes a specific expectation and a fresh local inspection contradicts it for the relevant fixture part. The speaker knows only this absence."
+  },
+  "first_pair_meeting": {
+    "status": "future",
+    "meaning": "Pair-specific history establishes that neither participant has previously met the other, and they are now being introduced or initiating contact. Household.Greetings is global and cannot supply this."
+  },
+  "flower_bed_visible_local": {
+    "status": "future",
+    "meaning": "A flowering garden bed is actually visible and flowering here through future tagged scenery; the garden activity alone is insufficient."
+  },
+  "food_menu_item_known": {
+    "status": "future",
+    "meaning": "This speaker has seen a particular food dish currently listed on the local menu and can name it using its display noun. It does not establish stock, supplements, price or order confirmation."
+  },
+  "food_order_open": {
+    "status": "future",
+    "meaning": "An actual local food ordering interaction is open and the relevant food menu is available to the speaker; no order submitted by this line."
+  },
+  "fountain_water_drunk": {
+    "status": "current_candidate",
+    "meaning": "The speaker successfully drank from a vessel just filled at the currently visited public fountain; correlate same vessel, local fill and drink. No direct-mouth interaction is asserted."
+  },
+  "free_hand_blocked_action": {
+    "status": "current_candidate",
+    "meaning": "The speaker's current physical action requires a free hand and local preview/attempt confirms insufficient free hands. The speaker has not put anything down yet."
+  },
+  "garden_interest": {
+    "status": "current_candidate",
+    "meaning": "The speaker's authored interest or leisure profile grounds a positive preference for visiting a garden; no cultivation skill implied."
+  },
+  "gardening_active": {
+    "status": "future",
+    "meaning": "An actual future gardening activity is underway at the observed plot; no growth, harvesting or inventory result inferred."
+  },
+  "generic_invitation_pending": {
+    "status": "future",
+    "meaning": "There is an actual unresolved local invitation with an identifiable proposed immediate activity. General spoken invitations are unimplemented; the direct handhold action has its own event."
+  },
+  "goal_kitchen_overlap": {
+    "status": "current_candidate",
+    "meaning": "Both residents are inside their shared home, beside the kitchen fixtures, and have simultaneous local kitchen activity or access needs."
+  },
+  "hallway_pinch": {
+    "status": "current_candidate",
+    "meaning": "The residents are in an actual narrow indoor path or partition opening and one is currently yielding to the other; geometry alone without people doesn't qualify."
+  },
+  "handhold_blocked_busy": {
+    "status": "current_candidate",
+    "meaning": "The current handhold attempt was unavailable because the resident is occupied with an activity; this is the result of Household.Invite, not a guess about interest."
+  },
+  "handhold_blocked_hands": {
+    "status": "current_candidate",
+    "meaning": "The local handhold attempt failed because the speaker cannot spare a hand. Distinguish this from another person's hands or the global pair limit."
+  },
+  "handhold_consent_declined": {
+    "status": "future",
+    "meaning": "The resident freely declined an actual present handhold request independently of task or hand availability; a future deliberate consent response is needed."
+  },
+  "handhold_just_linked": {
+    "status": "current_candidate",
+    "meaning": "PhysicalWorld.Join successfully created the hand link for these participants. Observe the result prior to presenting acceptance."
+  },
+  "handhold_just_released": {
+    "status": "current_candidate",
+    "meaning": "This pair's link was just released; no inference about why unless another fact supports it."
+  },
+  "handhold_offer_local": {
+    "status": "current_candidate",
+    "meaning": "A local eligible handhold attempt is currently being initiated from the existing UI action or caregiver route opportunity; no successful link yet."
+  },
+  "harbour_visible_local": {
+    "status": "future",
+    "meaning": "The speaker can see a personally identifiable authored harbour feature nearby. A harbour-themed facade is insufficient."
+  },
+  "heavy_rain_local": {
+    "status": "future",
+    "meaning": "A future intensity value represents locally perceptible heavy rain; current weather is a binary rain presentation."
+  },
+  "help_offer_context": {
+    "status": "future",
+    "meaning": "The speaker has noticed a specific immediate inconvenience and is offering help in a future routed conversation. The offer does not execute a task."
+  },
+  "home_walk_arrived": {
+    "status": "current_candidate",
+    "meaning": "The autonomous home walk reached its actual shared home arrival before the link ended. Separate successful arrival from obstacle- or need-induced FinishWalk."
+  },
+  "hungry_mild": {
+    "status": "current_candidate",
+    "meaning": "The speaker feels the onset of hunger; derive a mild band of the speaker's own Needs, below the strong band."
+  },
+  "hungry_strong": {
+    "status": "current_candidate",
+    "meaning": "The speaker is strongly hungry based on their own Needs; do not imply that any particular food is available."
+  },
+  "hydrangea_visible_local": {
+    "status": "future",
+    "meaning": "A local visible plant is explicitly identified as a hydrangea through a future semantic binding to authored decoration."
+  },
+  "item_binding_known": {
+    "status": "current_candidate",
+    "meaning": "The speaker can identify the item in question personally; bind its local display noun, not an omniscient item record or revealed unseen location."
+  },
+  "item_found_elsewhere": {
+    "status": "current_candidate",
+    "meaning": "The speaker's own prior expectation put an item somewhere else; the speaker just saw the same identity at this locally inspected spot. No knowledge of who moved it."
+  },
+  "item_found_locally": {
+    "status": "current_candidate",
+    "meaning": "The speaker has just identified the target by local inspection or a successful pickup and knows it is at this observed spot now."
+  },
+  "item_put_back": {
+    "status": "current_candidate",
+    "meaning": "A successful physical placement/store action restored the same item to its expected known location. No ownership change is implied."
+  },
+  "item_still_held_after_failure": {
+    "status": "current_candidate",
+    "meaning": "The intended item is still in the speaker's own hand after a failed local physical placement; a blocked placement does not put it anywhere else."
+  },
+  "izakaya_arrival": {
+    "status": "future",
+    "meaning": "The speaker just entered an operating authored izakaya, within the future service simulation. No alcohol may be inferred."
+  },
+  "known_acquaintance": {
+    "status": "future",
+    "meaning": "The speaker knows this person through actual prior contact and the pair qualifies as acquaintances under the future familiarity model."
+  },
+  "known_close_friend": {
+    "status": "future",
+    "meaning": "The speaker has an explicitly supported close friendship toward this listener."
+  },
+  "known_current_colleague": {
+    "status": "future",
+    "meaning": "The speaker knows the listener as a current colleague at this workplace and both can speak locally."
+  },
+  "known_direct_tie": {
+    "status": "current_candidate",
+    "meaning": "The two locally present people have the authored direct relation in the entry, interpreted from self toward the listener. Never infer from surnames, household membership or someone else's ties."
+  },
+  "known_friend": {
+    "status": "future",
+    "meaning": "The speaker has an explicitly supported friendship toward this listener, independently of neighbour, colleague or family roles."
+  },
+  "known_next_door": {
+    "status": "current_candidate",
+    "meaning": "The pair knowingly lives next door, grounded in an explicit neighbour designation or the known authored next-door pairing. Mere residency on the island is insufficient."
+  },
+  "known_place_comfort": {
+    "status": "future",
+    "meaning": "The resident is physically at the familiar place, has a real personal visit record, and is presently at ease there. Familiarity alone doesn't establish an emotional effect."
+  },
+  "known_reachable_water": {
+    "status": "current_candidate",
+    "meaning": "The speaker has just noticed or reached a currently usable local water source or has just found water in a vessel they can inspect; remote taps and unknown contents do not qualify."
+  },
+  "koi_visible_local": {
+    "status": "future",
+    "meaning": "At least one live koi is actually visible in a nearby pond under future feature support; ordinary water or a pond name isn't sufficient."
+  },
+  "late_evening_clock": {
+    "status": "current_candidate",
+    "meaning": "Local clock is later than the ordinary evening greeting band; no shop hours or sleep inferred."
+  },
+  "listener_set_boundary": {
+    "status": "future",
+    "meaning": "The listener just communicated a relevant boundary to the speaker in the supported conversation. Neither participant promises long-term behaviour."
+  },
+  "loan_mug_shown_to_owner": {
+    "status": "current_candidate",
+    "meaning": "The local awake owner sees the specific supported mug in the player's hand and the loan option is available. This is the only implemented loan scope."
+  },
+  "local_awake_pair": {
+    "status": "current_candidate",
+    "meaning": "The addressed person is awake and within conversational reach of the awake speaker; use World.Beside and the relevant HUD or NPC exchange availability checks. This is not a map-wide audience."
+  },
+  "local_passing": {
+    "status": "current_candidate",
+    "meaning": "The pair is actually drawing alongside on a local route or threshold, based on positions and movement; this does not mean either has stopped to chat."
+  },
+  "local_path_blocked_by_listener": {
+    "status": "current_candidate",
+    "meaning": "The listener occupies the next local route step as seen by the speaker, and the speaker hasn't passed. Use the local obstruction or doorway context."
+  },
+  "local_path_yield": {
+    "status": "current_candidate",
+    "meaning": "The speaker is actually yielding space on the immediate route, not merely on a path near someone."
+  },
+  "local_surprise_contact": {
+    "status": "future",
+    "meaning": "This nearby person was not expected here, established by the speaker's current subjective expectation rather than their schedule in an inspector."
+  },
+  "looking_for_shells": {
+    "status": "current_candidate",
+    "meaning": "The speaker is doing the actual shore pastime of looking for shells; no discovery, pickup or owned shell is implied."
+  },
+  "meal_opinion_prompt": {
+    "status": "future",
+    "meaning": "There is an active discussion of meal preferences with this person; no meal, cooking task or shared meal schedule is inferred."
+  },
+  "meal_order_received": {
+    "status": "future",
+    "meaning": "The speaker's own food order has been delivered to them in a verified local event. No consumption or payment inferred."
+  },
+  "midday_clock": {
+    "status": "current_candidate",
+    "meaning": "Local clock is near noon, before afternoon begins; no meal or sun sighting implied."
+  },
+  "mist_visible_local": {
+    "status": "current_candidate",
+    "meaning": "The speaker is outdoors and local effective mist is visible; distinguish fog from the rain overlay."
+  },
+  "morning_clock": {
+    "status": "current_candidate",
+    "meaning": "The local simulation clock is in the morning; choose and document disjoint day-part bands before integration."
+  },
+  "mug_loan_accepted": {
+    "status": "current_candidate",
+    "meaning": "Household.BorrowMug has succeeded for this player and specific mug, so permission exists. The mug and ownership did not move."
+  },
+  "multi_turn_support": {
+    "status": "future",
+    "meaning": "The future presenter supports three or four sequential alternating lines for this pair."
+  },
+  "mutual_quiet_comfort": {
+    "status": "future",
+    "meaning": "Both people are presently comfortable sharing a lull, separately grounded in their expressed or modelled dispositions. Shared housing alone does not qualify."
+  },
+  "no_current_player_companion": {
+    "status": "current_candidate",
+    "meaning": "The resident is not currently the player's linked walking companion and is speaking after a completed release or to a present player; used to prevent contradictory hand state."
+  },
+  "no_usable_cup_found": {
+    "status": "current_candidate",
+    "meaning": "The resident finished the bounded local search, had access to the places checked and neither inspection yielded a usable vessel. No statement about unseen stock, ownership judgments or future availability."
+  },
+  "observed_item_returned_by_listener": {
+    "status": "future",
+    "meaning": "The item actually returned physically and the speaker directly observed this listener doing it. Generic successful return does not establish the actor to the lender."
+  },
+  "on_duty_staff_customer_pair": {
+    "status": "future",
+    "meaning": "The speaker is on duty at this operating business and is locally addressing a present customer; job title alone is insufficient."
+  },
+  "order_waiting_confirmation": {
+    "status": "future",
+    "meaning": "A customer has a specific, valid pending checkout selection and is asking to buy it; no sale or reservation inferred from speech."
+  },
+  "outdoor_street_pair": {
+    "status": "current_candidate",
+    "meaning": "Both actors are currently on a local street or path outdoors and can address each other; proximity through obstacles is not enough."
+  },
+  "outside_local": {
+    "status": "current_candidate",
+    "meaning": "The speaker is outdoors at this position, with direct access to the scene's outdoor conditions; not looking through an unmodelled window."
+  },
+  "own_item_recognised_local": {
+    "status": "current_candidate",
+    "meaning": "The speaker personally identified their own item by a just-completed local inspection or pickup; match identity and owner, not just definition or possession."
+  },
+  "pair_familiarity_increased": {
+    "status": "future",
+    "meaning": "The speaker has evidence of a recent increase in familiarity through actual conversation; no shared fabricated memory."
+  },
+  "pair_free_hands": {
+    "status": "current_candidate",
+    "meaning": "Each participant currently has at least one usable hand available for the offered grip according to PhysicalWorld."
+  },
+  "pair_invited_opinion": {
+    "status": "future",
+    "meaning": "The listener has just asked for this relative's opinion on the current small decision; abstain if that preceding turn isn't supported."
+  },
+  "pair_linked_home_route": {
+    "status": "current_candidate",
+    "meaning": "The real linked pair is on the autonomous caregiver route to their shared home; route and goal are active. Player-led travel does not automatically establish a destination."
+  },
+  "pair_linked_walking": {
+    "status": "current_candidate",
+    "meaning": "These people have the current active hand link and are actually moving in the same walk, not just standing at link creation."
+  },
+  "pair_recognises_each_other": {
+    "status": "future",
+    "meaning": "Both participants independently recognise this individual from an established tie or actual prior contact. For the generic familiarity events, a future pair-specific familiarity source is needed."
+  },
+  "pair_small_disagreement": {
+    "status": "future",
+    "meaning": "Both locally present participants are in an actual mild disagreement over an immediate choice; the situation is safe, and the line doesn't settle the choice for them."
+  },
+  "partner_long_established": {
+    "status": "future",
+    "meaning": "Both adults/elders have a known established partnership and a grounded long-duration band. The direct tie stores no duration."
+  },
+  "partner_newly_established": {
+    "status": "future",
+    "meaning": "Both adults/elders know their partnership was recently established, based on a future agreed shared event. No duration is invented."
+  },
+  "payment_committed": {
+    "status": "future",
+    "meaning": "A local checkout payment actually succeeded for this speaker's purchase. No change, receipt or product received unless separately supported."
+  },
+  "pickup_failed_local": {
+    "status": "current_candidate",
+    "meaning": "A pickup of the intended local object just failed or a current candidate disappeared before pickup, and no pickup succeeded. Generic lines do not guess why."
+  },
+  "place_binding_known": {
+    "status": "current_candidate",
+    "meaning": "The named destination exists and is personally known or locally identified by this speaker. No assertion about stock, staff or absent visitors follows."
+  },
+  "player_talk_open": {
+    "status": "current_candidate",
+    "meaning": "The resident is the nearby awake speaker in an opening player Talk interaction. Use the HouseholdHud.Talk and Household.Greet entry points; no per-person meeting history is implied."
+  },
+  "product_enquiry_open": {
+    "status": "future",
+    "meaning": "A local customer is asking about an identified product at this business. Asking does not establish current stock."
+  },
+  "public_destination_pair": {
+    "status": "current_candidate",
+    "meaning": "The pair is locally reachable near an actual public destination arrival. Use PublicMeeting; the place need not operate as a business."
+  },
+  "rain_just_began_local": {
+    "status": "current_candidate",
+    "meaning": "Rain presentation just switched from off to on while the speaker was already in a position to notice it outdoors. Do not infer a forecast or wet clothes."
+  },
+  "rain_just_stopped_local": {
+    "status": "current_candidate",
+    "meaning": "The rain presentation just switched off while the speaker was outdoors and able to notice both sides of the transition."
+  },
+  "reading_interest": {
+    "status": "current_candidate",
+    "meaning": "The individual has an authored reading interest or a positive reading preference appropriate to this response; no particular title, frequency or past event follows."
+  },
+  "receipt_request_window": {
+    "status": "future",
+    "meaning": "A completed local checkout is still eligible for the customer to ask about a receipt. None has been supplied by the dialogue itself."
+  },
+  "recent_public_visit_known": {
+    "status": "current_candidate",
+    "meaning": "The speaker recalls their own recorded visit to a personally known destination; its recent-visit record falls in the local today band. Does not establish what they saw there or who else visited."
+  },
+  "reconciliation_open": {
+    "status": "future",
+    "meaning": "Both friends have agreed to discuss a real earlier disagreement, known to both, without automatically forgiving or changing a relationship score."
+  },
+  "resident_initiates_handhold": {
+    "status": "future",
+    "meaning": "The resident is freely asking this nearby person for a handhold through a future resident-initiated interaction, outside the existing autonomous caregiver path."
+  },
+  "rested_after_sleep": {
+    "status": "current_candidate",
+    "meaning": "The speaker just woke and their own fatigue is low enough to feel rested; use both the sleep transition and current need."
+  },
+  "same_home": {
+    "status": "current_candidate",
+    "meaning": "The two residents have the same assigned HomeRoomId; establishes household membership only."
+  },
+  "same_home_inside": {
+    "status": "current_candidate",
+    "meaning": "Both people share an assigned home and are physically inside it; the room snapshot and person positions establish this."
+  },
+  "seabird_visible_local": {
+    "status": "future",
+    "meaning": "The speaker can directly see a seabird locally; no species, count or nest unless separately supported."
+  },
+  "seat_claim_failed_local": {
+    "status": "current_candidate",
+    "meaning": "The speaker reached the actual seat approach and recently failed to claim that seat; no inference about other seats or the occupant's plans."
+  },
+  "seeking_company": {
+    "status": "current_candidate",
+    "meaning": "The speaker is seeking company at an individually familiar meeting place or by asking a nearby person; it does not reveal another person's location."
+  },
+  "service_just_completed": {
+    "status": "future",
+    "meaning": "This locally present staff member provided the recently completed service to the speaker. Does not imply a transaction unless separately grounded."
+  },
+  "shared_interest_known": {
+    "status": "future",
+    "meaning": "Both participants have independently expressed the same interest in this or earlier supported conversations. Avoid reading one resident's private profile into the other's speech."
+  },
+  "shell_picked_up": {
+    "status": "future",
+    "meaning": "The speaker just successfully picked up a real, locally seen shell via future support for physical shells. This does not establish ownership or spawn another shell."
+  },
+  "shell_visible_local": {
+    "status": "future",
+    "meaning": "A future authored shell feature or an actual shell is visible to this speaker in reach; a shell-seeking activity alone cannot validate a particular shell."
+  },
+  "shift_finished": {
+    "status": "future",
+    "meaning": "The employee's shift has just ended under a future work schedule. No wage payment or leisure booking inferred."
+  },
+  "shift_started": {
+    "status": "future",
+    "meaning": "A real shift has just begun for this speaker at this workplace; shift is not created by dialogue."
+  },
+  "shopfront_visible_local": {
+    "status": "future",
+    "meaning": "A recognisable nearby authored shopfront is in view using a future semantic scenery binding; no hours, workers or sales inferred."
+  },
+  "shore_interest": {
+    "status": "current_candidate",
+    "meaning": "The speaker's authored interest or leisure profile grounds a positive preference for being by the sea."
+  },
+  "shrine_grounds_visible": {
+    "status": "future",
+    "meaning": "The nearby authored place is a recognisable shrine grounds and within local view; no ceremony, access rights or staff inferred."
+  },
+  "sibling_relative_age_known": {
+    "status": "future",
+    "meaning": "The pair are known direct siblings, both know their order, and the speaker is older by authored age. Life stage alone is not birth order."
+  },
+  "sibling_speaker_younger": {
+    "status": "future",
+    "meaning": "These direct siblings both know that the speaker is younger by authored age. Life stage alone is not birth order."
+  },
+  "sink_fill_success": {
+    "status": "current_candidate",
+    "meaning": "The speaker successfully filled a vessel with water from the reachable indoor sink; PhysicalWorld.Committed/Fill, distinguish the tap."
+  },
+  "speaker_accepts_invitation": {
+    "status": "future",
+    "meaning": "The speaker has actually selected acceptance of the immediate proposal. This isn't permission to start, move or reserve anything without physical checks."
+  },
+  "speaker_alone_at_leisure": {
+    "status": "current_candidate",
+    "meaning": "The speaker is in an ongoing leisure activity with no nearby companion or social engagement; not a claim that the entire location is empty."
+  },
+  "speaker_asked_advice": {
+    "status": "future",
+    "meaning": "The speaker has already solicited the listener's advice in this conversation; does not establish what was advised."
+  },
+  "speaker_ate_just_now": {
+    "status": "current_candidate",
+    "meaning": "The speaker just succeeded in eating an actual edible instance (PhysicalWorld.Committed/Eat or the resident meal transition). This alone doesn't establish fullness or another person's diet."
+  },
+  "speaker_available": {
+    "status": "current_candidate",
+    "meaning": "The speaker has no competing immediate activity; availability and the current action establish it."
+  },
+  "speaker_blocking_local_path": {
+    "status": "current_candidate",
+    "meaning": "The speaker is currently in the immediate path of the nearby listener; use the local obstruction or doorway context in reverse."
+  },
+  "speaker_bored": {
+    "status": "current_candidate",
+    "meaning": "The speaker's own boredom supports wanting a change; does not imply there is literally nothing available."
+  },
+  "speaker_browsing_shop": {
+    "status": "future",
+    "meaning": "The speaker is actually browsing at an operating shop, without a purchase request or claim on any item."
+  },
+  "speaker_busy": {
+    "status": "current_candidate",
+    "meaning": "The speaker is actively doing or immediately resuming a concrete task; use current plan/activity, not a vague job label."
+  },
+  "speaker_declines_invitation": {
+    "status": "future",
+    "meaning": "The speaker has actually selected decline for this invitation, with no later invitation implied."
+  },
+  "speaker_drank_just_now": {
+    "status": "current_candidate",
+    "meaning": "The speaker just successfully consumed actual water (PhysicalWorld.Committed/Drink or the resident drink transition); do not infer a full vessel or full relief."
+  },
+  "speaker_entered_own_home": {
+    "status": "current_candidate",
+    "meaning": "The speaker has just crossed into their assigned dwelling from outdoors; use the local position transition and home ID, not a long travel goal."
+  },
+  "speaker_exiting_own_home": {
+    "status": "current_candidate",
+    "meaning": "The speaker is presently crossing or about to cross the threshold on an active outbound route from their own dwelling. No particular return is implied."
+  },
+  "speaker_feels_overlooked": {
+    "status": "future",
+    "meaning": "The speaker privately feels overlooked in a supported present situation without knowing other people's intentions."
+  },
+  "speaker_grateful_about_moment": {
+    "status": "future",
+    "meaning": "Gratitude is the speaker's actual present reaction to a known ordinary moment; no claim about what another person did unless independently established."
+  },
+  "speaker_homesick": {
+    "status": "future",
+    "meaning": "A future transient disposition or authored moment establishes homesickness for the speaker; no named place or permanent origin is supplied."
+  },
+  "speaker_intends_offer": {
+    "status": "future",
+    "meaning": "The speaker locally possesses a specific item and intends to offer it without changing possession or ownership through speech."
+  },
+  "speaker_just_returned_loan": {
+    "status": "future",
+    "meaning": "The speaker physically returned the identifiable item to the lender they are addressing; the future loan resolution and physical commit correspond to this one return."
+  },
+  "speaker_just_woke": {
+    "status": "current_candidate",
+    "meaning": "The speaker just transitioned from sleeping to awake; don't infer duration or dream content."
+  },
+  "speaker_leaving_activity": {
+    "status": "current_candidate",
+    "meaning": "The current activity is actually ending for this speaker, via visit expiration, verified release or an equivalent transition, with no claim about a future destination."
+  },
+  "speaker_leaving_walk_for_need": {
+    "status": "current_candidate",
+    "meaning": "The current linked walk is ending due to a verified pressing need of the speaker. Does not claim the listener caused it or reveal their needs."
+  },
+  "speaker_leisure_walking": {
+    "status": "current_candidate",
+    "meaning": "The speaker is actually walking a leisure route and not doing an errand or escort walk."
+  },
+  "speaker_local_opinion_mixed": {
+    "status": "future",
+    "meaning": "The resident has a grounded currently mixed or uncertain opinion of living here."
+  },
+  "speaker_local_opinion_warm": {
+    "status": "future",
+    "meaning": "The resident has a grounded current positive opinion of living here. Residency or garden affinity alone cannot establish that opinion."
+  },
+  "speaker_lonely": {
+    "status": "current_candidate",
+    "meaning": "The speaker's own loneliness supports wanting contact; does not establish abandonment or anyone's opinion."
+  },
+  "speaker_misses_friend": {
+    "status": "future",
+    "meaning": "The speaker misses contact with a personally known close friend and is voluntarily addressing them now. No period of absence or external cause implied."
+  },
+  "speaker_notices_distress": {
+    "status": "future",
+    "meaning": "The speaker has an explicit local cue of the other person's present distress, such as what the listener just said in a future routed conversation. Do not infer distress from kinship or another person's need meters."
+  },
+  "speaker_observes_empty_shelf": {
+    "status": "future",
+    "meaning": "The speaker is inspecting the particular shelf space locally and sees it empty. No conclusions about the storeroom, other shelves or a recent sale."
+  },
+  "speaker_on_bench": {
+    "status": "current_candidate",
+    "meaning": "The speaker has legitimately claimed and is resting on a seat with the bench template."
+  },
+  "speaker_queue_member": {
+    "status": "future",
+    "meaning": "The speaker is presently in a real orderly queue at this local service point. No predicted wait or place for another person inferred."
+  },
+  "speaker_reading": {
+    "status": "current_candidate",
+    "meaning": "Known current Reading activity and actual book in hand; the speaker refers to their own book/activity and page."
+  },
+  "speaker_reconsiders_invitation": {
+    "status": "future",
+    "meaning": "A real offer is still open and this person is reconsidering after an earlier reservation. Do not infer an agreement or start the activity."
+  },
+  "speaker_resting_at_home_front": {
+    "status": "current_candidate",
+    "meaning": "The speaker is settled at their home-front leisure spot, awake and resting; no seats or other furniture inferred."
+  },
+  "speaker_sharing_concern": {
+    "status": "future",
+    "meaning": "The speaker has a grounded current concern and chooses to disclose how it feels without supplying unsupported details."
+  },
+  "speaker_sleeping": {
+    "status": "current_candidate",
+    "meaning": "The speaker remains in the simulation's sleeping state. This exclusion blocks ordinary speech and private waking observations while asleep."
+  },
+  "speaker_stow_book": {
+    "status": "current_candidate",
+    "meaning": "The speaker is actually stowing the book they currently hold; the related placement has not yet succeeded."
+  },
+  "speaker_stowing_item": {
+    "status": "current_candidate",
+    "meaning": "The speaker is currently trying to put an item away via a local, physical stow plan; no placement success yet."
+  },
+  "speaker_tired": {
+    "status": "current_candidate",
+    "meaning": "The speaker's own fatigue supports feeling tired; no claim about how much they slept."
+  },
+  "speaker_uncertain_current_choice": {
+    "status": "future",
+    "meaning": "The speaker has a present choice and is genuinely undecided. Does not manipulate the choice or assume consequences."
+  },
+  "speaker_waiting_for_person": {
+    "status": "future",
+    "meaning": "The speaker personally intends to wait for a particular person in this spot; no arrival, whereabouts or agreement is implied. Current meeting-place seeking is non-specific."
+  },
+  "speaker_wants_solitude": {
+    "status": "future",
+    "meaning": "The speaker's present preference is for time alone, grounded in authored circumstance or future intent; not inferred from being alone."
+  },
+  "speaker_welcomes_company": {
+    "status": "future",
+    "meaning": "The resident is willing to have this local person's company now; it does not grant a persistent tie or start an activity."
+  },
+  "speaker_worried_about_person": {
+    "status": "future",
+    "meaning": "The speaker is privately worried about someone they know; no assertion of danger, present location or diagnosis."
+  },
+  "specific_loan_declined": {
+    "status": "future",
+    "meaning": "The owner has declined the immediate request for this exact item, not made a permanent rule."
+  },
+  "specific_loan_outstanding": {
+    "status": "future",
+    "meaning": "A future scoped loan records this item on loan from self to this listener; the owner knows it. No global locator."
+  },
+  "specific_meaningful_memory": {
+    "status": "future",
+    "meaning": "The resident is recalling a real, personally sourced prior event with acknowledged significance. The variants do not supply what happened or persist a new memory."
+  },
+  "spring_weather_local": {
+    "status": "future",
+    "meaning": "Future season and felt temperature establish a mild spring spell at the speaker; no bloom or pollen is implied."
+  },
+  "street_quiet_now": {
+    "status": "future",
+    "meaning": "A future local acoustic/situational snapshot supports a currently quiet street. It says nothing about overall population or normal traffic."
+  },
+  "summer_heat_local": {
+    "status": "future",
+    "meaning": "Future season and felt temperature support summer heat at this speaker. No injury or forecast is inferred."
+  },
+  "sunset_light_local": {
+    "status": "current_candidate",
+    "meaning": "The outdoor warm evening colour is visible from this spot; the authored sunset tint does not imply a visible sun disk."
+  },
+  "supermarket_entry": {
+    "status": "future",
+    "meaning": "The speaker has just physically entered an operating authored supermarket in the future business system."
+  },
+  "surface_full_local": {
+    "status": "current_candidate",
+    "meaning": "An actual local placement preview/failure or surface inspection establishes the intended surface has no available slot; it says nothing about other surfaces."
+  },
+  "tea_house_visible_local": {
+    "status": "future",
+    "meaning": "The speaker can identify an authored tea-house exterior in local view. The building need not be open or operate as a service."
+  },
+  "teasing_welcome": {
+    "status": "future",
+    "meaning": "The current pair and situation support gentle teasing from this speaker and the other is receptive, based on explicit authoring or future social state, not co-residence or kinship alone."
+  },
+  "thirsty_mild": {
+    "status": "current_candidate",
+    "meaning": "The speaker feels the onset of thirst based on a mild band of their own Needs below the strong band."
+  },
+  "thirsty_strong": {
+    "status": "current_candidate",
+    "meaning": "The speaker is strongly thirsty based on their own Needs; no medical diagnosis or source of water is implied."
+  },
+  "tide_change_observed": {
+    "status": "future",
+    "meaning": "A physical tidal change is currently observable against a known nearby reference over an actual interval; the visual sea motion isn't a tide model."
+  },
+  "topic_company": {
+    "status": "future",
+    "meaning": "The player offered current company through a future topic; this is not a committed hand link or scheduled activity."
+  },
+  "topic_current_activity": {
+    "status": "future",
+    "meaning": "The player selected What are you doing? in a future topic menu. The response also needs the resident's actual activity."
+  },
+  "topic_day_review": {
+    "status": "future",
+    "meaning": "The player selected How was your day? in a future topic menu. No past activity is inferred from the prompt alone."
+  },
+  "topic_have_eaten": {
+    "status": "future",
+    "meaning": "The player's selected future topic is Have you eaten?"
+  },
+  "topic_help": {
+    "status": "future",
+    "meaning": "The player offered immediate help through a future topic. A response does not perform any action."
+  },
+  "topic_how_are_you": {
+    "status": "current_candidate",
+    "meaning": "The nearby player just chose the existing How are you? topic in HouseholdHud."
+  },
+  "topic_interests": {
+    "status": "future",
+    "meaning": "The player's selected future topic is What do you enjoy?"
+  },
+  "topic_living_here": {
+    "status": "future",
+    "meaning": "The player's selected future topic is Do you like living here?"
+  },
+  "topic_needs": {
+    "status": "future",
+    "meaning": "The player's selected future topic is Do you need anything?"
+  },
+  "topic_neighbourhood": {
+    "status": "future",
+    "meaning": "The player's selected future topic asks about the neighbourhood."
+  },
+  "topic_on_mind": {
+    "status": "future",
+    "meaning": "The player's selected future topic is What's on your mind?"
+  },
+  "topic_tired": {
+    "status": "future",
+    "meaning": "The player's selected future topic is Are you tired?"
+  },
+  "topic_weather": {
+    "status": "future",
+    "meaning": "The player's selected future topic asks about the current weather."
+  },
+  "tree_visible_local": {
+    "status": "current_candidate",
+    "meaning": "A nearby tree in the authored Garden layer is in the speaker's actual unobstructed local view; no fruit, age, species or growth history inferred."
+  },
+  "veranda_visible_local": {
+    "status": "future",
+    "meaning": "The actual veranda is locally identifiable in the authored scene; assigned home frontage alone does not guarantee one."
+  },
+  "watching_tide_activity": {
+    "status": "current_candidate",
+    "meaning": "The speaker is currently doing the shore tide-watching activity; gaze and interest only, no physical tide change or forecast."
+  },
+  "waves_visible_local": {
+    "status": "current_candidate",
+    "meaning": "From this spot the speaker can see the coastal rendered water and its wave motion. Do not imply storm, depth or exact height."
+  },
+  "wet_road_at_speaker": {
+    "status": "current_candidate",
+    "meaning": "A rendered wet-road/puddle patch is actually near and visible to the speaker, using road placement and the current wetness parameter; wetness is cosmetic."
+  },
+  "window_lit_visible": {
+    "status": "current_candidate",
+    "meaning": "A real lit exterior window is visible from the speaker's position using SeasideLight's window presentation; a threshold-only glow does not qualify."
+  },
+  "winter_weather_local": {
+    "status": "future",
+    "meaning": "Future season plus current felt cold establish local winter conditions. No snow, ice or illness is assumed."
+  },
+  "work_issue_local": {
+    "status": "future",
+    "meaning": "Both colleagues are discussing the same locally observed, ordinary workplace issue with a current task or process; no unseen cause implied."
+  }
+}

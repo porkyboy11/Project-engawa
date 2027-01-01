@@ -1,0 +1,4084 @@
+{
+  "greeting.first_meeting": {
+    "collection": "everyday_greetings",
+    "description": "A witnessed first introduction for this specific pair.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "stranger",
+    "requires": [
+      "first_pair_meeting"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "intro"
+  },
+  "greeting.familiar": {
+    "collection": "everyday_greetings",
+    "description": "Two people who independently know each other acknowledge one another.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "pair_recognises_each_other"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "recognition"
+  },
+  "greeting.morning": {
+    "collection": "everyday_greetings",
+    "description": "A greeting while it is morning on the local clock.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "morning_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "daypart_greeting"
+  },
+  "greeting.afternoon": {
+    "collection": "everyday_greetings",
+    "description": "A greeting while it is afternoon on the local clock.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "afternoon_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "daypart_greeting"
+  },
+  "greeting.evening": {
+    "collection": "everyday_greetings",
+    "description": "A greeting while it is evening on the local clock.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "evening_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "daypart_greeting"
+  },
+  "greeting.passing": {
+    "collection": "everyday_greetings",
+    "description": "Acknowledge a nearby person without assuming a stop.",
+    "formats": [
+      "ambient",
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "local_passing"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "passing_greeting"
+  },
+  "greeting.unexpected": {
+    "collection": "everyday_greetings",
+    "description": "Respond to a local encounter the speaker did not expect.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "local_surprise_contact"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "unexpected_contact"
+  },
+  "greeting.busy": {
+    "collection": "everyday_greetings",
+    "description": "Acknowledge someone while in the middle of an actual task.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_busy"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "speaker_available"
+    ],
+    "cooldown_group": "busy_greeting"
+  },
+  "greeting.farewell": {
+    "collection": "everyday_greetings",
+    "description": "Close a present conversation without a scheduled reunion.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "conversation_closing"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "farewell"
+  },
+  "greeting.return_home": {
+    "collection": "everyday_greetings",
+    "description": "Address a housemate locally after actually crossing into the shared home.",
+    "formats": [
+      "ambient",
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "speaker_entered_own_home"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "home_threshold"
+  },
+  "greeting.leave_home": {
+    "collection": "everyday_greetings",
+    "description": "Address a housemate locally as the speaker goes out.",
+    "formats": [
+      "ambient",
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "speaker_exiting_own_home"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "home_threshold"
+  },
+  "greeting.neighbour": {
+    "collection": "everyday_greetings",
+    "description": "Greet a person the speaker knows to be their next-door neighbour.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "neighbour",
+    "requires": [
+      "known_next_door"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "neighbour_greeting"
+  },
+  "greeting.player.local": {
+    "collection": "everyday_greetings",
+    "description": "Initial acknowledgment for the existing local Talk interaction, independent of familiarity.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "player_talk_open"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "player_greeting"
+  },
+  "need.hunger.onset": {
+    "collection": "physical_needs",
+    "description": "The speaker notices mild hunger.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "hungry_mild"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "hungry_strong"
+    ],
+    "cooldown_group": "hunger"
+  },
+  "need.hunger.strong": {
+    "collection": "physical_needs",
+    "description": "The speaker is strongly hungry.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "hungry_strong"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "hungry_mild"
+    ],
+    "cooldown_group": "hunger"
+  },
+  "need.food.found": {
+    "collection": "physical_needs",
+    "description": "A usable edible item has just been located.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "edible_discovered"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "food_search"
+  },
+  "need.meal.finished": {
+    "collection": "physical_needs",
+    "description": "React after a successful eat action.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_ate_just_now"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "meal_done"
+  },
+  "need.thirst.onset": {
+    "collection": "physical_needs",
+    "description": "The speaker notices mild thirst.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "thirsty_mild"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "thirsty_strong"
+    ],
+    "cooldown_group": "thirst"
+  },
+  "need.thirst.strong": {
+    "collection": "physical_needs",
+    "description": "Strong thirst is now affecting the speaker's priorities.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "thirsty_strong"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "thirsty_mild"
+    ],
+    "cooldown_group": "thirst"
+  },
+  "need.water.found": {
+    "collection": "physical_needs",
+    "description": "The speaker locally identifies usable water.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "known_reachable_water"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "water_source"
+  },
+  "need.water.drank": {
+    "collection": "physical_needs",
+    "description": "Water was successfully consumed just now.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_drank_just_now"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "drink_done"
+  },
+  "need.fatigue.tired": {
+    "collection": "physical_needs",
+    "description": "The speaker is feeling their own fatigue now.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_tired"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tiredness"
+  },
+  "need.sleep.intent": {
+    "collection": "physical_needs",
+    "description": "Speak on the way to sleep or on reaching the bedside, while awake.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "bedtime_route"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "bedtime"
+  },
+  "need.sleep.woke": {
+    "collection": "physical_needs",
+    "description": "Immediate response to waking, with no time-of-day claim.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_just_woke"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "waking"
+  },
+  "need.boredom": {
+    "collection": "physical_needs",
+    "description": "A private observation while the speaker wants a change of activity.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_bored"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "boredom"
+  },
+  "need.loneliness": {
+    "collection": "physical_needs",
+    "description": "The speaker wants human contact without inferring anyone's whereabouts or feelings.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_lonely"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "company_wanted"
+  },
+  "need.company.seek": {
+    "collection": "physical_needs",
+    "description": "The speaker has a present intent to seek company without knowing anyone's location.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "seeking_company"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "company_wanted"
+  },
+  "need.rest.rested": {
+    "collection": "physical_needs",
+    "description": "React to waking from sleep with fatigue sufficiently reduced.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "rested_after_sleep"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "waking"
+  },
+  "need.satisfaction": {
+    "collection": "physical_needs",
+    "description": "The speaker registers quiet enjoyment during or just after a real pastime.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "content_after_activity"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "contentment"
+  },
+  "need.thirst.errand": {
+    "collection": "physical_needs",
+    "description": "The resident is on an active water errand without verified water in hand.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "active_intent_water"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "water_search"
+  },
+  "need.company.nearby_ask": {
+    "collection": "physical_needs",
+    "description": "Ask a present person for company during an active search for contact.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "seeking_company"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "company_wanted"
+  },
+  "object.missing.cup": {
+    "collection": "physical_objects",
+    "description": "A resident's own cup expectation is contradicted at the inspected spot.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "expected_cup_absent"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "missing_cup"
+  },
+  "object.missing.food": {
+    "collection": "physical_objects",
+    "description": "Expected food is absent from the inspected part of the fixture.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "expected_food_absent"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "missing_food"
+  },
+  "object.missing.book": {
+    "collection": "physical_objects",
+    "description": "A known book was not in the expected spot during this fetch.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "expected_book_absent"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "missing_book"
+  },
+  "object.missing.expected": {
+    "collection": "physical_objects",
+    "description": "Reflect on the absence of the specific, personally expected item.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "expected_item_absent",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "missing_item"
+  },
+  "object.find.local": {
+    "collection": "physical_objects",
+    "description": "Acknowledge an item the speaker has just found locally.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "item_found_locally",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "object_found"
+  },
+  "object.cupboard.empty": {
+    "collection": "physical_objects",
+    "description": "React to an inspected cupboard with no items in that part.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "cupboard_checked_empty"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "empty_cupboard"
+  },
+  "object.table.check": {
+    "collection": "physical_objects",
+    "description": "The speaker checks an accessible tabletop without claiming a result.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "checking_table_locally"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "fixture_check"
+  },
+  "object.find.misplaced": {
+    "collection": "physical_objects",
+    "description": "A just-identified object is somewhere other than the speaker expected.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "item_found_elsewhere"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "object_found"
+  },
+  "object.hands.occupied": {
+    "collection": "physical_objects",
+    "description": "The speaker has no free hands, without claiming to hold two objects.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "both_hands_unavailable"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "occupied_hands"
+  },
+  "object.pickup.unavailable": {
+    "collection": "physical_objects",
+    "description": "Acknowledge a failed local pickup without guessing its cause.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "pickup_failed_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "object_unavailable"
+  },
+  "object.surface.full": {
+    "collection": "physical_objects",
+    "description": "A locally verified full surface cannot accept another item.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "surface_full_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "surface_space"
+  },
+  "object.own.recognised": {
+    "collection": "physical_objects",
+    "description": "Recognise an item the speaker has just personally identified as their own.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "own_item_recognised_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "object_found"
+  },
+  "object.return.placed": {
+    "collection": "physical_objects",
+    "description": "React only after the item physically returns to its expected spot.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "item_put_back"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "object_return"
+  },
+  "object.sink.filled": {
+    "collection": "physical_objects",
+    "description": "A vessel has successfully been filled at a reachable sink.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "sink_fill_success"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "water_source"
+  },
+  "object.fountain.drank": {
+    "collection": "physical_objects",
+    "description": "React after drinking from a vessel filled at this public fountain.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "fountain_water_drunk"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "drink_done"
+  },
+  "object.hands.need_free": {
+    "collection": "physical_objects",
+    "description": "The current physical action is blocked by insufficient free hands.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "free_hand_blocked_action"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "occupied_hands"
+  },
+  "object.cup.search_deferred": {
+    "collection": "physical_objects",
+    "description": "The bounded personal search finished without a usable vessel.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "no_usable_cup_found"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "missing_cup"
+  },
+  "object.place.failed_holding": {
+    "collection": "physical_objects",
+    "description": "The placement failed for lack of space, and the item remains in the speaker's hand.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "surface_full_local",
+      "item_still_held_after_failure"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "surface_space"
+  },
+  "object.book.stow_intent": {
+    "collection": "physical_objects",
+    "description": "The reader intends to stow the actual book still in hand.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_stow_book"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "object_return"
+  },
+  "household.kitchen.share": {
+    "collection": "household_conversations",
+    "description": "Two housemates negotiate immediate space around shared kitchen fixtures.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "goal_kitchen_overlap"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "kitchen_space"
+  },
+  "household.hallway.pass": {
+    "collection": "household_conversations",
+    "description": "Housemates meet at a real indoor pinch point.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "hallway_pinch"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "make_room"
+  },
+  "household.sit.together": {
+    "collection": "household_conversations",
+    "description": "Both housemates are awake in nearby claimed seats.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "both_seated_nearby"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_seats"
+  },
+  "household.routine.morning": {
+    "collection": "household_conversations",
+    "description": "An ordinary morning conversation inside the shared home.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "morning_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "home_morning"
+  },
+  "household.routine.evening": {
+    "collection": "household_conversations",
+    "description": "An evening check-in with a housemate at home.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "evening_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "home_evening"
+  },
+  "household.meal.discuss": {
+    "collection": "household_conversations",
+    "description": "Discuss a meal preference without actually preparing or sharing a meal.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "meal_opinion_prompt"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "meal_talk"
+  },
+  "household.company.quiet": {
+    "collection": "household_conversations",
+    "description": "Make room for unstructured company without inferring mutual affection.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "both_idle_together"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  },
+  "household.help.offer": {
+    "collection": "household_conversations",
+    "description": "Offer immediate help with a noticed problem without performing it.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "help_offer_context"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "help_offer"
+  },
+  "household.chore.stow": {
+    "collection": "household_conversations",
+    "description": "Discuss putting something away while an actual stow plan is active.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "speaker_stowing_item"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "household_stow"
+  },
+  "household.inconvenience.doorway": {
+    "collection": "household_conversations",
+    "description": "A real threshold delay happens to nearby housemates.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "doorway_delaying_pair"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "make_room"
+  },
+  "household.home.surprise": {
+    "collection": "household_conversations",
+    "description": "A housemate is home despite the speaker's grounded expectation.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "expected_housemate_away"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "unexpected_contact"
+  },
+  "household.silence.comfortable": {
+    "collection": "household_conversations",
+    "description": "Share an explicitly welcome lapse in conversation.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "both_idle_together",
+      "mutual_quiet_comfort"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  },
+  "household.teasing": {
+    "collection": "household_conversations",
+    "description": "A moment of reciprocal, expressly welcome domestic teasing.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "teasing_welcome"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "domestic_teasing"
+  },
+  "household.kitchen.single_speaker": {
+    "collection": "household_conversations",
+    "description": "Short directed lines for a real kitchen overlap where an exchange would be too long.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "goal_kitchen_overlap"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "kitchen_space"
+  },
+  "household.home.holding_item": {
+    "collection": "household_conversations",
+    "description": "One housemate can't set down the item that is still in hand.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "housemate",
+    "requires": [
+      "same_home",
+      "same_home_inside",
+      "item_still_held_after_failure",
+      "surface_full_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "surface_space"
+  },
+  "family.parent.young_child": {
+    "collection": "family_conversations",
+    "description": "Known parent speaks to their young child in person.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "parent",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_checkin"
+  },
+  "family.child.to_parent": {
+    "collection": "family_conversations",
+    "description": "A young child addresses their own known parent.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "child",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_checkin"
+  },
+  "family.parent.teen": {
+    "collection": "family_conversations",
+    "description": "Parent talks to their teen without assuming conflict or dependency.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "parent",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_checkin"
+  },
+  "family.parent.adult_child": {
+    "collection": "family_conversations",
+    "description": "Parent addresses their adult child as an independent adult.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "parent",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_checkin"
+  },
+  "family.grandparent.young": {
+    "collection": "family_conversations",
+    "description": "A known grandparent and younger grandchild talk as individuals.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "grandparent",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_checkin"
+  },
+  "family.grandchild.adult": {
+    "collection": "family_conversations",
+    "description": "An adult grandchild talks with their own grandparent.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "grandchild",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_checkin"
+  },
+  "family.sibling.young": {
+    "collection": "family_conversations",
+    "description": "Direct young siblings negotiate a small present interaction.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "sibling",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "sibling_banter"
+  },
+  "family.sibling.adult": {
+    "collection": "family_conversations",
+    "description": "Adult siblings converse without shared residence or history assumptions.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "sibling",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "sibling_banter"
+  },
+  "family.sibling.older_to_younger": {
+    "collection": "family_conversations",
+    "description": "The older sibling knows the relative age order; age does not confer authority.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "sibling",
+    "requires": [
+      "known_direct_tie",
+      "sibling_relative_age_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "sibling_banter"
+  },
+  "family.partner.established": {
+    "collection": "family_conversations",
+    "description": "Welcome affection between adults in an established partnership.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "partner",
+    "requires": [
+      "known_direct_tie",
+      "partner_long_established",
+      "affection_welcome"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "partner_closeness"
+  },
+  "family.partner.new": {
+    "collection": "family_conversations",
+    "description": "Welcome affection in a recently established adult partnership.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "partner",
+    "requires": [
+      "known_direct_tie",
+      "partner_newly_established",
+      "affection_welcome"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "partner_closeness"
+  },
+  "family.caregiver.check_in": {
+    "collection": "family_conversations",
+    "description": "Caregiver and dependant talk without inferring a parental relationship.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "caregiver",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "care_checkin"
+  },
+  "family.dependant.check_in": {
+    "collection": "family_conversations",
+    "description": "A dependant addresses their known caregiver on their own initiative.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "dependant",
+    "requires": [
+      "known_direct_tie"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "care_checkin"
+  },
+  "family.relatives.separate_homes": {
+    "collection": "family_conversations",
+    "description": "Known relatives who live separately meet in person.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "grandparent",
+    "requires": [
+      "known_direct_tie",
+      "different_homes_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_meeting"
+  },
+  "family.teasing": {
+    "collection": "family_conversations",
+    "description": "Both siblings welcome mild ribbing in this moment.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "sibling",
+    "requires": [
+      "known_direct_tie",
+      "teasing_welcome"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "sibling_banter"
+  },
+  "family.concern": {
+    "collection": "family_conversations",
+    "description": "A parent responds to a locally expressed sign of distress.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "parent",
+    "requires": [
+      "known_direct_tie",
+      "speaker_notices_distress"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_concern"
+  },
+  "family.disagreement": {
+    "collection": "family_conversations",
+    "description": "A teen or adult child gently disagrees with their parent over a current matter.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "child",
+    "requires": [
+      "known_direct_tie",
+      "pair_small_disagreement"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_disagreement"
+  },
+  "family.affection": {
+    "collection": "family_conversations",
+    "description": "The grandchild expresses welcome affection without inferring a shared history.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "grandchild",
+    "requires": [
+      "known_direct_tie",
+      "affection_welcome"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_affection"
+  },
+  "family.company.independent": {
+    "collection": "family_conversations",
+    "description": "An independent adult child chooses to enjoy a parent's present company.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "child",
+    "requires": [
+      "known_direct_tie",
+      "both_idle_together"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  },
+  "family.advice.invited": {
+    "collection": "family_conversations",
+    "description": "A grandparent gives only the opinion the other person asked for.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "grandparent",
+    "requires": [
+      "known_direct_tie",
+      "pair_invited_opinion"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_opinion"
+  },
+  "family.advice.requested": {
+    "collection": "family_conversations",
+    "description": "A teen or adult child continues an advice conversation they initiated.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "child",
+    "requires": [
+      "known_direct_tie",
+      "speaker_asked_advice"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_opinion"
+  },
+  "family.sibling.younger_to_older": {
+    "collection": "family_conversations",
+    "description": "The younger sibling knows the age order and negotiates without conceding automatic authority.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "sibling",
+    "requires": [
+      "known_direct_tie",
+      "sibling_speaker_younger"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "sibling_banter"
+  },
+  "family.relatives.separate_adults": {
+    "collection": "family_conversations",
+    "description": "A parent and independent adult child meet locally, though their actual homes differ.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "parent",
+    "requires": [
+      "known_direct_tie",
+      "different_homes_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "family_meeting"
+  },
+  "public.neighbour.passing": {
+    "collection": "public_encounters",
+    "description": "Next-door neighbours pass within conversational reach on a street.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "neighbour",
+    "requires": [
+      "known_next_door",
+      "local_passing",
+      "outdoor_street_pair"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "passing_greeting"
+  },
+  "public.street.meeting": {
+    "collection": "public_encounters",
+    "description": "Two people can actually talk on the same street or path.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outdoor_street_pair"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "street_contact"
+  },
+  "public.destination.meeting": {
+    "collection": "public_encounters",
+    "description": "Both people actually meet at a specific known public destination.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "public_destination_pair",
+      "place_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "public_contact"
+  },
+  "public.path.yield": {
+    "collection": "public_encounters",
+    "description": "Speaker is already yielding on this local route.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "local_path_yield"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "make_room"
+  },
+  "public.path.ask_pass": {
+    "collection": "public_encounters",
+    "description": "Speaker asks for passage through an immediate obstruction.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "local_path_blocked_by_listener"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "make_room"
+  },
+  "public.path.apologise": {
+    "collection": "public_encounters",
+    "description": "Speaker acknowledges being in the listener's immediate path.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_blocking_local_path"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "make_room"
+  },
+  "public.wait.person": {
+    "collection": "public_encounters",
+    "description": "Speaker intends to wait for someone without knowing their position or ETA.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_waiting_for_person"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "waiting_company"
+  },
+  "public.familiar.face": {
+    "collection": "public_encounters",
+    "description": "Mutual recognition of a familiar face while both are local.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "pair_recognises_each_other",
+      "outdoor_street_pair"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "recognition"
+  },
+  "public.stranger.courtesy": {
+    "collection": "public_encounters",
+    "description": "Two strangers make a brief, polite local exchange.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "stranger",
+    "requires": [
+      "first_pair_meeting",
+      "outdoor_street_pair"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "street_contact"
+  },
+  "public.acquaintance.chat": {
+    "collection": "public_encounters",
+    "description": "A brief exchange between actual acquaintances.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "acquaintance",
+    "requires": [
+      "known_acquaintance"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "public_contact"
+  },
+  "atmosphere.time.sunrise": {
+    "collection": "weather_and_time",
+    "description": "React to the actual outdoor lighting transition representing sunrise.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "dawn_light_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "dawn_light"
+  },
+  "atmosphere.time.early_morning": {
+    "collection": "weather_and_time",
+    "description": "The early part of morning has been established by the local clock.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "early_morning_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "time_notice"
+  },
+  "atmosphere.time.midday": {
+    "collection": "weather_and_time",
+    "description": "Notice the clock reaching around midday.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "midday_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "time_notice"
+  },
+  "atmosphere.time.afternoon": {
+    "collection": "weather_and_time",
+    "description": "The resident notices the present afternoon without inventing what happened earlier.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "afternoon_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "time_notice"
+  },
+  "atmosphere.time.dusk": {
+    "collection": "weather_and_time",
+    "description": "The actual outdoor ambient light is fading at dusk.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "dusk_light_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "evening_light"
+  },
+  "atmosphere.time.sunset": {
+    "collection": "weather_and_time",
+    "description": "React to visible warm sunset tint without asserting a view of the sun itself.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "sunset_light_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "evening_light"
+  },
+  "atmosphere.time.late_evening": {
+    "collection": "weather_and_time",
+    "description": "Private reaction to the late evening clock band.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "late_evening_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "time_notice"
+  },
+  "atmosphere.weather.clear": {
+    "collection": "weather_and_time",
+    "description": "Respond to clear visible conditions here and now.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "clear_outdoor_presentation"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "weather_clear"
+  },
+  "atmosphere.weather.mist": {
+    "collection": "weather_and_time",
+    "description": "Mist is discernible from the speaker's present outdoor location.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "mist_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "weather_mist"
+  },
+  "atmosphere.rain.begins": {
+    "collection": "weather_and_time",
+    "description": "The speaker notices rain actually starting here.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "rain_just_began_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "rain_change"
+  },
+  "atmosphere.rain.heavy": {
+    "collection": "weather_and_time",
+    "description": "Future heavy-rain intensity is perceptible to the speaker.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "heavy_rain_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "weather_rain"
+  },
+  "atmosphere.rain.stops": {
+    "collection": "weather_and_time",
+    "description": "The speaker personally notices the outdoor rain ending.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "rain_just_stopped_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "rain_change"
+  },
+  "atmosphere.road.wet": {
+    "collection": "weather_and_time",
+    "description": "React to a genuinely visible wet patch on the local street.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "wet_road_at_speaker"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "wet_street"
+  },
+  "atmosphere.season.summer_heat": {
+    "collection": "weather_and_time",
+    "description": "Future summer heat is locally established.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "summer_heat_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "season_warmth"
+  },
+  "atmosphere.season.autumn": {
+    "collection": "weather_and_time",
+    "description": "Comment on a locally cool autumn spell.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "autumn_weather_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "season_cool"
+  },
+  "atmosphere.season.winter": {
+    "collection": "weather_and_time",
+    "description": "Speak about actually felt local winter cold.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "winter_weather_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "season_cool"
+  },
+  "atmosphere.season.spring": {
+    "collection": "weather_and_time",
+    "description": "The speaker experiences locally mild spring conditions.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "spring_weather_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "season_warmth"
+  },
+  "scenery.shore.beach": {
+    "collection": "environmental_observations",
+    "description": "The speaker is on local beach sand.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "beach_at_speaker"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shore_notice"
+  },
+  "scenery.shore.shell": {
+    "collection": "environmental_observations",
+    "description": "A shell is actually visible; no collection occurs in the line.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "shell_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shell_notice"
+  },
+  "scenery.shore.waves": {
+    "collection": "environmental_observations",
+    "description": "Observe actual wave motion on the local sea.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "waves_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "sea_notice"
+  },
+  "scenery.shore.tides": {
+    "collection": "environmental_observations",
+    "description": "Future observed movement of the tide against a known reference.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "tide_change_observed"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tide_notice"
+  },
+  "scenery.harbour.view": {
+    "collection": "environmental_observations",
+    "description": "Comment on a personally identifiable harbour in local view.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "harbour_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "harbour_notice"
+  },
+  "scenery.harbour.boat": {
+    "collection": "environmental_observations",
+    "description": "A specific visible fishing boat is identified locally.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "boat_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "boat_notice"
+  },
+  "scenery.shore.seabird": {
+    "collection": "environmental_observations",
+    "description": "React to an individually observed seabird without inventory or species assertions.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "seabird_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "bird_notice"
+  },
+  "scenery.plants.hydrangeas": {
+    "collection": "environmental_observations",
+    "description": "A locally visible bloom is identified as a hydrangea.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "hydrangea_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "flowers_notice"
+  },
+  "scenery.plants.flower_garden": {
+    "collection": "environmental_observations",
+    "description": "Notice an actual blooming garden bed.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "flower_bed_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "flowers_notice"
+  },
+  "scenery.plants.bamboo": {
+    "collection": "environmental_observations",
+    "description": "Notice actually visible bamboo, without implying the grove can be entered.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "bamboo_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "bamboo_notice"
+  },
+  "scenery.pond.koi": {
+    "collection": "environmental_observations",
+    "description": "A live fish in the pond is currently visible to the speaker.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "koi_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "koi_notice"
+  },
+  "scenery.shrine.grounds": {
+    "collection": "environmental_observations",
+    "description": "Observe an authored shrine grounds within view.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "shrine_grounds_visible"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shrine_notice"
+  },
+  "scenery.tea_house.exterior": {
+    "collection": "environmental_observations",
+    "description": "Notice a tea-house exterior without assuming that it serves customers.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "tea_house_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tea_house_notice"
+  },
+  "scenery.street.quiet": {
+    "collection": "environmental_observations",
+    "description": "The specific street is presently quiet to this observer.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "street_quiet_now"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "street_quiet"
+  },
+  "scenery.street.evening_lights": {
+    "collection": "environmental_observations",
+    "description": "A lit exterior window can genuinely be seen in the evening.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "window_lit_visible",
+      "evening_clock"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "evening_light"
+  },
+  "scenery.street.shopfront": {
+    "collection": "environmental_observations",
+    "description": "Notice an identifiable present shopfront without assuming operation.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "shopfront_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shopfront_notice"
+  },
+  "scenery.garden.tree": {
+    "collection": "environmental_observations",
+    "description": "Observe a locally visible authored tree.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "tree_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "garden_notice"
+  },
+  "leisure.book.reading": {
+    "collection": "leisure_and_interests",
+    "description": "The speaker is holding and actually reading a book.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_reading"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "reading"
+  },
+  "leisure.book.discuss": {
+    "collection": "leisure_and_interests",
+    "description": "A book discussion is already open between these people.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "book_discussion_open"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "book_talk"
+  },
+  "leisure.book.progress": {
+    "collection": "leisure_and_interests",
+    "description": "Reference the speaker's own currently displayed page.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_reading"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "reading"
+  },
+  "leisure.shore.shell_search": {
+    "collection": "leisure_and_interests",
+    "description": "Search for shells without claiming a found or collected shell.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "looking_for_shells",
+      "beach_at_speaker"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shell_notice"
+  },
+  "leisure.shore.tide_watch": {
+    "collection": "leisure_and_interests",
+    "description": "The existing pastime of watching the tide, with no physical tide claim.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "watching_tide_activity",
+      "beach_at_speaker"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tide_notice"
+  },
+  "leisure.shore.sea_watch": {
+    "collection": "leisure_and_interests",
+    "description": "The speaker has a view of the sea and chooses to attend to it.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "waves_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "sea_notice"
+  },
+  "leisure.garden.work": {
+    "collection": "leisure_and_interests",
+    "description": "During an actual future gardening activity.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "gardening_active"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "garden_work"
+  },
+  "leisure.garden.flowers": {
+    "collection": "leisure_and_interests",
+    "description": "Private enjoyment of a verified local flower bed.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "flower_bed_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "flowers_notice"
+  },
+  "leisure.home.veranda": {
+    "collection": "leisure_and_interests",
+    "description": "Rest at the home front with an actual veranda in view.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "outside_local",
+      "veranda_visible_local",
+      "speaker_resting_at_home_front"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "home_rest"
+  },
+  "leisure.seat.bench": {
+    "collection": "leisure_and_interests",
+    "description": "The resident actually occupies a bench seat.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_on_bench"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "bench_rest"
+  },
+  "leisure.route.walking": {
+    "collection": "leisure_and_interests",
+    "description": "The speaker is actually walking a leisure route.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_leisure_walking"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "leisure_walk"
+  },
+  "leisure.company.alone": {
+    "collection": "leisure_and_interests",
+    "description": "Enjoy having an ongoing leisure activity to oneself.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_alone_at_leisure"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "solitude"
+  },
+  "leisure.company.seek": {
+    "collection": "leisure_and_interests",
+    "description": "The speaker approaches someone local for unspecified company.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "seeking_company"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "company_wanted"
+  },
+  "leisure.interest.shared": {
+    "collection": "leisure_and_interests",
+    "description": "Talk about an independently established shared interest.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "shared_interest_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_interest"
+  },
+  "leisure.seat.unavailable": {
+    "collection": "leisure_and_interests",
+    "description": "Acknowledge that an actual nearby seat couldn't be claimed.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "seat_claim_failed_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "bench_rest"
+  },
+  "leisure.shore.shell_collection": {
+    "collection": "leisure_and_interests",
+    "description": "Acknowledge actually picking up this observed shell in future physical play.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "shell_visible_local",
+      "shell_picked_up"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shell_notice"
+  },
+  "player.topic.how_are_you.fine": {
+    "collection": "player_conversation",
+    "description": "Existing How are you? topic; pressing needs are low.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_how_are_you",
+      "basic_needs_fine"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "hungry_strong",
+      "thirsty_strong",
+      "speaker_tired"
+    ],
+    "cooldown_group": "wellbeing"
+  },
+  "player.topic.how_are_you.hungry": {
+    "collection": "player_conversation",
+    "description": "Existing check-in, with strong hunger and no confirmed food.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_how_are_you",
+      "hungry_strong"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "hunger"
+  },
+  "player.topic.how_are_you.thirsty": {
+    "collection": "player_conversation",
+    "description": "Existing check-in, with strong thirst and no particular water source implied.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_how_are_you",
+      "thirsty_strong"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "thirst"
+  },
+  "player.topic.how_are_you.tired": {
+    "collection": "player_conversation",
+    "description": "Existing check-in, with the speaker's fatigue established.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_how_are_you",
+      "speaker_tired"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tiredness"
+  },
+  "player.topic.current_activity.reading": {
+    "collection": "player_conversation",
+    "description": "Answer about an actual reading activity in progress.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_current_activity",
+      "speaker_reading"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "reading"
+  },
+  "player.topic.current_activity.walk": {
+    "collection": "player_conversation",
+    "description": "Answer about an actual leisure walk in progress.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_current_activity",
+      "speaker_leisure_walking"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "leisure_walk"
+  },
+  "player.topic.day_review": {
+    "collection": "player_conversation",
+    "description": "Answer without asserting unwitnessed past events or inventing a day log.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_day_review",
+      "day_view_undecided"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "day_review"
+  },
+  "player.topic.interests.reading": {
+    "collection": "player_conversation",
+    "description": "Discuss personally grounded interest in reading.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_interests",
+      "reading_interest"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "interest_answer"
+  },
+  "player.topic.interests.shore": {
+    "collection": "player_conversation",
+    "description": "Discuss the individual's established shore preference.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_interests",
+      "shore_interest"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "interest_answer"
+  },
+  "player.topic.interests.garden": {
+    "collection": "player_conversation",
+    "description": "Discuss an established interest in gardens, not gardening skill.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_interests",
+      "garden_interest"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "interest_answer"
+  },
+  "player.topic.living_here.yes": {
+    "collection": "player_conversation",
+    "description": "A positive opinion of living here has its own contextual support.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_living_here",
+      "speaker_local_opinion_warm"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "local_opinion"
+  },
+  "player.topic.living_here.mixed": {
+    "collection": "player_conversation",
+    "description": "Respond with a supported ambivalent personal view.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_living_here",
+      "speaker_local_opinion_mixed"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "local_opinion"
+  },
+  "player.topic.neighbourhood": {
+    "collection": "player_conversation",
+    "description": "Offer an individual reference to one known public destination.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_neighbourhood",
+      "place_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "neighbourhood_topic"
+  },
+  "player.topic.have_eaten.yes": {
+    "collection": "player_conversation",
+    "description": "Reply after a verified recent meal by this resident.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_have_eaten",
+      "speaker_ate_just_now"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "meal_done"
+  },
+  "player.topic.have_eaten.hungry": {
+    "collection": "player_conversation",
+    "description": "Redirect a meal-history question to the supported present need.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_have_eaten",
+      "hungry_strong"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "hunger"
+  },
+  "player.topic.are_you_tired": {
+    "collection": "player_conversation",
+    "description": "Answer about presently felt fatigue, with no invented reason.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_tired",
+      "speaker_tired"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tiredness"
+  },
+  "player.topic.do_you_need_anything": {
+    "collection": "player_conversation",
+    "description": "Answer about a supported present need with no actual delivery implied.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_needs",
+      "thirsty_mild"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "thirsty_strong"
+    ],
+    "cooldown_group": "thirst"
+  },
+  "player.topic.weather": {
+    "collection": "player_conversation",
+    "description": "Answer the weather prompt about actual locally visible mist.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_weather",
+      "outside_local",
+      "mist_visible_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "weather_mist"
+  },
+  "player.topic.company": {
+    "collection": "player_conversation",
+    "description": "Welcome the present company without committing a walk or hand link.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_company",
+      "speaker_welcomes_company"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  },
+  "player.topic.company.decline": {
+    "collection": "player_conversation",
+    "description": "Decline immediate company with a supported preference for solitude.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_company",
+      "speaker_wants_solitude"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "solitude"
+  },
+  "player.topic.help": {
+    "collection": "player_conversation",
+    "description": "Respond about a real stow task without delegating it to the player.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_help",
+      "speaker_stowing_item"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "help_offer"
+  },
+  "player.topic.on_your_mind": {
+    "collection": "player_conversation",
+    "description": "Ground an answer in a present wish for contact.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_on_mind",
+      "seeking_company"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "company_wanted"
+  },
+  "player.topic.current_activity.water": {
+    "collection": "player_conversation",
+    "description": "Report an ongoing water errand without locating water.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_current_activity",
+      "active_intent_water"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "water_search"
+  },
+  "player.topic.day_review.visit": {
+    "collection": "player_conversation",
+    "description": "Name a real visit the resident personally made today.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_day_review",
+      "recent_public_visit_known",
+      "place_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "day_review"
+  },
+  "player.topic.weather.clear": {
+    "collection": "player_conversation",
+    "description": "Answer the weather prompt about present visible clear conditions.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_weather",
+      "outside_local",
+      "clear_outdoor_presentation"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "weather_clear"
+  },
+  "player.topic.weather.rain_over": {
+    "collection": "player_conversation",
+    "description": "Respond just after the resident personally noticed the rain stop.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_weather",
+      "outside_local",
+      "rain_just_stopped_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "rain_change"
+  },
+  "player.topic.needs.rest": {
+    "collection": "player_conversation",
+    "description": "Ask for room to rest without assigning the player an obligation.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "topic_needs",
+      "speaker_tired"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tiredness"
+  },
+  "invitation.generic.accept": {
+    "collection": "invitations_and_refusals",
+    "description": "Accept a specific immediate invitation before any separate activity commit.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_accepts_invitation"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "speaker_declines_invitation"
+    ],
+    "cooldown_group": "invitation_answer"
+  },
+  "invitation.generic.polite_decline": {
+    "collection": "invitations_and_refusals",
+    "description": "Acknowledge and decline without implying a future commitment.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_declines_invitation"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "speaker_accepts_invitation"
+    ],
+    "cooldown_group": "invitation_answer"
+  },
+  "invitation.generic.tired": {
+    "collection": "invitations_and_refusals",
+    "description": "A grounded decline based on the speaker's present fatigue.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_declines_invitation",
+      "speaker_tired"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "invitation_answer"
+  },
+  "invitation.generic.hungry": {
+    "collection": "invitations_and_refusals",
+    "description": "A grounded decline based on the speaker's present hunger.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_declines_invitation",
+      "hungry_strong"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "invitation_answer"
+  },
+  "invitation.generic.thirsty": {
+    "collection": "invitations_and_refusals",
+    "description": "A grounded decline based on the speaker's present thirst.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_declines_invitation",
+      "thirsty_strong"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "invitation_answer"
+  },
+  "invitation.generic.busy": {
+    "collection": "invitations_and_refusals",
+    "description": "Decline while actually occupied by a present task.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_declines_invitation",
+      "speaker_busy"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "invitation_answer"
+  },
+  "invitation.generic.alone": {
+    "collection": "invitations_and_refusals",
+    "description": "Decline with an independently grounded wish for solitude.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_declines_invitation",
+      "speaker_wants_solitude"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "solitude"
+  },
+  "invitation.company.request": {
+    "collection": "invitations_and_refusals",
+    "description": "Ask for a present conversation with a locally available person.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "seeking_company",
+      "both_idle_together"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "company_wanted"
+  },
+  "invitation.conversation.end": {
+    "collection": "invitations_and_refusals",
+    "description": "End an actual current conversation.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "conversation_closing"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "farewell"
+  },
+  "invitation.activity.leave": {
+    "collection": "invitations_and_refusals",
+    "description": "Let a local person know the real current activity is ending for the speaker.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_leaving_activity"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "activity_end"
+  },
+  "invitation.generic.reconsider": {
+    "collection": "invitations_and_refusals",
+    "description": "Reopen a still-live offer without committing the proposed action.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "generic_invitation_pending",
+      "speaker_reconsiders_invitation"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "invitation_answer"
+  },
+  "companion.handhold.ask": {
+    "collection": "companionship",
+    "description": "The autonomous caregiver initiates a local handhold at a real shared-home walk opportunity.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "caregiver",
+    "requires": [
+      "handhold_offer_local",
+      "pair_free_hands",
+      "known_direct_tie",
+      "same_home"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "handhold_offer"
+  },
+  "companion.handhold.accept": {
+    "collection": "companionship",
+    "description": "Acknowledge the successful link for the actual pair.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "handhold_just_linked"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "handhold_answer"
+  },
+  "companion.handhold.decline": {
+    "collection": "companionship",
+    "description": "The existing handhold attempt failed due to the speaker's current activity.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "handhold_blocked_busy"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "handhold_just_linked"
+    ],
+    "cooldown_group": "handhold_answer"
+  },
+  "companion.handhold.hands_occupied": {
+    "collection": "companionship",
+    "description": "The speaker has no usable hand for the real attempt.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "handhold_blocked_hands"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "handhold_just_linked"
+    ],
+    "cooldown_group": "occupied_hands"
+  },
+  "companion.walk.together": {
+    "collection": "companionship",
+    "description": "Comment during the actual movement of a linked pair.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "pair_linked_walking"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "linked_walk"
+  },
+  "companion.walk.home": {
+    "collection": "companionship",
+    "description": "A caregiver addresses the dependant on their supported shared-home route.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "caregiver",
+    "requires": [
+      "known_direct_tie",
+      "same_home",
+      "pair_linked_home_route"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "linked_home_walk"
+  },
+  "companion.walk.dependant": {
+    "collection": "companionship",
+    "description": "A dependant addresses the caregiver during an actual shared-home walk.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "dependant",
+    "requires": [
+      "known_direct_tie",
+      "same_home",
+      "pair_linked_home_route"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "linked_home_walk"
+  },
+  "companion.handhold.release": {
+    "collection": "companionship",
+    "description": "The link just ended; the original partner is still locally reachable.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "handhold_just_released"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "handhold_end"
+  },
+  "companion.walk.need_interrupt": {
+    "collection": "companionship",
+    "description": "The speaker is leaving the walk because of a verified need.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_leaving_walk_for_need"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "handhold_end"
+  },
+  "companion.walk.arrive": {
+    "collection": "companionship",
+    "description": "The caregiver speaks after the shared-home outing actually reaches home.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "caregiver",
+    "requires": [
+      "known_direct_tie",
+      "same_home",
+      "home_walk_arrived"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "home_threshold"
+  },
+  "companion.company.quiet": {
+    "collection": "companionship",
+    "description": "A brief acknowledgment of welcome quiet company, no action attached.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "both_idle_together",
+      "mutual_quiet_comfort"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  },
+  "companion.handhold.ask_resident": {
+    "collection": "companionship",
+    "description": "A resident asks for a handhold outside the existing autonomous caregiver path.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "resident_initiates_handhold",
+      "pair_free_hands"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "handhold_offer"
+  },
+  "companion.handhold.decline_preference": {
+    "collection": "companionship",
+    "description": "The resident declines holding hands as a personal choice, without need or activity excuses.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "handhold_consent_declined"
+    ],
+    "excludes": [
+      "speaker_sleeping",
+      "handhold_just_linked"
+    ],
+    "cooldown_group": "handhold_answer"
+  },
+  "companion.handhold.release_player": {
+    "collection": "companionship",
+    "description": "The now-unlinked resident addresses the nearby player after the player-led walk ends.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "handhold_just_released",
+      "no_current_player_companion"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "handhold_end"
+  },
+  "ownership.loan.ask": {
+    "collection": "borrowing_and_ownership",
+    "description": "A future borrower asks about a specific item before permission.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "borrowing_question_open",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "loan_question"
+  },
+  "ownership.mug.permission": {
+    "collection": "borrowing_and_ownership",
+    "description": "Variants for the existing successful scoped mug permission after BorrowMug commits.",
+    "formats": [
+      "player_response"
+    ],
+    "relationship": "any",
+    "requires": [
+      "loan_mug_shown_to_owner",
+      "mug_loan_accepted"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "loan_answer"
+  },
+  "ownership.loan.decline": {
+    "collection": "borrowing_and_ownership",
+    "description": "Decline a single real request about a specific item.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "borrowing_question_open",
+      "specific_loan_declined"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "loan_answer"
+  },
+  "ownership.loan.ask_back": {
+    "collection": "borrowing_and_ownership",
+    "description": "Request return of the actual loan without knowing where the item is now.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "specific_loan_outstanding",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "loan_return"
+  },
+  "ownership.loan.returned": {
+    "collection": "borrowing_and_ownership",
+    "description": "The borrower comments on their own completed physical return to the local lender.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "item_put_back",
+      "speaker_just_returned_loan"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "loan_return"
+  },
+  "ownership.loan.thanks": {
+    "collection": "borrowing_and_ownership",
+    "description": "Acknowledge return that the lender directly saw this listener make.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "observed_item_returned_by_listener"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "loan_return"
+  },
+  "ownership.own.missing": {
+    "collection": "borrowing_and_ownership",
+    "description": "Mention an absent expected item without making a theft or ownership accusation.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "expected_item_absent",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "missing_item"
+  },
+  "ownership.location.uncertain": {
+    "collection": "borrowing_and_ownership",
+    "description": "Keep the possible location and mover explicitly open after a local check.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "expected_item_absent"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "missing_item"
+  },
+  "ownership.offer.item": {
+    "collection": "borrowing_and_ownership",
+    "description": "A future offer about a held item; no transfer or ownership change from text.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_intends_offer",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "item_offer"
+  },
+  "service.market.enter": {
+    "collection": "shopping_and_local_services",
+    "description": "The shopper actually enters a functioning supermarket.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "supermarket_entry"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "market_arrival"
+  },
+  "service.staff.greet": {
+    "collection": "shopping_and_local_services",
+    "description": "A staff member on duty acknowledges a present customer.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "on_duty_staff_customer_pair"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "service_greeting"
+  },
+  "service.shop.browse": {
+    "collection": "shopping_and_local_services",
+    "description": "The customer considers choices without placing an order.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_browsing_shop"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "market_browse"
+  },
+  "service.stock.ask": {
+    "collection": "shopping_and_local_services",
+    "description": "Ask local staff about a specific product without predicting the answer.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "product_enquiry_open",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "stock_enquiry"
+  },
+  "service.shelf.empty": {
+    "collection": "shopping_and_local_services",
+    "description": "Speaker notices one personally inspected shelf space is empty.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_observes_empty_shelf"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "stock_enquiry"
+  },
+  "service.queue.wait": {
+    "collection": "shopping_and_local_services",
+    "description": "Ask about a real queue without asserting the listener's place.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_queue_member"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shop_queue"
+  },
+  "service.checkout.purchase_request": {
+    "collection": "shopping_and_local_services",
+    "description": "Request checkout on a real selection; does not commit a purchase.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "order_waiting_confirmation"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "checkout"
+  },
+  "service.checkout.paid": {
+    "collection": "shopping_and_local_services",
+    "description": "Payment for the actual local purchase has succeeded.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "payment_committed"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "checkout"
+  },
+  "service.checkout.change": {
+    "collection": "shopping_and_local_services",
+    "description": "Customer acknowledges receiving actual change.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "change_received"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "checkout_change"
+  },
+  "service.checkout.receipt": {
+    "collection": "shopping_and_local_services",
+    "description": "Ask for a receipt without asserting that one has been printed or issued.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "receipt_request_window"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "checkout_receipt"
+  },
+  "service.izakaya.arrive": {
+    "collection": "shopping_and_local_services",
+    "description": "An actual visit to a functioning izakaya begins.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "izakaya_arrival"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "izakaya_arrival"
+  },
+  "service.food.order": {
+    "collection": "shopping_and_local_services",
+    "description": "A real customer has opened a menu conversation; no order placed by text.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "food_order_open"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "food_order"
+  },
+  "service.food.received": {
+    "collection": "shopping_and_local_services",
+    "description": "An actual food order has been placed in the customer's possession or at their serving spot.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "meal_order_received"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "food_served"
+  },
+  "service.staff.thank": {
+    "collection": "shopping_and_local_services",
+    "description": "Customer thanks the person who actually provided local service.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "service_just_completed"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "service_thanks"
+  },
+  "service.business.leave": {
+    "collection": "shopping_and_local_services",
+    "description": "A real departure from an operating business without inferred purchase.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "customer_exiting_business"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "service_farewell"
+  },
+  "service.checkout.payment_pending": {
+    "collection": "shopping_and_local_services",
+    "description": "Speak just before a real payment choice; no payment method is presumed supported.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "checkout_payment_pending"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "checkout"
+  },
+  "service.food.order_item": {
+    "collection": "shopping_and_local_services",
+    "description": "Request a specific dish on the locally seen menu, pending separate confirmation.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "food_order_open",
+      "food_menu_item_known",
+      "item_binding_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "food_order"
+  },
+  "work.shift.arrive": {
+    "collection": "employment",
+    "description": "An actual arrival for the current shift.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "employee_arrived"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shift_arrival"
+  },
+  "work.shift.start": {
+    "collection": "employment",
+    "description": "React to the commencement of the actual scheduled shift.",
+    "formats": [
+      "ambient",
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "shift_started"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shift_start"
+  },
+  "work.shift.end": {
+    "collection": "employment",
+    "description": "React to an actually completed shift.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "shift_finished"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shift_end"
+  },
+  "work.colleague.greet": {
+    "collection": "employment",
+    "description": "Known current colleagues greet locally.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "colleague",
+    "requires": [
+      "known_current_colleague"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "work_greeting"
+  },
+  "work.break.taking": {
+    "collection": "employment",
+    "description": "The speaker is on an actual currently scheduled work break.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "employee_on_break"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "work_break"
+  },
+  "work.task.busy": {
+    "collection": "employment",
+    "description": "The speaker is actively occupied by a work task.",
+    "formats": [
+      "ambient"
+    ],
+    "relationship": "any",
+    "requires": [
+      "employee_work_busy"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "busy_greeting"
+  },
+  "work.colleague.help": {
+    "collection": "employment",
+    "description": "Respond to a colleague's request about a current real task.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "colleague",
+    "requires": [
+      "known_current_colleague",
+      "colleague_help_requested"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "work_help"
+  },
+  "work.colleague.problem": {
+    "collection": "employment",
+    "description": "Discuss a mutually observed small workplace issue.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "colleague",
+    "requires": [
+      "known_current_colleague",
+      "work_issue_local"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "work_problem"
+  },
+  "work.shift.tired": {
+    "collection": "employment",
+    "description": "Speaker is tired after an actual finished shift, with no invented cause.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "shift_finished",
+      "speaker_tired"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "tiredness"
+  },
+  "work.schedule.day_off": {
+    "collection": "employment",
+    "description": "Look forward to an individually known scheduled day off.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "employee_day_off_known"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "day_off"
+  },
+  "friendship.acquaintance.new": {
+    "collection": "friendship_and_familiarity",
+    "description": "Recently acquainted people use their grounded existing contact.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "acquaintance",
+    "requires": [
+      "acquaintance_newly_established"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "familiarity"
+  },
+  "friendship.familiarity.growing": {
+    "collection": "friendship_and_familiarity",
+    "description": "The speaker has personally noticed growing comfort with this acquaintance.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "acquaintance",
+    "requires": [
+      "known_acquaintance",
+      "pair_familiarity_increased"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "familiarity"
+  },
+  "friendship.friend.comfort": {
+    "collection": "friendship_and_familiarity",
+    "description": "Friends explicitly comfortable with a conversational lull.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "friend",
+    "requires": [
+      "known_friend",
+      "mutual_quiet_comfort"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  },
+  "friendship.friend.tease": {
+    "collection": "friendship_and_familiarity",
+    "description": "Welcome teasing between actual friends.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "friend",
+    "requires": [
+      "known_friend",
+      "teasing_welcome"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_teasing"
+  },
+  "friendship.friend.concern": {
+    "collection": "friendship_and_familiarity",
+    "description": "Volunteer a grounded current concern to a known close friend.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "close_friend",
+    "requires": [
+      "known_close_friend",
+      "speaker_sharing_concern"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_concern"
+  },
+  "friendship.friend.company": {
+    "collection": "friendship_and_familiarity",
+    "description": "Thank a friend for their actual present company.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "friend",
+    "requires": [
+      "known_friend",
+      "company_appreciated_now"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_company"
+  },
+  "friendship.friend.disagree": {
+    "collection": "friendship_and_familiarity",
+    "description": "Friends disagree about a live small decision without ending the bond.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "friend",
+    "requires": [
+      "known_friend",
+      "pair_small_disagreement"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_disagreement"
+  },
+  "friendship.friend.awkward": {
+    "collection": "friendship_and_familiarity",
+    "description": "Deal with a local awkward moment without supplying its cause.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "friend",
+    "requires": [
+      "known_friend",
+      "awkward_contact_now"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_awkward"
+  },
+  "friendship.friend.reconcile": {
+    "collection": "friendship_and_familiarity",
+    "description": "Talk about the real opportunity to repair an existing disagreement.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "close_friend",
+    "requires": [
+      "known_close_friend",
+      "reconciliation_open"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_reconciliation"
+  },
+  "friendship.friend.boundary": {
+    "collection": "friendship_and_familiarity",
+    "description": "Acknowledge a boundary that the listener actually expressed.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "friend",
+    "requires": [
+      "known_friend",
+      "listener_set_boundary"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_boundary"
+  },
+  "friendship.friend.missed": {
+    "collection": "friendship_and_familiarity",
+    "description": "A friend voices a grounded feeling of missing this person's company.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "close_friend",
+    "requires": [
+      "known_close_friend",
+      "speaker_misses_friend"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "friend_company"
+  },
+  "emotion.solitude.homesick": {
+    "collection": "quiet_emotional_moments",
+    "description": "Private homesickness without specifying an invented hometown or past.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_homesick"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "homesickness"
+  },
+  "emotion.place.familiar": {
+    "collection": "quiet_emotional_moments",
+    "description": "Comfort in the actual, personally familiar place.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "known_place_comfort"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "familiar_comfort"
+  },
+  "emotion.moment.grateful": {
+    "collection": "quiet_emotional_moments",
+    "description": "Private response to a grounded, welcome current moment.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_grateful_about_moment"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "ordinary_gratitude"
+  },
+  "emotion.choice.uncertain": {
+    "collection": "quiet_emotional_moments",
+    "description": "Private indecision about a live choice, with no consequences asserted.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_uncertain_current_choice"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "uncertain_choice"
+  },
+  "emotion.company.overlooked": {
+    "collection": "quiet_emotional_moments",
+    "description": "Private feeling without claiming anyone deliberately excluded the speaker.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_feels_overlooked"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "overlooked"
+  },
+  "emotion.company.worry": {
+    "collection": "quiet_emotional_moments",
+    "description": "Private worry, with no remote knowledge or inferred danger.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_worried_about_person"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "quiet_worry"
+  },
+  "emotion.moment.ordinary": {
+    "collection": "quiet_emotional_moments",
+    "description": "The activity is real and the immediate response is quiet contentment.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_alone_at_leisure",
+      "content_after_activity"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "contentment"
+  },
+  "emotion.memory.meaningful": {
+    "collection": "quiet_emotional_moments",
+    "description": "Private reaction to a personally sourced event without inventing its contents.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "specific_meaningful_memory"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "personal_recollection"
+  },
+  "emotion.company.comfort": {
+    "collection": "quiet_emotional_moments",
+    "description": "Two people share grounded current comfort.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "both_idle_together",
+      "mutual_quiet_comfort"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  },
+  "emotion.solitude.want": {
+    "collection": "quiet_emotional_moments",
+    "description": "Private preference for time alone without blame.",
+    "formats": [
+      "thought"
+    ],
+    "relationship": "any",
+    "requires": [
+      "speaker_wants_solitude"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "solitude"
+  },
+  "emotion.company.silence": {
+    "collection": "quiet_emotional_moments",
+    "description": "The pair actually enjoys a quiet period together.",
+    "formats": [
+      "exchange"
+    ],
+    "relationship": "any",
+    "requires": [
+      "both_idle_together",
+      "mutual_quiet_comfort"
+    ],
+    "excludes": [
+      "speaker_sleeping"
+    ],
+    "cooldown_group": "shared_quiet"
+  }
+}

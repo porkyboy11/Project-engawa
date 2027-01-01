@@ -1,0 +1,7 @@
+{
+  "speaker_name": {"binding": "Display name of self. Use the actual speaker's name; decline the entry if unavailable.", "required_facts": [], "sample": "Kaoru"},
+  "listener_name": {"binding": "Display name of the locally addressed person. Use only for mutual recognition, an already known relationship or that person's own self-introduction.", "required_facts": ["local_awake_pair"], "sample": "Jun"},
+  "item_name": {"binding": "Lowercase common noun or short noun phrase for the identified item, without an article; bind the specific context item, not an unseen item.", "required_facts": ["item_binding_known"], "sample": "blue cup"},
+  "place_name": {"binding": "Display name of the specific personally known/current destination, including any article required by its authored name.", "required_facts": ["place_binding_known"], "sample": "the shore"},
+  "page": {"binding": "Positive displayed page number of the speaker's own actual reading progress for the book in hand.", "required_facts": ["speaker_reading"], "sample": "18"}
+}
