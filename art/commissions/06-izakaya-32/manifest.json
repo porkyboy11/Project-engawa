@@ -1,0 +1,2572 @@
+{
+  "source_tile_px": 32,
+  "world_tile_px": 32,
+  "texture_scale": 1,
+  "anchor_convention": "Pixel-edge coordinates. Floor fixtures use the base anchor and footprint. Wall and hanging pieces attach at their top anchor.",
+  "stock_layers": "Use stock_layer_order back to front, or choose the empty and stocked PNGs directly.",
+  "assets": [
+    {
+      "id": "bar_counter",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            32,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_counter/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_counter/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            32,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_counter/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_counter/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bar_return",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_return/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_return/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_return/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_return/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "service_counter",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            32,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/service_counter/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/service_counter/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            32,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/service_counter/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/service_counter/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "single_beer_tap",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            60
+          ],
+          "attachment_anchor_px": [
+            16,
+            60
+          ],
+          "states": {
+            "default": "sprites/single_beer_tap/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            60
+          ],
+          "attachment_anchor_px": [
+            16,
+            60
+          ],
+          "states": {
+            "default": "sprites/single_beer_tap/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            60
+          ],
+          "attachment_anchor_px": [
+            16,
+            60
+          ],
+          "states": {
+            "default": "sprites/single_beer_tap/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            60
+          ],
+          "attachment_anchor_px": [
+            16,
+            60
+          ],
+          "states": {
+            "default": "sprites/single_beer_tap/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "triple_beer_tap",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            60
+          ],
+          "attachment_anchor_px": [
+            32,
+            60
+          ],
+          "states": {
+            "default": "sprites/triple_beer_tap/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            60
+          ],
+          "attachment_anchor_px": [
+            32,
+            60
+          ],
+          "states": {
+            "default": "sprites/triple_beer_tap/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            60
+          ],
+          "attachment_anchor_px": [
+            32,
+            60
+          ],
+          "states": {
+            "default": "sprites/triple_beer_tap/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            60
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            60
+          ],
+          "attachment_anchor_px": [
+            32,
+            60
+          ],
+          "states": {
+            "default": "sprites/triple_beer_tap/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bottle_backbar",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            72
+          ],
+          "placement_top_left_px": [
+            0,
+            40
+          ],
+          "north_overhang_px": 40,
+          "base_anchor_px": [
+            32,
+            72
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/bottle_backbar/south_contents.png",
+            "empty": "sprites/bottle_backbar/south_empty.png",
+            "shell": "sprites/bottle_backbar/south_shell.png",
+            "stocked": "sprites/bottle_backbar/south_stocked.png",
+            "trim": "sprites/bottle_backbar/south_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            72
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "north_overhang_px": 8,
+          "base_anchor_px": [
+            16,
+            72
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/bottle_backbar/west_contents.png",
+            "empty": "sprites/bottle_backbar/west_empty.png",
+            "shell": "sprites/bottle_backbar/west_shell.png",
+            "stocked": "sprites/bottle_backbar/west_stocked.png",
+            "trim": "sprites/bottle_backbar/west_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            72
+          ],
+          "placement_top_left_px": [
+            0,
+            40
+          ],
+          "north_overhang_px": 40,
+          "base_anchor_px": [
+            32,
+            72
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bottle_backbar/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            72
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "north_overhang_px": 8,
+          "base_anchor_px": [
+            16,
+            72
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/bottle_backbar/east_contents.png",
+            "empty": "sprites/bottle_backbar/east_empty.png",
+            "shell": "sprites/bottle_backbar/east_shell.png",
+            "stocked": "sprites/bottle_backbar/east_stocked.png",
+            "trim": "sprites/bottle_backbar/east_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        }
+      }
+    },
+    {
+      "id": "glass_backbar",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            68
+          ],
+          "placement_top_left_px": [
+            0,
+            36
+          ],
+          "north_overhang_px": 36,
+          "base_anchor_px": [
+            32,
+            68
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/glass_backbar/south_contents.png",
+            "empty": "sprites/glass_backbar/south_empty.png",
+            "shell": "sprites/glass_backbar/south_shell.png",
+            "stocked": "sprites/glass_backbar/south_stocked.png",
+            "trim": "sprites/glass_backbar/south_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            68
+          ],
+          "placement_top_left_px": [
+            0,
+            4
+          ],
+          "north_overhang_px": 4,
+          "base_anchor_px": [
+            16,
+            68
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/glass_backbar/west_contents.png",
+            "empty": "sprites/glass_backbar/west_empty.png",
+            "shell": "sprites/glass_backbar/west_shell.png",
+            "stocked": "sprites/glass_backbar/west_stocked.png",
+            "trim": "sprites/glass_backbar/west_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            68
+          ],
+          "placement_top_left_px": [
+            0,
+            36
+          ],
+          "north_overhang_px": 36,
+          "base_anchor_px": [
+            32,
+            68
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/glass_backbar/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            68
+          ],
+          "placement_top_left_px": [
+            0,
+            4
+          ],
+          "north_overhang_px": 4,
+          "base_anchor_px": [
+            16,
+            68
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/glass_backbar/east_contents.png",
+            "empty": "sprites/glass_backbar/east_empty.png",
+            "shell": "sprites/glass_backbar/east_shell.png",
+            "stocked": "sprites/glass_backbar/east_stocked.png",
+            "trim": "sprites/glass_backbar/east_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        }
+      }
+    },
+    {
+      "id": "beer_keg",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            38
+          ],
+          "placement_top_left_px": [
+            0,
+            6
+          ],
+          "north_overhang_px": 6,
+          "base_anchor_px": [
+            16,
+            38
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/beer_keg/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "wooden_barrel",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wooden_barrel/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wooden_barrel/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wooden_barrel/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wooden_barrel/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrapped_sake_cask",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wrapped_sake_cask/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wrapped_sake_cask/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wrapped_sake_cask/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/wrapped_sake_cask/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bar_stool",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            4
+          ],
+          "north_overhang_px": 4,
+          "base_anchor_px": [
+            16,
+            36
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_stool/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            4
+          ],
+          "north_overhang_px": 4,
+          "base_anchor_px": [
+            16,
+            36
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_stool/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            4
+          ],
+          "north_overhang_px": 4,
+          "base_anchor_px": [
+            16,
+            36
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_stool/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            4
+          ],
+          "north_overhang_px": 4,
+          "base_anchor_px": [
+            16,
+            36
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/bar_stool/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "izakaya_chair",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/izakaya_chair/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/izakaya_chair/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/izakaya_chair/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/izakaya_chair/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "indigo_zabuton",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            32
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            32
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/indigo_zabuton/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "lacquer_booth",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            58
+          ],
+          "placement_top_left_px": [
+            0,
+            26
+          ],
+          "north_overhang_px": 26,
+          "base_anchor_px": [
+            32,
+            58
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/lacquer_booth/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/lacquer_booth/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            58
+          ],
+          "placement_top_left_px": [
+            0,
+            26
+          ],
+          "north_overhang_px": 26,
+          "base_anchor_px": [
+            32,
+            58
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/lacquer_booth/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/lacquer_booth/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "tatami_low_table",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "north_overhang_px": 12,
+          "base_anchor_px": [
+            32,
+            44
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/tatami_low_table/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/tatami_low_table/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "north_overhang_px": 12,
+          "base_anchor_px": [
+            32,
+            44
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/tatami_low_table/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/tatami_low_table/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "yakitori_grill",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            32,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/yakitori_grill/south_contents.png",
+            "empty": "sprites/yakitori_grill/south_empty.png",
+            "shell": "sprites/yakitori_grill/south_shell.png",
+            "stocked": "sprites/yakitori_grill/south_stocked.png",
+            "trim": "sprites/yakitori_grill/south_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/yakitori_grill/west_contents.png",
+            "empty": "sprites/yakitori_grill/west_empty.png",
+            "shell": "sprites/yakitori_grill/west_shell.png",
+            "stocked": "sprites/yakitori_grill/west_stocked.png",
+            "trim": "sprites/yakitori_grill/west_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            32,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/yakitori_grill/north_contents.png",
+            "empty": "sprites/yakitori_grill/north_empty.png",
+            "shell": "sprites/yakitori_grill/north_shell.png",
+            "stocked": "sprites/yakitori_grill/north_stocked.png",
+            "trim": "sprites/yakitori_grill/north_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/yakitori_grill/east_contents.png",
+            "empty": "sprites/yakitori_grill/east_empty.png",
+            "shell": "sprites/yakitori_grill/east_shell.png",
+            "stocked": "sprites/yakitori_grill/east_stocked.png",
+            "trim": "sprites/yakitori_grill/east_trim.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents",
+            "trim"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prep_counter",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            32,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/prep_counter/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/prep_counter/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            48
+          ],
+          "placement_top_left_px": [
+            0,
+            16
+          ],
+          "north_overhang_px": 16,
+          "base_anchor_px": [
+            32,
+            48
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/prep_counter/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "allocation_tiles": [
+            1,
+            2
+          ],
+          "canvas_px": [
+            32,
+            64
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "north_overhang_px": 0,
+          "base_anchor_px": [
+            16,
+            64
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/prep_counter/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "ice_bin",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            46
+          ],
+          "placement_top_left_px": [
+            0,
+            14
+          ],
+          "north_overhang_px": 14,
+          "base_anchor_px": [
+            16,
+            46
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/ice_bin/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            46
+          ],
+          "placement_top_left_px": [
+            0,
+            14
+          ],
+          "north_overhang_px": 14,
+          "base_anchor_px": [
+            16,
+            46
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/ice_bin/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            46
+          ],
+          "placement_top_left_px": [
+            0,
+            14
+          ],
+          "north_overhang_px": 14,
+          "base_anchor_px": [
+            16,
+            46
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/ice_bin/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            46
+          ],
+          "placement_top_left_px": [
+            0,
+            14
+          ],
+          "north_overhang_px": 14,
+          "base_anchor_px": [
+            16,
+            46
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/ice_bin/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "rinse_sink",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/rinse_sink/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/rinse_sink/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/rinse_sink/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            50
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "north_overhang_px": 18,
+          "base_anchor_px": [
+            16,
+            50
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "default": "sprites/rinse_sink/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "red_chochin",
+      "mount": "hanging",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": [
+            16,
+            0
+          ],
+          "states": {
+            "default": "sprites/red_chochin/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "indigo_noren",
+      "mount": "hanging",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            42
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            42
+          ],
+          "attachment_anchor_px": [
+            32,
+            0
+          ],
+          "states": {
+            "default": "sprites/indigo_noren/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "wooden_menu_slats",
+      "mount": "wall",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            38
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            38
+          ],
+          "attachment_anchor_px": [
+            32,
+            0
+          ],
+          "states": {
+            "default": "sprites/wooden_menu_slats/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "chalkboard_menu",
+      "mount": "wall",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            48
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            48
+          ],
+          "attachment_anchor_px": [
+            16,
+            0
+          ],
+          "states": {
+            "default": "sprites/chalkboard_menu/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "table_menu",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            24
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            24
+          ],
+          "attachment_anchor_px": [
+            16,
+            24
+          ],
+          "states": {
+            "default": "sprites/table_menu/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bottle_crate",
+      "mount": "floor",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "north_overhang_px": 8,
+          "base_anchor_px": [
+            16,
+            40
+          ],
+          "attachment_anchor_px": null,
+          "states": {
+            "contents": "sprites/bottle_crate/south_contents.png",
+            "empty": "sprites/bottle_crate/south_empty.png",
+            "shell": "sprites/bottle_crate/south_shell.png",
+            "stocked": "sprites/bottle_crate/south_stocked.png"
+          },
+          "stock_layer_order": [
+            "shell",
+            "contents"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bottle_trio",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            32
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            32
+          ],
+          "attachment_anchor_px": [
+            32,
+            32
+          ],
+          "states": {
+            "default": "sprites/bottle_trio/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "tokkuri_and_cups",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            32
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            32
+          ],
+          "attachment_anchor_px": [
+            32,
+            32
+          ],
+          "states": {
+            "default": "sprites/tokkuri_and_cups/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "draft_beer_mug",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            1,
+            1
+          ],
+          "canvas_px": [
+            32,
+            32
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            16,
+            32
+          ],
+          "attachment_anchor_px": [
+            16,
+            32
+          ],
+          "states": {
+            "default": "sprites/draft_beer_mug/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "condiment_caddy",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            32
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            32
+          ],
+          "attachment_anchor_px": [
+            32,
+            32
+          ],
+          "states": {
+            "default": "sprites/condiment_caddy/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "yakitori_plate",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            28
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            28
+          ],
+          "attachment_anchor_px": [
+            32,
+            28
+          ],
+          "states": {
+            "default": "sprites/yakitori_plate/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "edamame_plate",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            28
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            28
+          ],
+          "attachment_anchor_px": [
+            32,
+            28
+          ],
+          "states": {
+            "default": "sprites/edamame_plate/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "otsumami_plate",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            28
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            28
+          ],
+          "attachment_anchor_px": [
+            32,
+            28
+          ],
+          "states": {
+            "default": "sprites/otsumami_plate/south_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "lacquer_service_tray",
+      "mount": "counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            0,
+            0
+          ],
+          "allocation_tiles": [
+            2,
+            1
+          ],
+          "canvas_px": [
+            64,
+            30
+          ],
+          "placement_top_left_px": null,
+          "north_overhang_px": null,
+          "base_anchor_px": [
+            32,
+            30
+          ],
+          "attachment_anchor_px": [
+            32,
+            30
+          ],
+          "states": {
+            "default": "sprites/lacquer_service_tray/south_default.png"
+          }
+        }
+      }
+    }
+  ]
+}

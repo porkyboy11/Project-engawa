@@ -1,0 +1,363 @@
+{
+  "tile_px": 32,
+  "scale": 1,
+  "assets": [
+    {
+      "id": "camellia_baths",
+      "file": "facades/camellia_baths.png",
+      "canvas_px": [
+        306,
+        242
+      ],
+      "ground_anchor_px": [
+        149,
+        227
+      ],
+      "suggested_footprint_tiles": [
+        7,
+        5
+      ],
+      "view": "south"
+    },
+    {
+      "id": "wisteria_inn",
+      "file": "facades/wisteria_inn.png",
+      "canvas_px": [
+        326,
+        246
+      ],
+      "ground_anchor_px": [
+        159,
+        231
+      ],
+      "suggested_footprint_tiles": [
+        8,
+        6
+      ],
+      "view": "south"
+    },
+    {
+      "id": "sunwheel_florist",
+      "file": "facades/sunwheel_florist.png",
+      "canvas_px": [
+        293,
+        211
+      ],
+      "ground_anchor_px": [
+        143,
+        196
+      ],
+      "suggested_footprint_tiles": [
+        8,
+        4
+      ],
+      "view": "south"
+    },
+    {
+      "id": "millstream_tea",
+      "file": "facades/millstream_tea.png",
+      "canvas_px": [
+        314,
+        207
+      ],
+      "ground_anchor_px": [
+        144,
+        192
+      ],
+      "suggested_footprint_tiles": [
+        7,
+        5
+      ],
+      "view": "south"
+    },
+    {
+      "id": "golden_ginkgo",
+      "file": "trees/golden_ginkgo.png",
+      "canvas_px": [
+        156,
+        202
+      ],
+      "ground_anchor_px": [
+        76,
+        182
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "silk_wisteria",
+      "file": "trees/silk_wisteria.png",
+      "canvas_px": [
+        193,
+        168
+      ],
+      "ground_anchor_px": [
+        97,
+        148
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "coral_plum",
+      "file": "trees/coral_plum.png",
+      "canvas_px": [
+        180,
+        170
+      ],
+      "ground_anchor_px": [
+        87,
+        150
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "island_mikan",
+      "file": "trees/island_mikan.png",
+      "canvas_px": [
+        138,
+        140
+      ],
+      "ground_anchor_px": [
+        60,
+        120
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "rain_willow",
+      "file": "trees/rain_willow.png",
+      "canvas_px": [
+        179,
+        182
+      ],
+      "ground_anchor_px": [
+        89,
+        162
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "sea_glass_hydrangea",
+      "file": "beds/sea_glass_hydrangea.png",
+      "canvas_px": [
+        68,
+        36
+      ],
+      "ground_anchor_px": [
+        35,
+        26
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "raspberry_hydrangea",
+      "file": "beds/raspberry_hydrangea.png",
+      "canvas_px": [
+        69,
+        40
+      ],
+      "ground_anchor_px": [
+        35,
+        30
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "snowball_hydrangea",
+      "file": "beds/snowball_hydrangea.png",
+      "canvas_px": [
+        67,
+        36
+      ],
+      "ground_anchor_px": [
+        34,
+        26
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "tiger_lily",
+      "file": "beds/tiger_lily.png",
+      "canvas_px": [
+        60,
+        56
+      ],
+      "ground_anchor_px": [
+        28,
+        46
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "moon_lily",
+      "file": "beds/moon_lily.png",
+      "canvas_px": [
+        67,
+        56
+      ],
+      "ground_anchor_px": [
+        33,
+        46
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "cosmos",
+      "file": "beds/cosmos.png",
+      "canvas_px": [
+        58,
+        51
+      ],
+      "ground_anchor_px": [
+        27,
+        41
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "butter_cosmos",
+      "file": "beds/butter_cosmos.png",
+      "canvas_px": [
+        65,
+        53
+      ],
+      "ground_anchor_px": [
+        32,
+        43
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "foxglove",
+      "file": "beds/foxglove.png",
+      "canvas_px": [
+        64,
+        45
+      ],
+      "ground_anchor_px": [
+        32,
+        35
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "blue_salvia",
+      "file": "beds/blue_salvia.png",
+      "canvas_px": [
+        59,
+        47
+      ],
+      "ground_anchor_px": [
+        26,
+        37
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "purple_rain",
+      "file": "beds/purple_rain.png",
+      "canvas_px": [
+        61,
+        47
+      ],
+      "ground_anchor_px": [
+        28,
+        37
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "golden_sedge",
+      "file": "beds/golden_sedge.png",
+      "canvas_px": [
+        69,
+        52
+      ],
+      "ground_anchor_px": [
+        35,
+        42
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    },
+    {
+      "id": "sword_fern",
+      "file": "beds/sword_fern.png",
+      "canvas_px": [
+        62,
+        46
+      ],
+      "ground_anchor_px": [
+        29,
+        36
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "view": "fixed"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "tile_px": 32,
+  "corner_bits": {
+    "NW": 1,
+    "NE": 2,
+    "SW": 4,
+    "SE": 8
+  },
+  "materials": [
+    {
+      "name": "garden_moss",
+      "row": 0,
+      "tile": "tiles/garden_moss.png",
+      "repeat": "repeats/garden_moss.png",
+      "atlas": "corners/garden_moss.png"
+    },
+    {
+      "name": "bamboo_trail",
+      "row": 1,
+      "tile": "tiles/bamboo_trail.png",
+      "repeat": "repeats/bamboo_trail.png",
+      "atlas": "corners/bamboo_trail.png"
+    },
+    {
+      "name": "shrine_flags",
+      "row": 2,
+      "tile": "tiles/shrine_flags.png",
+      "repeat": "repeats/shrine_flags.png",
+      "atlas": "corners/shrine_flags.png"
+    },
+    {
+      "name": "moss_flags",
+      "row": 3,
+      "tile": "tiles/moss_flags.png",
+      "repeat": "repeats/moss_flags.png",
+      "atlas": "corners/moss_flags.png"
+    },
+    {
+      "name": "silver_gravel",
+      "row": 4,
+      "tile": "tiles/silver_gravel.png",
+      "repeat": "repeats/silver_gravel.png",
+      "atlas": "corners/silver_gravel.png"
+    },
+    {
+      "name": "rake_east",
+      "row": 5,
+      "tile": "tiles/rake_east.png",
+      "repeat": "repeats/rake_east.png",
+      "atlas": "corners/rake_east.png"
+    },
+    {
+      "name": "rake_south",
+      "row": 6,
+      "tile": "tiles/rake_south.png",
+      "repeat": "repeats/rake_south.png",
+      "atlas": "corners/rake_south.png"
+    },
+    {
+      "name": "rake_waves",
+      "row": 7,
+      "tile": "tiles/rake_waves.png",
+      "repeat": "repeats/rake_waves.png",
+      "atlas": "corners/rake_waves.png"
+    }
+  ],
+  "overlays": {
+    "step_1": {
+      "file": "overlays/step_1.png",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "size_px": [
+        32,
+        32
+      ]
+    },
+    "step_2": {
+      "file": "overlays/step_2.png",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "size_px": [
+        32,
+        32
+      ]
+    },
+    "step_3": {
+      "file": "overlays/step_3.png",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "size_px": [
+        32,
+        32
+      ]
+    },
+    "step_4": {
+      "file": "overlays/step_4.png",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "size_px": [
+        32,
+        32
+      ]
+    },
+    "step_5": {
+      "file": "overlays/step_5.png",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "size_px": [
+        32,
+        32
+      ]
+    },
+    "step_6": {
+      "file": "overlays/step_6.png",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "size_px": [
+        32,
+        32
+      ]
+    },
+    "bamboo_thicket": {
+      "file": "overlays/bamboo_thicket.png",
+      "anchor_px": [
+        80,
+        163
+      ],
+      "size_px": [
+        154,
+        174
+      ]
+    },
+    "bamboo_spray": {
+      "file": "overlays/bamboo_spray.png",
+      "anchor_px": [
+        65,
+        135
+      ],
+      "size_px": [
+        136,
+        147
+      ]
+    },
+    "bamboo_high_jade": {
+      "file": "overlays/bamboo_high_jade.png",
+      "anchor_px": [
+        61,
+        192
+      ],
+      "size_px": [
+        141,
+        204
+      ]
+    },
+    "bamboo_windswept": {
+      "file": "overlays/bamboo_windswept.png",
+      "anchor_px": [
+        37,
+        148
+      ],
+      "size_px": [
+        119,
+        159
+      ]
+    },
+    "bamboo_gold": {
+      "file": "overlays/bamboo_gold.png",
+      "anchor_px": [
+        71,
+        148
+      ],
+      "size_px": [
+        159,
+        159
+      ]
+    },
+    "bamboo_black": {
+      "file": "overlays/bamboo_black.png",
+      "anchor_px": [
+        81,
+        171
+      ],
+      "size_px": [
+        134,
+        182
+      ]
+    },
+    "bamboo_sasa": {
+      "file": "overlays/bamboo_sasa.png",
+      "anchor_px": [
+        67,
+        74
+      ],
+      "size_px": [
+        129,
+        86
+      ]
+    },
+    "bamboo_solitary": {
+      "file": "overlays/bamboo_solitary.png",
+      "anchor_px": [
+        76,
+        165
+      ],
+      "size_px": [
+        103,
+        176
+      ]
+    },
+    "moss_island": {
+      "file": "overlays/moss_island.png",
+      "anchor_px": [
+        38,
+        51
+      ],
+      "size_px": [
+        83,
+        62
+      ]
+    },
+    "standing_stone": {
+      "file": "overlays/standing_stone.png",
+      "anchor_px": [
+        25,
+        61
+      ],
+      "size_px": [
+        60,
+        72
+      ]
+    },
+    "rings_3": {
+      "file": "overlays/rings_3.png",
+      "anchor_px": [
+        48,
+        48
+      ],
+      "size_px": [
+        96,
+        96
+      ]
+    },
+    "rings_5": {
+      "file": "overlays/rings_5.png",
+      "anchor_px": [
+        80,
+        80
+      ],
+      "size_px": [
+        160,
+        160
+      ]
+    }
+  }
+}

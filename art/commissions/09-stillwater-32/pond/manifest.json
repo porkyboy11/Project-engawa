@@ -1,0 +1,40 @@
+{
+  "tile_px": 32,
+  "pond_tiles": [
+    12,
+    8
+  ],
+  "assembled": "koi-pond.png",
+  "empty": "bare.png",
+  "atlas": "pond-corners.png",
+  "columns": "NW 1 NE 2 SW 4 SE 8",
+  "row": "x % 4 + 4 * (y % 4)",
+  "overlays": {
+    "kohaku": [
+      16,
+      32
+    ],
+    "showa": [
+      16,
+      32
+    ],
+    "ogon": [
+      16,
+      32
+    ],
+    "lily": [
+      32,
+      32
+    ],
+    "lotus": [
+      32,
+      32
+    ],
+    "snow_lily": [
+      32,
+      32
+    ]
+  },
+  "anchor": "centre",
+  "fish_view": "north"
+}

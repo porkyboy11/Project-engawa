@@ -1,0 +1,834 @@
+{
+  "source_tile_px": 32,
+  "world_tile_px": 32,
+  "scale": 1,
+  "placement": "Canvas edge coordinates. Foot is bottom centre unless otherwise specified. Suggested tile allocations describe visual placement for later integration.",
+  "assets": [
+    {
+      "id": "produce_stall",
+      "atlas": "street",
+      "column": 0,
+      "row": 0,
+      "canvas_px": [
+        94,
+        95
+      ],
+      "base_anchor_px": [
+        47,
+        95
+      ],
+      "suggested_footprint_tiles": [
+        3,
+        2
+      ],
+      "states": {
+        "empty": "sprites/street/produce_stall_empty.png",
+        "contents": "sprites/street/produce_stall_contents.png",
+        "stocked": "sprites/street/produce_stall_stocked.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "fish_stall",
+      "atlas": "street",
+      "column": 1,
+      "row": 0,
+      "canvas_px": [
+        94,
+        95
+      ],
+      "base_anchor_px": [
+        47,
+        95
+      ],
+      "suggested_footprint_tiles": [
+        3,
+        2
+      ],
+      "states": {
+        "empty": "sprites/street/fish_stall_empty.png",
+        "contents": "sprites/street/fish_stall_contents.png",
+        "stocked": "sprites/street/fish_stall_stocked.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "fruit_stall",
+      "atlas": "street",
+      "column": 2,
+      "row": 0,
+      "canvas_px": [
+        94,
+        95
+      ],
+      "base_anchor_px": [
+        47,
+        95
+      ],
+      "suggested_footprint_tiles": [
+        3,
+        2
+      ],
+      "states": {
+        "empty": "sprites/street/fruit_stall_empty.png",
+        "contents": "sprites/street/fruit_stall_contents.png",
+        "stocked": "sprites/street/fruit_stall_stocked.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "tea_stall",
+      "atlas": "street",
+      "column": 3,
+      "row": 0,
+      "canvas_px": [
+        94,
+        95
+      ],
+      "base_anchor_px": [
+        47,
+        95
+      ],
+      "suggested_footprint_tiles": [
+        3,
+        2
+      ],
+      "states": {
+        "default": "sprites/street/tea_stall_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "fruit_crate",
+      "atlas": "street",
+      "column": 4,
+      "row": 0,
+      "canvas_px": [
+        32,
+        26
+      ],
+      "base_anchor_px": [
+        16,
+        26
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "empty": "sprites/street/fruit_crate_empty.png",
+        "contents": "sprites/street/fruit_crate_contents.png",
+        "stocked": "sprites/street/fruit_crate_stocked.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "produce_crate",
+      "atlas": "street",
+      "column": 0,
+      "row": 1,
+      "canvas_px": [
+        32,
+        26
+      ],
+      "base_anchor_px": [
+        16,
+        26
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "empty": "sprites/street/produce_crate_empty.png",
+        "contents": "sprites/street/produce_crate_contents.png",
+        "stocked": "sprites/street/produce_crate_stocked.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "wooden_bench",
+      "atlas": "street",
+      "column": 1,
+      "row": 1,
+      "canvas_px": [
+        64,
+        39
+      ],
+      "base_anchor_px": [
+        32,
+        39
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/wooden_bench_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "stone_bench",
+      "atlas": "street",
+      "column": 2,
+      "row": 1,
+      "canvas_px": [
+        64,
+        39
+      ],
+      "base_anchor_px": [
+        32,
+        39
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/stone_bench_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "trail_signpost",
+      "atlas": "street",
+      "column": 3,
+      "row": 1,
+      "canvas_px": [
+        36,
+        53
+      ],
+      "base_anchor_px": [
+        18,
+        53
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/trail_signpost_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "sandwich_board",
+      "atlas": "street",
+      "column": 4,
+      "row": 1,
+      "canvas_px": [
+        30,
+        39
+      ],
+      "base_anchor_px": [
+        15,
+        39
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/sandwich_board_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "vending_machine",
+      "atlas": "street",
+      "column": 0,
+      "row": 2,
+      "canvas_px": [
+        34,
+        67
+      ],
+      "base_anchor_px": [
+        17,
+        67
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/vending_machine_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "post_box",
+      "atlas": "street",
+      "column": 1,
+      "row": 2,
+      "canvas_px": [
+        26,
+        42
+      ],
+      "base_anchor_px": [
+        13,
+        42
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/post_box_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "festival_banner",
+      "atlas": "street",
+      "column": 2,
+      "row": 2,
+      "canvas_px": [
+        30,
+        62
+      ],
+      "base_anchor_px": [
+        15,
+        62
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/festival_banner_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "lantern_string",
+      "atlas": "street",
+      "column": 3,
+      "row": 2,
+      "canvas_px": [
+        94,
+        59
+      ],
+      "base_anchor_px": [
+        47,
+        59
+      ],
+      "suggested_footprint_tiles": [
+        3,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/lantern_string_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "picnic_blanket",
+      "atlas": "street",
+      "column": 4,
+      "row": 2,
+      "canvas_px": [
+        57,
+        33
+      ],
+      "base_anchor_px": [
+        28,
+        33
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/street/picnic_blanket_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "fishing_boat",
+      "atlas": "waterfront",
+      "column": 0,
+      "row": 0,
+      "canvas_px": [
+        119,
+        94
+      ],
+      "base_anchor_px": [
+        59,
+        94
+      ],
+      "suggested_footprint_tiles": [
+        4,
+        2
+      ],
+      "states": {
+        "default": "sprites/waterfront/fishing_boat_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "rowboat",
+      "atlas": "waterfront",
+      "column": 1,
+      "row": 0,
+      "canvas_px": [
+        78,
+        49
+      ],
+      "base_anchor_px": [
+        39,
+        49
+      ],
+      "suggested_footprint_tiles": [
+        3,
+        1
+      ],
+      "states": {
+        "default": "sprites/waterfront/rowboat_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "jetty_landing",
+      "atlas": "waterfront",
+      "column": 2,
+      "row": 0,
+      "canvas_px": [
+        76,
+        54
+      ],
+      "base_anchor_px": [
+        38,
+        54
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        2
+      ],
+      "states": {
+        "default": "sprites/waterfront/jetty_landing_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "fishing_net",
+      "atlas": "waterfront",
+      "column": 3,
+      "row": 0,
+      "canvas_px": [
+        44,
+        23
+      ],
+      "base_anchor_px": [
+        22,
+        23
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/waterfront/fishing_net_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "fish_crate",
+      "atlas": "waterfront",
+      "column": 4,
+      "row": 0,
+      "canvas_px": [
+        32,
+        26
+      ],
+      "base_anchor_px": [
+        16,
+        26
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "empty": "sprites/waterfront/fish_crate_empty.png",
+        "contents": "sprites/waterfront/fish_crate_contents.png",
+        "stocked": "sprites/waterfront/fish_crate_stocked.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "empty_crate",
+      "atlas": "waterfront",
+      "column": 0,
+      "row": 1,
+      "canvas_px": [
+        32,
+        26
+      ],
+      "base_anchor_px": [
+        16,
+        26
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/waterfront/empty_crate_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "float_buoys",
+      "atlas": "waterfront",
+      "column": 1,
+      "row": 1,
+      "canvas_px": [
+        33,
+        18
+      ],
+      "base_anchor_px": [
+        16,
+        18
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/waterfront/float_buoys_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "shell_scatter",
+      "atlas": "waterfront",
+      "column": 2,
+      "row": 1,
+      "canvas_px": [
+        30,
+        17
+      ],
+      "base_anchor_px": [
+        15,
+        17
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/waterfront/shell_scatter_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "driftwood",
+      "atlas": "waterfront",
+      "column": 3,
+      "row": 1,
+      "canvas_px": [
+        47,
+        25
+      ],
+      "base_anchor_px": [
+        23,
+        25
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/waterfront/driftwood_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "red_beach_parasol",
+      "atlas": "waterfront",
+      "column": 4,
+      "row": 1,
+      "canvas_px": [
+        65,
+        68
+      ],
+      "base_anchor_px": [
+        32,
+        68
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        2
+      ],
+      "states": {
+        "default": "sprites/waterfront/red_beach_parasol_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "blue_beach_parasol",
+      "atlas": "waterfront",
+      "column": 0,
+      "row": 2,
+      "canvas_px": [
+        65,
+        68
+      ],
+      "base_anchor_px": [
+        32,
+        68
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        2
+      ],
+      "states": {
+        "default": "sprites/waterfront/blue_beach_parasol_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "beach_grass",
+      "atlas": "waterfront",
+      "column": 1,
+      "row": 2,
+      "canvas_px": [
+        38,
+        30
+      ],
+      "base_anchor_px": [
+        19,
+        30
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/waterfront/beach_grass_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "red_postbox",
+      "atlas": "engawa_street",
+      "column": 0,
+      "row": 0,
+      "canvas_px": [
+        26,
+        42
+      ],
+      "base_anchor_px": [
+        13,
+        42
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/engawa_street/red_postbox_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "navy_vending_machine",
+      "atlas": "engawa_street",
+      "column": 1,
+      "row": 0,
+      "canvas_px": [
+        34,
+        67
+      ],
+      "base_anchor_px": [
+        17,
+        67
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/engawa_street/navy_vending_machine_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "timber_bench",
+      "atlas": "engawa_street",
+      "column": 2,
+      "row": 0,
+      "canvas_px": [
+        64,
+        39
+      ],
+      "base_anchor_px": [
+        32,
+        39
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/engawa_street/timber_bench_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "lamp_post",
+      "atlas": "engawa_street",
+      "column": 3,
+      "row": 0,
+      "canvas_px": [
+        26,
+        81
+      ],
+      "base_anchor_px": [
+        13,
+        81
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/engawa_street/lamp_post_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "bus_stop_sign",
+      "atlas": "engawa_street",
+      "column": 4,
+      "row": 0,
+      "canvas_px": [
+        28,
+        57
+      ],
+      "base_anchor_px": [
+        14,
+        57
+      ],
+      "suggested_footprint_tiles": [
+        1,
+        1
+      ],
+      "states": {
+        "default": "sprites/engawa_street/bus_stop_sign_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "timetable_shelter",
+      "atlas": "engawa_street",
+      "column": 5,
+      "row": 0,
+      "canvas_px": [
+        102,
+        77
+      ],
+      "base_anchor_px": [
+        51,
+        77
+      ],
+      "suggested_footprint_tiles": [
+        3,
+        2
+      ],
+      "states": {
+        "default": "sprites/engawa_street/timetable_shelter_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "parked_bicycle",
+      "atlas": "engawa_street",
+      "column": 6,
+      "row": 0,
+      "canvas_px": [
+        64,
+        48
+      ],
+      "base_anchor_px": [
+        32,
+        48
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/engawa_street/parked_bicycle_default.png"
+      },
+      "orientation": "south / three-quarter"
+    },
+    {
+      "id": "noticeboard",
+      "atlas": "engawa_street",
+      "column": 7,
+      "row": 0,
+      "canvas_px": [
+        56,
+        57
+      ],
+      "base_anchor_px": [
+        28,
+        57
+      ],
+      "suggested_footprint_tiles": [
+        2,
+        1
+      ],
+      "states": {
+        "default": "sprites/engawa_street/noticeboard_default.png"
+      },
+      "orientation": "south / three-quarter"
+    }
+  ],
+  "atlases": {
+    "street": {
+      "cell_px": [
+        384,
+        352
+      ],
+      "foot_anchor_px": [
+        192,
+        320
+      ],
+      "columns": 5,
+      "rows": 3,
+      "art": "atlases/street.png",
+      "swatches": "atlases/street_brushes.png"
+    },
+    "waterfront": {
+      "cell_px": [
+        384,
+        352
+      ],
+      "foot_anchor_px": [
+        192,
+        320
+      ],
+      "columns": 5,
+      "rows": 3,
+      "art": "atlases/waterfront.png",
+      "swatches": "atlases/waterfront_brushes.png"
+    },
+    "engawa_street": {
+      "cell_px": [
+        384,
+        352
+      ],
+      "foot_anchor_px": [
+        192,
+        320
+      ],
+      "columns": 8,
+      "rows": 1,
+      "art": "atlases/engawa_street.png",
+      "swatches": "atlases/engawa_street_brushes.png"
+    }
+  }
+}

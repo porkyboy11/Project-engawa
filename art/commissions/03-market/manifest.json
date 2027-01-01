@@ -1,0 +1,5435 @@
+{
+  "source_tile_px": 16,
+  "world_tile_px": 32,
+  "scale": 2,
+  "coordinates": "Pixel-edge coordinates. Placement origin is the upper left of its physical floor rectangle. Mount points for wall and hanging elements are measured at the top edge.",
+  "assets": [
+    {
+      "id": "gondola_aisle",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              48,
+              36
+            ],
+            "footprint_tiles": [
+              3,
+              1
+            ],
+            "allocation_tiles": [
+              3,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              20
+            ],
+            "base_anchor_px": [
+              24,
+              36
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 20,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/seafoam_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              54
+            ],
+            "footprint_tiles": [
+              1,
+              3
+            ],
+            "allocation_tiles": [
+              1,
+              3
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              54
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/seafoam_west_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/seafoam_west_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/seafoam_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              48,
+              36
+            ],
+            "footprint_tiles": [
+              3,
+              1
+            ],
+            "allocation_tiles": [
+              3,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              20
+            ],
+            "base_anchor_px": [
+              24,
+              36
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 20,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/seafoam_north_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/seafoam_north_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/seafoam_north_stocked.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              54
+            ],
+            "footprint_tiles": [
+              1,
+              3
+            ],
+            "allocation_tiles": [
+              1,
+              3
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              54
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/seafoam_east_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/seafoam_east_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/seafoam_east_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              48,
+              36
+            ],
+            "footprint_tiles": [
+              3,
+              1
+            ],
+            "allocation_tiles": [
+              3,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              20
+            ],
+            "base_anchor_px": [
+              24,
+              36
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 20,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/ivory_south_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/ivory_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              54
+            ],
+            "footprint_tiles": [
+              1,
+              3
+            ],
+            "allocation_tiles": [
+              1,
+              3
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              54
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/ivory_west_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/ivory_west_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/ivory_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              48,
+              36
+            ],
+            "footprint_tiles": [
+              3,
+              1
+            ],
+            "allocation_tiles": [
+              3,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              20
+            ],
+            "base_anchor_px": [
+              24,
+              36
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 20,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/ivory_north_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/ivory_north_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/ivory_north_stocked.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              54
+            ],
+            "footprint_tiles": [
+              1,
+              3
+            ],
+            "allocation_tiles": [
+              1,
+              3
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              54
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/gondola_aisle/ivory_east_empty.png",
+              "merchandise": "sprites/displays/gondola_aisle/ivory_east_merchandise.png",
+              "stocked": "sprites/displays/gondola_aisle/ivory_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wall_shelving",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              41
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              25
+            ],
+            "base_anchor_px": [
+              16,
+              41
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 25,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/wall_shelving/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/wall_shelving/seafoam_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              47
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              15
+            ],
+            "base_anchor_px": [
+              8,
+              47
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 15,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/seafoam_west_empty.png",
+              "merchandise": "sprites/displays/wall_shelving/seafoam_west_merchandise.png",
+              "stocked": "sprites/displays/wall_shelving/seafoam_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              41
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              25
+            ],
+            "base_anchor_px": [
+              16,
+              41
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 25,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/seafoam_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              47
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              15
+            ],
+            "base_anchor_px": [
+              8,
+              47
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 15,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/seafoam_east_empty.png",
+              "merchandise": "sprites/displays/wall_shelving/seafoam_east_merchandise.png",
+              "stocked": "sprites/displays/wall_shelving/seafoam_east_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              32,
+              41
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              25
+            ],
+            "base_anchor_px": [
+              16,
+              41
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 25,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/ivory_south_empty.png",
+              "merchandise": "sprites/displays/wall_shelving/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/wall_shelving/ivory_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              47
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              15
+            ],
+            "base_anchor_px": [
+              8,
+              47
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 15,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/ivory_west_empty.png",
+              "merchandise": "sprites/displays/wall_shelving/ivory_west_merchandise.png",
+              "stocked": "sprites/displays/wall_shelving/ivory_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              41
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              25
+            ],
+            "base_anchor_px": [
+              16,
+              41
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 25,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/ivory_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              47
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              15
+            ],
+            "base_anchor_px": [
+              8,
+              47
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 15,
+            "states": {
+              "empty": "sprites/displays/wall_shelving/ivory_east_empty.png",
+              "merchandise": "sprites/displays/wall_shelving/ivory_east_merchandise.png",
+              "stocked": "sprites/displays/wall_shelving/ivory_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "aisle_end_display",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "everyday": {
+          "south": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/everyday_south_empty.png",
+              "merchandise": "sprites/displays/aisle_end_display/everyday_south_merchandise.png",
+              "stocked": "sprites/displays/aisle_end_display/everyday_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/everyday_west_empty.png",
+              "merchandise": "sprites/displays/aisle_end_display/everyday_west_merchandise.png",
+              "stocked": "sprites/displays/aisle_end_display/everyday_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/everyday_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/everyday_east_empty.png",
+              "merchandise": "sprites/displays/aisle_end_display/everyday_east_merchandise.png",
+              "stocked": "sprites/displays/aisle_end_display/everyday_east_stocked.png"
+            }
+          }
+        },
+        "promotion": {
+          "south": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/promotion_south_empty.png",
+              "merchandise": "sprites/displays/aisle_end_display/promotion_south_merchandise.png",
+              "stocked": "sprites/displays/aisle_end_display/promotion_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/promotion_west_empty.png",
+              "merchandise": "sprites/displays/aisle_end_display/promotion_west_merchandise.png",
+              "stocked": "sprites/displays/aisle_end_display/promotion_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/promotion_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/aisle_end_display/promotion_east_empty.png",
+              "merchandise": "sprites/displays/aisle_end_display/promotion_east_merchandise.png",
+              "stocked": "sprites/displays/aisle_end_display/promotion_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drinks_chiller",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              43
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              27
+            ],
+            "base_anchor_px": [
+              16,
+              43
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 27,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/drinks_chiller/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/drinks_chiller/seafoam_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              49
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              8,
+              49
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/seafoam_west_empty.png",
+              "merchandise": "sprites/displays/drinks_chiller/seafoam_west_merchandise.png",
+              "stocked": "sprites/displays/drinks_chiller/seafoam_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              43
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              27
+            ],
+            "base_anchor_px": [
+              16,
+              43
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 27,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/seafoam_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              49
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              8,
+              49
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/seafoam_east_empty.png",
+              "merchandise": "sprites/displays/drinks_chiller/seafoam_east_merchandise.png",
+              "stocked": "sprites/displays/drinks_chiller/seafoam_east_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              32,
+              43
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              27
+            ],
+            "base_anchor_px": [
+              16,
+              43
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 27,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/ivory_south_empty.png",
+              "merchandise": "sprites/displays/drinks_chiller/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/drinks_chiller/ivory_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              49
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              8,
+              49
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/ivory_west_empty.png",
+              "merchandise": "sprites/displays/drinks_chiller/ivory_west_merchandise.png",
+              "stocked": "sprites/displays/drinks_chiller/ivory_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              43
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              27
+            ],
+            "base_anchor_px": [
+              16,
+              43
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 27,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/ivory_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              49
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              8,
+              49
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/drinks_chiller/ivory_east_empty.png",
+              "merchandise": "sprites/displays/drinks_chiller/ivory_east_merchandise.png",
+              "stocked": "sprites/displays/drinks_chiller/ivory_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "refrigerated_food_display",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              42
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              26
+            ],
+            "base_anchor_px": [
+              16,
+              42
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 26,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/refrigerated_food_display/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/refrigerated_food_display/seafoam_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              48
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              16
+            ],
+            "base_anchor_px": [
+              8,
+              48
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 16,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/seafoam_west_empty.png",
+              "merchandise": "sprites/displays/refrigerated_food_display/seafoam_west_merchandise.png",
+              "stocked": "sprites/displays/refrigerated_food_display/seafoam_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              42
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              26
+            ],
+            "base_anchor_px": [
+              16,
+              42
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 26,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/seafoam_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              48
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              16
+            ],
+            "base_anchor_px": [
+              8,
+              48
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 16,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/seafoam_east_empty.png",
+              "merchandise": "sprites/displays/refrigerated_food_display/seafoam_east_merchandise.png",
+              "stocked": "sprites/displays/refrigerated_food_display/seafoam_east_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              32,
+              42
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              26
+            ],
+            "base_anchor_px": [
+              16,
+              42
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 26,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/ivory_south_empty.png",
+              "merchandise": "sprites/displays/refrigerated_food_display/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/refrigerated_food_display/ivory_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              48
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              16
+            ],
+            "base_anchor_px": [
+              8,
+              48
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 16,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/ivory_west_empty.png",
+              "merchandise": "sprites/displays/refrigerated_food_display/ivory_west_merchandise.png",
+              "stocked": "sprites/displays/refrigerated_food_display/ivory_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              42
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              26
+            ],
+            "base_anchor_px": [
+              16,
+              42
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 26,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/ivory_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              48
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              16
+            ],
+            "base_anchor_px": [
+              8,
+              48
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 16,
+            "states": {
+              "empty": "sprites/displays/refrigerated_food_display/ivory_east_empty.png",
+              "merchandise": "sprites/displays/refrigerated_food_display/ivory_east_merchandise.png",
+              "stocked": "sprites/displays/refrigerated_food_display/ivory_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chest_freezer",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "closed": {
+          "south": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "default": "sprites/displays/chest_freezer/closed_south_default.png"
+            }
+          }
+        },
+        "open": {
+          "south": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "empty": "sprites/displays/chest_freezer/open_south_empty.png",
+              "merchandise": "sprites/displays/chest_freezer/open_south_merchandise.png",
+              "stocked": "sprites/displays/chest_freezer/open_south_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "produce_display",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "fruit": {
+          "south": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "empty": "sprites/displays/produce_display/fruit_south_empty.png",
+              "merchandise": "sprites/displays/produce_display/fruit_south_merchandise.png",
+              "stocked": "sprites/displays/produce_display/fruit_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/produce_display/fruit_west_empty.png",
+              "merchandise": "sprites/displays/produce_display/fruit_west_merchandise.png",
+              "stocked": "sprites/displays/produce_display/fruit_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "empty": "sprites/displays/produce_display/fruit_north_empty.png",
+              "merchandise": "sprites/displays/produce_display/fruit_north_merchandise.png",
+              "stocked": "sprites/displays/produce_display/fruit_north_stocked.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/produce_display/fruit_east_empty.png",
+              "merchandise": "sprites/displays/produce_display/fruit_east_merchandise.png",
+              "stocked": "sprites/displays/produce_display/fruit_east_stocked.png"
+            }
+          }
+        },
+        "vegetables": {
+          "south": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "empty": "sprites/displays/produce_display/vegetables_south_empty.png",
+              "merchandise": "sprites/displays/produce_display/vegetables_south_merchandise.png",
+              "stocked": "sprites/displays/produce_display/vegetables_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/produce_display/vegetables_west_empty.png",
+              "merchandise": "sprites/displays/produce_display/vegetables_west_merchandise.png",
+              "stocked": "sprites/displays/produce_display/vegetables_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "empty": "sprites/displays/produce_display/vegetables_north_empty.png",
+              "merchandise": "sprites/displays/produce_display/vegetables_north_merchandise.png",
+              "stocked": "sprites/displays/produce_display/vegetables_north_stocked.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/produce_display/vegetables_east_empty.png",
+              "merchandise": "sprites/displays/produce_display/vegetables_east_merchandise.png",
+              "stocked": "sprites/displays/produce_display/vegetables_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wooden_produce_crate",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "empty": {
+          "south": {
+            "canvas_px": [
+              16,
+              24
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              8
+            ],
+            "base_anchor_px": [
+              8,
+              24
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 8,
+            "states": {
+              "empty": "sprites/displays/wooden_produce_crate/empty_south_empty.png"
+            }
+          }
+        },
+        "fruit": {
+          "south": {
+            "canvas_px": [
+              16,
+              24
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              8
+            ],
+            "base_anchor_px": [
+              8,
+              24
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 8,
+            "states": {
+              "empty": "sprites/displays/wooden_produce_crate/fruit_south_empty.png",
+              "merchandise": "sprites/displays/wooden_produce_crate/fruit_south_merchandise.png",
+              "stocked": "sprites/displays/wooden_produce_crate/fruit_south_stocked.png"
+            }
+          }
+        },
+        "vegetables": {
+          "south": {
+            "canvas_px": [
+              16,
+              24
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              8
+            ],
+            "base_anchor_px": [
+              8,
+              24
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 8,
+            "states": {
+              "empty": "sprites/displays/wooden_produce_crate/vegetables_south_empty.png",
+              "merchandise": "sprites/displays/wooden_produce_crate/vegetables_south_merchandise.png",
+              "stocked": "sprites/displays/wooden_produce_crate/vegetables_south_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bakery_display",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              33
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              16,
+              33
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/bakery_display/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/bakery_display/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/bakery_display/seafoam_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              39
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              7
+            ],
+            "base_anchor_px": [
+              8,
+              39
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 7,
+            "states": {
+              "empty": "sprites/displays/bakery_display/seafoam_west_empty.png",
+              "merchandise": "sprites/displays/bakery_display/seafoam_west_merchandise.png",
+              "stocked": "sprites/displays/bakery_display/seafoam_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              33
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              16,
+              33
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/bakery_display/seafoam_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              39
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              7
+            ],
+            "base_anchor_px": [
+              8,
+              39
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 7,
+            "states": {
+              "empty": "sprites/displays/bakery_display/seafoam_east_empty.png",
+              "merchandise": "sprites/displays/bakery_display/seafoam_east_merchandise.png",
+              "stocked": "sprites/displays/bakery_display/seafoam_east_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              32,
+              33
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              16,
+              33
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/bakery_display/ivory_south_empty.png",
+              "merchandise": "sprites/displays/bakery_display/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/bakery_display/ivory_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              39
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              7
+            ],
+            "base_anchor_px": [
+              8,
+              39
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 7,
+            "states": {
+              "empty": "sprites/displays/bakery_display/ivory_west_empty.png",
+              "merchandise": "sprites/displays/bakery_display/ivory_west_merchandise.png",
+              "stocked": "sprites/displays/bakery_display/ivory_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              33
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              17
+            ],
+            "base_anchor_px": [
+              16,
+              33
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 17,
+            "states": {
+              "empty": "sprites/displays/bakery_display/ivory_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              39
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              7
+            ],
+            "base_anchor_px": [
+              8,
+              39
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 7,
+            "states": {
+              "empty": "sprites/displays/bakery_display/ivory_east_empty.png",
+              "merchandise": "sprites/displays/bakery_display/ivory_east_merchandise.png",
+              "stocked": "sprites/displays/bakery_display/ivory_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "seafood_display",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "empty": "sprites/displays/seafood_display/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/seafood_display/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/seafoam_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/seafood_display/seafoam_west_empty.png",
+              "merchandise": "sprites/displays/seafood_display/seafoam_west_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/seafoam_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "empty": "sprites/displays/seafood_display/seafoam_north_empty.png",
+              "merchandise": "sprites/displays/seafood_display/seafoam_north_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/seafoam_north_stocked.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/seafood_display/seafoam_east_empty.png",
+              "merchandise": "sprites/displays/seafood_display/seafoam_east_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/seafoam_east_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "empty": "sprites/displays/seafood_display/ivory_south_empty.png",
+              "merchandise": "sprites/displays/seafood_display/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/ivory_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/seafood_display/ivory_west_empty.png",
+              "merchandise": "sprites/displays/seafood_display/ivory_west_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/ivory_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "empty": "sprites/displays/seafood_display/ivory_north_empty.png",
+              "merchandise": "sprites/displays/seafood_display/ivory_north_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/ivory_north_stocked.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "empty": "sprites/displays/seafood_display/ivory_east_empty.png",
+              "merchandise": "sprites/displays/seafood_display/ivory_east_merchandise.png",
+              "stocked": "sprites/displays/seafood_display/ivory_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rice_sack_display",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              29
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              13
+            ],
+            "base_anchor_px": [
+              8,
+              29
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 13,
+            "states": {
+              "empty": "sprites/displays/rice_sack_display/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/rice_sack_display/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/rice_sack_display/seafoam_south_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              16,
+              29
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              13
+            ],
+            "base_anchor_px": [
+              8,
+              29
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 13,
+            "states": {
+              "empty": "sprites/displays/rice_sack_display/ivory_south_empty.png",
+              "merchandise": "sprites/displays/rice_sack_display/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/rice_sack_display/ivory_south_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "magazine_rack",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/magazine_rack/seafoam_south_empty.png",
+              "merchandise": "sprites/displays/magazine_rack/seafoam_south_merchandise.png",
+              "stocked": "sprites/displays/magazine_rack/seafoam_south_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              16,
+              30
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              30
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/displays/magazine_rack/ivory_south_empty.png",
+              "merchandise": "sprites/displays/magazine_rack/ivory_south_merchandise.png",
+              "stocked": "sprites/displays/magazine_rack/ivory_south_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "seasonal_stand",
+      "group": "Displays",
+      "mount": "floor",
+      "variants": {
+        "spring": {
+          "south": {
+            "canvas_px": [
+              16,
+              31
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              15
+            ],
+            "base_anchor_px": [
+              8,
+              31
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 15,
+            "states": {
+              "empty": "sprites/displays/seasonal_stand/spring_south_empty.png",
+              "merchandise": "sprites/displays/seasonal_stand/spring_south_merchandise.png",
+              "stocked": "sprites/displays/seasonal_stand/spring_south_stocked.png"
+            }
+          }
+        },
+        "autumn": {
+          "south": {
+            "canvas_px": [
+              16,
+              31
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              15
+            ],
+            "base_anchor_px": [
+              8,
+              31
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 15,
+            "states": {
+              "empty": "sprites/displays/seasonal_stand/autumn_south_empty.png",
+              "merchandise": "sprites/displays/seasonal_stand/autumn_south_merchandise.png",
+              "stocked": "sprites/displays/seasonal_stand/autumn_south_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "checkout_counter",
+      "group": "Checkout",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/seafoam_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/seafoam_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/seafoam_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/seafoam_east_default.png"
+            }
+          }
+        },
+        "cream": {
+          "south": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/cream_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/cream_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              26
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              10
+            ],
+            "base_anchor_px": [
+              16,
+              26
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 10,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/cream_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_counter/cream_east_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "checkout_conveyor",
+      "group": "Checkout",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/seafoam_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/seafoam_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/seafoam_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/seafoam_east_default.png"
+            }
+          }
+        },
+        "cream": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/cream_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/cream_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/cream_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/checkout_conveyor/cream_east_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cash_register",
+      "group": "Checkout",
+      "mount": "counter",
+      "variants": {
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/ivory_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/ivory_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/ivory_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/ivory_east_default.png"
+            }
+          }
+        },
+        "charcoal": {
+          "south": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/charcoal_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/charcoal_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/charcoal_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              15
+            ],
+            "attachment_anchor_px": [
+              8,
+              15
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/cash_register/charcoal_east_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "payment_terminal",
+      "group": "Checkout",
+      "mount": "counter",
+      "variants": {
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              16,
+              17
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              17
+            ],
+            "attachment_anchor_px": [
+              8,
+              17
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/payment_terminal/ivory_south_default.png"
+            }
+          }
+        },
+        "charcoal": {
+          "south": {
+            "canvas_px": [
+              16,
+              17
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              17
+            ],
+            "attachment_anchor_px": [
+              8,
+              17
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/payment_terminal/charcoal_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "money_tray",
+      "group": "Checkout",
+      "mount": "counter",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              12
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              12
+            ],
+            "attachment_anchor_px": [
+              8,
+              12
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/money_tray/seafoam_south_default.png"
+            }
+          }
+        },
+        "charcoal": {
+          "south": {
+            "canvas_px": [
+              16,
+              12
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              12
+            ],
+            "attachment_anchor_px": [
+              8,
+              12
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/money_tray/charcoal_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bagging_counter",
+      "group": "Checkout",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/seafoam_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/seafoam_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/seafoam_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/seafoam_east_default.png"
+            }
+          }
+        },
+        "cream": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/cream_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/cream_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/cream_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              38
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              6
+            ],
+            "base_anchor_px": [
+              8,
+              38
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 6,
+            "states": {
+              "default": "sprites/checkout/bagging_counter/cream_east_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping_basket",
+      "group": "Checkout",
+      "mount": "item",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/seafoam_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/seafoam_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/seafoam_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/seafoam_east_default.png"
+            }
+          }
+        },
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/red_south_default.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/red_west_default.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/red_north_default.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              16
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/shopping_basket/red_east_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "basket_stack",
+      "group": "Checkout",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              19
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              3
+            ],
+            "base_anchor_px": [
+              8,
+              19
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 3,
+            "states": {
+              "default": "sprites/checkout/basket_stack/seafoam_south_default.png"
+            }
+          }
+        },
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              19
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              3
+            ],
+            "base_anchor_px": [
+              8,
+              19
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 3,
+            "states": {
+              "default": "sprites/checkout/basket_stack/red_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping_trolley",
+      "group": "Checkout",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              25
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              9
+            ],
+            "base_anchor_px": [
+              8,
+              25
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 9,
+            "states": {
+              "default": "sprites/checkout/shopping_trolley/seafoam_south_default.png"
+            }
+          }
+        },
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              25
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              9
+            ],
+            "base_anchor_px": [
+              8,
+              25
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 9,
+            "states": {
+              "default": "sprites/checkout/shopping_trolley/red_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "trolley_return",
+      "group": "Checkout",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              25
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              9
+            ],
+            "base_anchor_px": [
+              16,
+              25
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 9,
+            "states": {
+              "default": "sprites/checkout/trolley_return/seafoam_south_default.png"
+            }
+          }
+        },
+        "red": {
+          "south": {
+            "canvas_px": [
+              32,
+              25
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              9
+            ],
+            "base_anchor_px": [
+              16,
+              25
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 9,
+            "states": {
+              "default": "sprites/checkout/trolley_return/red_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "service_bell",
+      "group": "Checkout",
+      "mount": "counter",
+      "variants": {
+        "brass": {
+          "south": {
+            "canvas_px": [
+              16,
+              13
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              13
+            ],
+            "attachment_anchor_px": [
+              8,
+              13
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/service_bell/brass_south_default.png"
+            }
+          }
+        },
+        "steel": {
+          "south": {
+            "canvas_px": [
+              16,
+              13
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              13
+            ],
+            "attachment_anchor_px": [
+              8,
+              13
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/checkout/service_bell/steel_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery_box",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "closed": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/backroom/delivery_box/closed_south_default.png"
+            }
+          }
+        },
+        "open": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/backroom/delivery_box/open_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery_box_stack",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "sealed": {
+          "south": {
+            "canvas_px": [
+              16,
+              24
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              8
+            ],
+            "base_anchor_px": [
+              8,
+              24
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 8,
+            "states": {
+              "default": "sprites/backroom/delivery_box_stack/sealed_south_default.png"
+            }
+          }
+        },
+        "mixed": {
+          "south": {
+            "canvas_px": [
+              16,
+              24
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              8
+            ],
+            "base_anchor_px": [
+              8,
+              24
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 8,
+            "states": {
+              "default": "sprites/backroom/delivery_box_stack/mixed_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "metal_storage_rack",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              32,
+              40
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              24
+            ],
+            "base_anchor_px": [
+              16,
+              40
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 24,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/seafoam_south_empty.png",
+              "merchandise": "sprites/backroom/metal_storage_rack/seafoam_south_merchandise.png",
+              "stocked": "sprites/backroom/metal_storage_rack/seafoam_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              46
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              46
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/seafoam_west_empty.png",
+              "merchandise": "sprites/backroom/metal_storage_rack/seafoam_west_merchandise.png",
+              "stocked": "sprites/backroom/metal_storage_rack/seafoam_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              40
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              24
+            ],
+            "base_anchor_px": [
+              16,
+              40
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 24,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/seafoam_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              46
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              46
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/seafoam_east_empty.png",
+              "merchandise": "sprites/backroom/metal_storage_rack/seafoam_east_merchandise.png",
+              "stocked": "sprites/backroom/metal_storage_rack/seafoam_east_stocked.png"
+            }
+          }
+        },
+        "ivory": {
+          "south": {
+            "canvas_px": [
+              32,
+              40
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              24
+            ],
+            "base_anchor_px": [
+              16,
+              40
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 24,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/ivory_south_empty.png",
+              "merchandise": "sprites/backroom/metal_storage_rack/ivory_south_merchandise.png",
+              "stocked": "sprites/backroom/metal_storage_rack/ivory_south_stocked.png"
+            }
+          },
+          "west": {
+            "canvas_px": [
+              16,
+              46
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              46
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/ivory_west_empty.png",
+              "merchandise": "sprites/backroom/metal_storage_rack/ivory_west_merchandise.png",
+              "stocked": "sprites/backroom/metal_storage_rack/ivory_west_stocked.png"
+            }
+          },
+          "north": {
+            "canvas_px": [
+              32,
+              40
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              24
+            ],
+            "base_anchor_px": [
+              16,
+              40
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 24,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/ivory_north_empty.png"
+            }
+          },
+          "east": {
+            "canvas_px": [
+              16,
+              46
+            ],
+            "footprint_tiles": [
+              1,
+              2
+            ],
+            "allocation_tiles": [
+              1,
+              2
+            ],
+            "placement_top_left_px": [
+              0,
+              14
+            ],
+            "base_anchor_px": [
+              8,
+              46
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 14,
+            "states": {
+              "empty": "sprites/backroom/metal_storage_rack/ivory_east_empty.png",
+              "merchandise": "sprites/backroom/metal_storage_rack/ivory_east_merchandise.png",
+              "stocked": "sprites/backroom/metal_storage_rack/ivory_east_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wooden_pallet",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "light": {
+          "south": {
+            "canvas_px": [
+              32,
+              16
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              16,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/backroom/wooden_pallet/light_south_default.png"
+            }
+          }
+        },
+        "dark": {
+          "south": {
+            "canvas_px": [
+              32,
+              16
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              16,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/backroom/wooden_pallet/dark_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "plastic_delivery_crate",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/backroom/plastic_delivery_crate/seafoam_south_default.png"
+            }
+          }
+        },
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/backroom/plastic_delivery_crate/red_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hand_trolley",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "seafoam": {
+          "south": {
+            "canvas_px": [
+              16,
+              28
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              12
+            ],
+            "base_anchor_px": [
+              8,
+              28
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 12,
+            "states": {
+              "default": "sprites/backroom/hand_trolley/seafoam_south_default.png"
+            }
+          }
+        },
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              28
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              12
+            ],
+            "base_anchor_px": [
+              8,
+              28
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 12,
+            "states": {
+              "default": "sprites/backroom/hand_trolley/red_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "industrial_fridge",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "closed": {
+          "south": {
+            "canvas_px": [
+              32,
+              43
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              27
+            ],
+            "base_anchor_px": [
+              16,
+              43
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 27,
+            "states": {
+              "default": "sprites/backroom/industrial_fridge/closed_south_default.png"
+            }
+          }
+        },
+        "open": {
+          "south": {
+            "canvas_px": [
+              32,
+              43
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              27
+            ],
+            "base_anchor_px": [
+              16,
+              43
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 27,
+            "states": {
+              "empty": "sprites/backroom/industrial_fridge/open_south_empty.png",
+              "merchandise": "sprites/backroom/industrial_fridge/open_south_merchandise.png",
+              "stocked": "sprites/backroom/industrial_fridge/open_south_stocked.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "employee_lockers",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "steel": {
+          "south": {
+            "canvas_px": [
+              32,
+              40
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              24
+            ],
+            "base_anchor_px": [
+              16,
+              40
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 24,
+            "states": {
+              "default": "sprites/backroom/employee_lockers/steel_south_default.png"
+            }
+          }
+        },
+        "green": {
+          "south": {
+            "canvas_px": [
+              32,
+              40
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              24
+            ],
+            "base_anchor_px": [
+              16,
+              40
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 24,
+            "states": {
+              "default": "sprites/backroom/employee_lockers/green_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "folding_step_ladder",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "open": {
+          "south": {
+            "canvas_px": [
+              16,
+              27
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              8,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/backroom/folding_step_ladder/open_south_default.png"
+            }
+          }
+        },
+        "folded": {
+          "south": {
+            "canvas_px": [
+              16,
+              27
+            ],
+            "footprint_tiles": [
+              1,
+              1
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              8,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/backroom/folding_step_ladder/folded_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "manager_desk",
+      "group": "Backroom",
+      "mount": "floor",
+      "variants": {
+        "bare": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/backroom/manager_desk/bare_south_default.png"
+            }
+          }
+        },
+        "working": {
+          "south": {
+            "canvas_px": [
+              32,
+              27
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              11
+            ],
+            "base_anchor_px": [
+              16,
+              27
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 11,
+            "states": {
+              "default": "sprites/backroom/manager_desk/working_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stockroom_door",
+      "group": "Backroom",
+      "mount": "wall",
+      "variants": {
+        "closed": {
+          "south": {
+            "canvas_px": [
+              16,
+              37
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              37
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/backroom/stockroom_door/closed_south_default.png"
+            }
+          }
+        },
+        "open": {
+          "south": {
+            "canvas_px": [
+              16,
+              37
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              37
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/backroom/stockroom_door/open_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hanging_aisle_sign",
+      "group": "Decor",
+      "mount": "hanging",
+      "variants": {
+        "produce": {
+          "south": {
+            "canvas_px": [
+              32,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              16,
+              16
+            ],
+            "attachment_anchor_px": [
+              16,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/hanging_aisle_sign/produce_south_default.png"
+            }
+          }
+        },
+        "fish": {
+          "south": {
+            "canvas_px": [
+              32,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              16,
+              16
+            ],
+            "attachment_anchor_px": [
+              16,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/hanging_aisle_sign/fish_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "promotional_sign",
+      "group": "Decor",
+      "mount": "wall",
+      "variants": {
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              18
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              18
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/promotional_sign/red_south_default.png"
+            }
+          }
+        },
+        "green": {
+          "south": {
+            "canvas_px": [
+              16,
+              18
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              18
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/promotional_sign/green_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price_card",
+      "group": "Decor",
+      "mount": "counter",
+      "variants": {
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              13
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              13
+            ],
+            "attachment_anchor_px": [
+              8,
+              13
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/price_card/red_south_default.png"
+            }
+          }
+        },
+        "green": {
+          "south": {
+            "canvas_px": [
+              16,
+              13
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              13
+            ],
+            "attachment_anchor_px": [
+              8,
+              13
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/price_card/green_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sale_banner",
+      "group": "Decor",
+      "mount": "hanging",
+      "variants": {
+        "sale": {
+          "south": {
+            "canvas_px": [
+              16,
+              26
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              26
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/sale_banner/sale_south_default.png"
+            }
+          }
+        },
+        "rice": {
+          "south": {
+            "canvas_px": [
+              16,
+              26
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              26
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/sale_banner/rice_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "opening_hours",
+      "group": "Decor",
+      "mount": "wall",
+      "variants": {
+        "red": {
+          "south": {
+            "canvas_px": [
+              16,
+              20
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              20
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/opening_hours/red_south_default.png"
+            }
+          }
+        },
+        "green": {
+          "south": {
+            "canvas_px": [
+              16,
+              20
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              20
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/opening_hours/green_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "open_closed_sign",
+      "group": "Decor",
+      "mount": "wall",
+      "variants": {
+        "open": {
+          "south": {
+            "canvas_px": [
+              32,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              16,
+              15
+            ],
+            "attachment_anchor_px": [
+              16,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/open_closed_sign/open_south_default.png"
+            }
+          }
+        },
+        "closed": {
+          "south": {
+            "canvas_px": [
+              32,
+              15
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              16,
+              15
+            ],
+            "attachment_anchor_px": [
+              16,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/open_closed_sign/closed_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "floor_mat",
+      "group": "Decor",
+      "mount": "floor",
+      "variants": {
+        "green": {
+          "south": {
+            "canvas_px": [
+              32,
+              16
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              16,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/decor/floor_mat/green_south_default.png"
+            }
+          }
+        },
+        "blue": {
+          "south": {
+            "canvas_px": [
+              32,
+              16
+            ],
+            "footprint_tiles": [
+              2,
+              1
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": [
+              0,
+              0
+            ],
+            "base_anchor_px": [
+              16,
+              16
+            ],
+            "attachment_anchor_px": null,
+            "north_overhang_px": 0,
+            "states": {
+              "default": "sprites/decor/floor_mat/blue_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wall_clock",
+      "group": "Decor",
+      "mount": "wall",
+      "variants": {
+        "wood": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/wall_clock/wood_south_default.png"
+            }
+          }
+        },
+        "steel": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/wall_clock/steel_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fluorescent_fixture",
+      "group": "Decor",
+      "mount": "hanging",
+      "variants": {
+        "lit": {
+          "south": {
+            "canvas_px": [
+              32,
+              8
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              16,
+              8
+            ],
+            "attachment_anchor_px": [
+              16,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/fluorescent_fixture/lit_south_default.png"
+            }
+          }
+        },
+        "unlit": {
+          "south": {
+            "canvas_px": [
+              32,
+              8
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              2,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              16,
+              8
+            ],
+            "attachment_anchor_px": [
+              16,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/fluorescent_fixture/unlit_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "security_mirror",
+      "group": "Decor",
+      "mount": "wall",
+      "variants": {
+        "wood": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/security_mirror/wood_south_default.png"
+            }
+          }
+        },
+        "steel": {
+          "south": {
+            "canvas_px": [
+              16,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              1,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              8,
+              16
+            ],
+            "attachment_anchor_px": [
+              8,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/security_mirror/steel_south_default.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "exterior_shop_sign",
+      "group": "Decor",
+      "mount": "wall",
+      "variants": {
+        "green": {
+          "south": {
+            "canvas_px": [
+              48,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              3,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              24,
+              16
+            ],
+            "attachment_anchor_px": [
+              24,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/exterior_shop_sign/green_south_default.png"
+            }
+          }
+        },
+        "red": {
+          "south": {
+            "canvas_px": [
+              48,
+              16
+            ],
+            "footprint_tiles": [
+              0,
+              0
+            ],
+            "allocation_tiles": [
+              3,
+              1
+            ],
+            "placement_top_left_px": null,
+            "base_anchor_px": [
+              24,
+              16
+            ],
+            "attachment_anchor_px": [
+              24,
+              0
+            ],
+            "north_overhang_px": null,
+            "states": {
+              "default": "sprites/decor/exterior_shop_sign/red_south_default.png"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

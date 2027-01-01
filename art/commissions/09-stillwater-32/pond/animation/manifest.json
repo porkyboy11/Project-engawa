@@ -1,0 +1,17 @@
+{
+  "texture": "swim.png",
+  "frame_px": [
+    384,
+    256
+  ],
+  "hframes": 10,
+  "vframes": 12,
+  "order": "row-major",
+  "fps": 10,
+  "frames": 120,
+  "loop": true,
+  "footprint_tiles": [
+    12,
+    8
+  ]
+}

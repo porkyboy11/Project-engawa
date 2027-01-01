@@ -1,0 +1,2341 @@
+{
+  "source_tile_px": 16,
+  "world_tile_px": 32,
+  "import_scale": 2,
+  "coordinate_space": "Image pixel edges, origin top left. Footprint is width by depth in placement cells.",
+  "orientation": "Cardinal direction of customer-facing fixture front. For checkout use the open north bay as staff side when south-facing. For bags and boxes, orientation is the handle or label.",
+  "assets": [
+    {
+      "id": "aisle_start",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            16,
+            36
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_start/south_empty.png",
+            "merchandise": "sprites/aisle_start/south_merchandise.png",
+            "stocked": "sprites/aisle_start/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            8,
+            44
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_start/west_empty.png",
+            "merchandise": "sprites/aisle_start/west_merchandise.png",
+            "stocked": "sprites/aisle_start/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            16,
+            36
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_start/north_empty.png",
+            "merchandise": "sprites/aisle_start/north_merchandise.png",
+            "stocked": "sprites/aisle_start/north_stocked.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            8,
+            44
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_start/east_empty.png",
+            "merchandise": "sprites/aisle_start/east_merchandise.png",
+            "stocked": "sprites/aisle_start/east_stocked.png"
+          }
+        }
+      },
+      "assembly": "Place start, one or more middle modules, then end along the aisle axis. Endcap is independent and faces out."
+    },
+    {
+      "id": "aisle_middle",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            16,
+            36
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_middle/south_empty.png",
+            "merchandise": "sprites/aisle_middle/south_merchandise.png",
+            "stocked": "sprites/aisle_middle/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            8,
+            44
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_middle/west_empty.png",
+            "merchandise": "sprites/aisle_middle/west_merchandise.png",
+            "stocked": "sprites/aisle_middle/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            16,
+            36
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_middle/north_empty.png",
+            "merchandise": "sprites/aisle_middle/north_merchandise.png",
+            "stocked": "sprites/aisle_middle/north_stocked.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            8,
+            44
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_middle/east_empty.png",
+            "merchandise": "sprites/aisle_middle/east_merchandise.png",
+            "stocked": "sprites/aisle_middle/east_stocked.png"
+          }
+        }
+      },
+      "assembly": "Place start, one or more middle modules, then end along the aisle axis. Endcap is independent and faces out."
+    },
+    {
+      "id": "aisle_end",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            16,
+            36
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_end/south_empty.png",
+            "merchandise": "sprites/aisle_end/south_merchandise.png",
+            "stocked": "sprites/aisle_end/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            8,
+            44
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_end/west_empty.png",
+            "merchandise": "sprites/aisle_end/west_merchandise.png",
+            "stocked": "sprites/aisle_end/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            36
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            16,
+            36
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_end/north_empty.png",
+            "merchandise": "sprites/aisle_end/north_merchandise.png",
+            "stocked": "sprites/aisle_end/north_stocked.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            8,
+            44
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_end/east_empty.png",
+            "merchandise": "sprites/aisle_end/east_merchandise.png",
+            "stocked": "sprites/aisle_end/east_stocked.png"
+          }
+        }
+      },
+      "assembly": "Place start, one or more middle modules, then end along the aisle axis. Endcap is independent and faces out."
+    },
+    {
+      "id": "aisle_endcap",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            34
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "front_edge_center_px": [
+            8,
+            34
+          ],
+          "overhang_px": {
+            "north": 18,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_endcap/south_empty.png",
+            "merchandise": "sprites/aisle_endcap/south_merchandise.png",
+            "stocked": "sprites/aisle_endcap/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            34
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "front_edge_center_px": [
+            8,
+            34
+          ],
+          "overhang_px": {
+            "north": 18,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_endcap/west_empty.png",
+            "merchandise": "sprites/aisle_endcap/west_merchandise.png",
+            "stocked": "sprites/aisle_endcap/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            34
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "front_edge_center_px": [
+            8,
+            34
+          ],
+          "overhang_px": {
+            "north": 18,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_endcap/north_empty.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            34
+          ],
+          "placement_top_left_px": [
+            0,
+            18
+          ],
+          "front_edge_center_px": [
+            8,
+            34
+          ],
+          "overhang_px": {
+            "north": 18,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/aisle_endcap/east_empty.png",
+            "merchandise": "sprites/aisle_endcap/east_merchandise.png",
+            "stocked": "sprites/aisle_endcap/east_stocked.png"
+          }
+        }
+      },
+      "assembly": "Place start, one or more middle modules, then end along the aisle axis. Endcap is independent and faces out."
+    },
+    {
+      "id": "wall_shelf",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            28
+          ],
+          "front_edge_center_px": [
+            16,
+            44
+          ],
+          "overhang_px": {
+            "north": 28,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/wall_shelf/south_empty.png",
+            "merchandise": "sprites/wall_shelf/south_merchandise.png",
+            "stocked": "sprites/wall_shelf/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            52
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            8,
+            52
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/wall_shelf/west_empty.png",
+            "merchandise": "sprites/wall_shelf/west_merchandise.png",
+            "stocked": "sprites/wall_shelf/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            28
+          ],
+          "front_edge_center_px": [
+            16,
+            44
+          ],
+          "overhang_px": {
+            "north": 28,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/wall_shelf/north_empty.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            52
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            8,
+            52
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/wall_shelf/east_empty.png",
+            "merchandise": "sprites/wall_shelf/east_merchandise.png",
+            "stocked": "sprites/wall_shelf/east_stocked.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "upright_chiller",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            28
+          ],
+          "front_edge_center_px": [
+            16,
+            44
+          ],
+          "overhang_px": {
+            "north": 28,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/upright_chiller/south_empty.png",
+            "merchandise": "sprites/upright_chiller/south_merchandise.png",
+            "stocked": "sprites/upright_chiller/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            52
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            8,
+            52
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/upright_chiller/west_empty.png",
+            "merchandise": "sprites/upright_chiller/west_merchandise.png",
+            "stocked": "sprites/upright_chiller/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            28
+          ],
+          "front_edge_center_px": [
+            16,
+            44
+          ],
+          "overhang_px": {
+            "north": 28,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/upright_chiller/north_empty.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            52
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            8,
+            52
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/upright_chiller/east_empty.png",
+            "merchandise": "sprites/upright_chiller/east_merchandise.png",
+            "stocked": "sprites/upright_chiller/east_stocked.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "island_freezer",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            30
+          ],
+          "placement_top_left_px": [
+            0,
+            14
+          ],
+          "front_edge_center_px": [
+            16,
+            30
+          ],
+          "overhang_px": {
+            "north": 14,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/island_freezer/south_empty.png",
+            "merchandise": "sprites/island_freezer/south_merchandise.png",
+            "stocked": "sprites/island_freezer/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/island_freezer/west_empty.png",
+            "merchandise": "sprites/island_freezer/west_merchandise.png",
+            "stocked": "sprites/island_freezer/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            30
+          ],
+          "placement_top_left_px": [
+            0,
+            14
+          ],
+          "front_edge_center_px": [
+            16,
+            30
+          ],
+          "overhang_px": {
+            "north": 14,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/island_freezer/north_empty.png",
+            "merchandise": "sprites/island_freezer/north_merchandise.png",
+            "stocked": "sprites/island_freezer/north_stocked.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/island_freezer/east_empty.png",
+            "merchandise": "sprites/island_freezer/east_merchandise.png",
+            "stocked": "sprites/island_freezer/east_stocked.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "produce_display",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            29
+          ],
+          "placement_top_left_px": [
+            0,
+            13
+          ],
+          "front_edge_center_px": [
+            16,
+            29
+          ],
+          "overhang_px": {
+            "north": 13,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/produce_display/south_empty.png",
+            "merchandise": "sprites/produce_display/south_merchandise.png",
+            "stocked": "sprites/produce_display/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/produce_display/west_empty.png",
+            "merchandise": "sprites/produce_display/west_merchandise.png",
+            "stocked": "sprites/produce_display/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            29
+          ],
+          "placement_top_left_px": [
+            0,
+            13
+          ],
+          "front_edge_center_px": [
+            16,
+            29
+          ],
+          "overhang_px": {
+            "north": 13,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/produce_display/north_empty.png",
+            "merchandise": "sprites/produce_display/north_merchandise.png",
+            "stocked": "sprites/produce_display/north_stocked.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/produce_display/east_empty.png",
+            "merchandise": "sprites/produce_display/east_merchandise.png",
+            "stocked": "sprites/produce_display/east_stocked.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "checkout_lane",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            31
+          ],
+          "placement_top_left_px": [
+            0,
+            15
+          ],
+          "front_edge_center_px": [
+            16,
+            31
+          ],
+          "overhang_px": {
+            "north": 15,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/checkout_lane/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/checkout_lane/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            31
+          ],
+          "placement_top_left_px": [
+            0,
+            15
+          ],
+          "front_edge_center_px": [
+            16,
+            31
+          ],
+          "overhang_px": {
+            "north": 15,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/checkout_lane/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/checkout_lane/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "cash_register",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/cash_register/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/cash_register/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/cash_register/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/cash_register/east_default.png"
+          }
+        }
+      },
+      "mounting": "Countertop prop. Suggested 1\u00d71 surface allocation and zero additional floor collision when mounted. Use front_edge_center_px as the mounting point."
+    },
+    {
+      "id": "shopping_basket",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/shopping_basket/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/shopping_basket/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/shopping_basket/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/shopping_basket/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "basket_stack",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/basket_stack/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/basket_stack/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/basket_stack/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            18
+          ],
+          "placement_top_left_px": [
+            0,
+            2
+          ],
+          "front_edge_center_px": [
+            8,
+            18
+          ],
+          "overhang_px": {
+            "north": 2,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/basket_stack/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "stockroom_rack",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            28
+          ],
+          "front_edge_center_px": [
+            16,
+            44
+          ],
+          "overhang_px": {
+            "north": 28,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/stockroom_rack/south_empty.png",
+            "merchandise": "sprites/stockroom_rack/south_merchandise.png",
+            "stocked": "sprites/stockroom_rack/south_stocked.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            52
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            8,
+            52
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/stockroom_rack/west_empty.png",
+            "merchandise": "sprites/stockroom_rack/west_merchandise.png",
+            "stocked": "sprites/stockroom_rack/west_stocked.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            44
+          ],
+          "placement_top_left_px": [
+            0,
+            28
+          ],
+          "front_edge_center_px": [
+            16,
+            44
+          ],
+          "overhang_px": {
+            "north": 28,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/stockroom_rack/north_empty.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            52
+          ],
+          "placement_top_left_px": [
+            0,
+            20
+          ],
+          "front_edge_center_px": [
+            8,
+            52
+          ],
+          "overhang_px": {
+            "north": 20,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "empty": "sprites/stockroom_rack/east_empty.png",
+            "merchandise": "sprites/stockroom_rack/east_merchandise.png",
+            "stocked": "sprites/stockroom_rack/east_stocked.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery_box",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_box/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_box/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_box/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            16
+          ],
+          "placement_top_left_px": [
+            0,
+            0
+          ],
+          "front_edge_center_px": [
+            8,
+            16
+          ],
+          "overhang_px": {
+            "north": 0,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_box/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery_stack",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_stack/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_stack/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_stack/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/delivery_stack/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "counter_module",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            28
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            16,
+            28
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_module/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_module/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            28
+          ],
+          "placement_top_left_px": [
+            0,
+            12
+          ],
+          "front_edge_center_px": [
+            16,
+            28
+          ],
+          "overhang_px": {
+            "north": 12,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_module/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_module/east_default.png"
+          }
+        }
+      },
+      "assembly": "Align adjacent footprint edges. Orient the corner cutout toward the staff side of the return."
+    },
+    {
+      "id": "counter_corner",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_corner/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_corner/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_corner/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_corner/east_default.png"
+          }
+        }
+      },
+      "assembly": "Align adjacent footprint edges. Orient the corner cutout toward the staff side of the return."
+    },
+    {
+      "id": "low_service_counter",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            16,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/low_service_counter/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/low_service_counter/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            2,
+            1
+          ],
+          "image_pixels": [
+            32,
+            24
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            16,
+            24
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/low_service_counter/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            2
+          ],
+          "image_pixels": [
+            16,
+            40
+          ],
+          "placement_top_left_px": [
+            0,
+            8
+          ],
+          "front_edge_center_px": [
+            8,
+            40
+          ],
+          "overhang_px": {
+            "north": 8,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/low_service_counter/east_default.png"
+          }
+        }
+      },
+      "assembly": "Align adjacent footprint edges. Orient the corner cutout toward the staff side of the return."
+    },
+    {
+      "id": "counter_stool",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            19
+          ],
+          "placement_top_left_px": [
+            0,
+            3
+          ],
+          "front_edge_center_px": [
+            8,
+            19
+          ],
+          "overhang_px": {
+            "north": 3,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_stool/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            19
+          ],
+          "placement_top_left_px": [
+            0,
+            3
+          ],
+          "front_edge_center_px": [
+            8,
+            19
+          ],
+          "overhang_px": {
+            "north": 3,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_stool/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            19
+          ],
+          "placement_top_left_px": [
+            0,
+            3
+          ],
+          "front_edge_center_px": [
+            8,
+            19
+          ],
+          "overhang_px": {
+            "north": 3,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_stool/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            19
+          ],
+          "placement_top_left_px": [
+            0,
+            3
+          ],
+          "front_edge_center_px": [
+            8,
+            19
+          ],
+          "overhang_px": {
+            "north": 3,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/counter_stool/east_default.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "dining_chair",
+      "orientations": {
+        "south": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            26
+          ],
+          "placement_top_left_px": [
+            0,
+            10
+          ],
+          "front_edge_center_px": [
+            8,
+            26
+          ],
+          "overhang_px": {
+            "north": 10,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/dining_chair/south_default.png"
+          }
+        },
+        "west": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            26
+          ],
+          "placement_top_left_px": [
+            0,
+            10
+          ],
+          "front_edge_center_px": [
+            8,
+            26
+          ],
+          "overhang_px": {
+            "north": 10,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/dining_chair/west_default.png"
+          }
+        },
+        "north": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            26
+          ],
+          "placement_top_left_px": [
+            0,
+            10
+          ],
+          "front_edge_center_px": [
+            8,
+            26
+          ],
+          "overhang_px": {
+            "north": 10,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/dining_chair/north_default.png"
+          }
+        },
+        "east": {
+          "footprint_tiles": [
+            1,
+            1
+          ],
+          "image_pixels": [
+            16,
+            26
+          ],
+          "placement_top_left_px": [
+            0,
+            10
+          ],
+          "front_edge_center_px": [
+            8,
+            26
+          ],
+          "overhang_px": {
+            "north": 10,
+            "south": 0,
+            "west": 0,
+            "east": 0
+          },
+          "states": {
+            "default": "sprites/dining_chair/east_default.png"
+          }
+        }
+      }
+    }
+  ]
+}
