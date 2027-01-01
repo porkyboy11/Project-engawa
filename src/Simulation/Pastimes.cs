@@ -6,43 +6,36 @@ public sealed record LeisureProfile(int Sea, int Garden, int Novelty, int Readin
 
 public sealed partial class Resident
 {
-    private static readonly LeisureProfile TideReader = new(90, 45, 65, 85, 45);
-    private static readonly LeisureProfile ShellCollector = new(70, 65, 50, 0, 28);
-    public LeisureProfile Preferences => IsChild ? ShellCollector : TideReader;
+    public LeisureProfile Preferences => Profile.Leisure;
     private readonly GridPosition shore, garden;
-    private readonly GridPosition? bedSpot;
+    private readonly GridPosition? bedSpot, sleepingSpot;
     private long pastimeUntil = 60 * Minute, bedRetry, nextBook = 60 * Minute, lastChat = -60 * Minute;
     private int readingTicks;
     private long lastShore, lastGarden = -120 * Minute;
     private string place = "beach";
     internal Resident? Peer { get; set; }
-    public bool IsChild { get; }
-    public string Name => IsChild ? "Mio" : "Aki";
+    public bool IsChild => Profile.IsChild;
+    public string Name => Profile.Name;
     public bool Sleeping { get; private set; }
     public int Naps { get; private set; }
     public int Conversations { get; private set; }
     public int Page => readingTicks / (3 * Minute) + 1;
     public bool Reading => task == Task.Rest && now < pastimeUntil && Goal == "Read the tide almanac" && world.Link?.Follower != Actor.Id;
     public bool Available => task == Task.Rest && !Sleeping && route.Count == 0;
-    public string Interest => IsChild ? "Shells & wildflowers" : "Reading by the sea";
-    public GridPosition? SleepingPlace => Sleeping ? table.House.World(table.House.Room.Objects.OfType<InteractiveObjectDefinition>()
-        .First(f => f.Id == (IsChild ? "futon" : "bed")).Position) : null;
+    public string Interest => Profile.Interest;
+    public GridPosition? SleepingPlace => Sleeping ? sleepingSpot : null;
     private bool HasBook => world.InHand(Actor, Hand.Left)?.Definition.Id == "book";
-    private bool MayUse(PhysicalItem item) => item.Owner is null or "neighbour" or "mio";
+    private bool MayUse(PhysicalItem item) => item.Owner is null || owners.Contains(item.Owner);
 
-    private static GridPosition NearbyShore(CoastalMap map)
+    private static GridPosition NearbyShore(CoastalMap map, int slot = 0)
     {
-        foreach (var dx in new[] { 1, -1 })
-        {
-            var p = new GridPosition(map.Beach.X + dx, map.Beach.Y);
-            if (map.CanEnter(p)) return p;
-        }
-        foreach (var dy in new[] { -1, 1 })
-        {
-            var p = new GridPosition(map.Beach.X, map.Beach.Y + dy);
-            if (map.CanEnter(p)) return p;
-        }
-        throw new InvalidDataException("Leave space next to Aki's shore for Mio.");
+        var candidates = new List<GridPosition>();
+        foreach (var dx in new[] { 1, -1 }) candidates.Add(new(map.Beach.X + dx, map.Beach.Y));
+        foreach (var dy in new[] { -1, 1 }) candidates.Add(new(map.Beach.X, map.Beach.Y + dy));
+        var available = candidates.Where(map.CanEnter).ToArray();
+        if (slot < available.Length) return available[slot];
+        if (slot > 0) return map.Beach;
+        throw new InvalidDataException("Leave space next to the shore for another resident.");
     }
 
     private void Go(GridPosition target, Task arrival, string where, string goal, string why)

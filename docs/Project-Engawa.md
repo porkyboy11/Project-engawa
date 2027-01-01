@@ -1,6 +1,6 @@
 # Project Engawa · Master design and technical document
 
-**31 December 2026 · Milestone 4.0: living household complete at prototype scale.** Two residents and one player inhabit a small stretch of coast. Milestone 5, the town, is planned, not implemented.
+**1 January 2027 · Milestone 5 underway: first multi-household slice playable.** Four residents in two households and one player inhabit a small stretch of coast. The twenty-resident town, work and economy remain planned.
 
 This is the reference for **what we are making, why it works this way, what exists and what still needs proving**. For controls and a playable walkthrough see the [README](../README.md). For file locations, build commands and handoffs see the [repository map](repository-map.md).
 
@@ -63,7 +63,7 @@ The future last loaf of bread is the same design problem at town scale. Someone 
 | 3.6 · Sound | Complete | Optional music, ambience, spatial steps, doors, action cues and mixer | Recordings local; no acoustic simulation through walls |
 | 3.7 · Recreation | Complete | Two leisure profiles, recent-visit preferences, a real almanac, reading progress and shore activities | No general hobby or collecting system |
 | 4.0 · Household | Complete | Aki and Mio share finite supplies, sleep, talk, walk together and resume from a save | One named family, one hand link, one specific loan and one save slot |
-| 5 · Town | Planned | Multiple households, twenty residents, destinations, seeded details and occupations | No town-wide population system yet |
+| 5 · Town | In progress | A second independent household, four residents, a third furnished cottage, shared clock and roster saves | Twenty residents, town destinations, occupations, seeding and crowd handling remain |
 | 6 · Working life | Planned | Shifts, breaks, wages, yen, stock, checkout and replenishment | No live economy yet |
 | 7 · Social lives | Planned | Directed relationships, memories, obligations, meaningful interactions and journal | Today's short exchanges are not a relationship model |
 | 8 · Evaluation | Planned | Multi-day, multi-seed and human playtests; decide what to retain | Begin testing comprehension now |
@@ -76,6 +76,8 @@ At **08:00** the player starts outside the blue cottage. The kitchen has a blue 
 
 The red cottage belongs to Aki and his daughter Mio. Aki starts close to thirsty and hungry. On an undisturbed morning he goes home for water and breakfast, then returns to the shore. From about **08:42** the household can attempt a walk home together if both are available and in place. This is a scheduled opportunity with physical conditions, not an emergent appointment or a guaranteed cutscene.
 
+Farther east, **Hana and her grandmother Sachi** share the farmhouse-fronted third cottage. They have their own table, cupboard, cups, finite pantry, bed and futon. Hana favours the garden; Sachi favours the shore. They make independent choices, remember only their own inspections and can be observed, greeted or invited for a walk. They do not yet have a family walk, occupation, directed relationship or authored household conversations. The cottage's grass extension is deliberately sparse, not a completed town street.
+
 The present loop is **look after yourself → notice someone's routine → choose whether to join in → see the consequence**. Walk, use the kitchen, wear the hat, read the book, watch the tide, sleep at home, greet a neighbour or offer a hand. The longer loop of earning, shopping, maintaining friendships and building a life is still ahead.
 
 ### People and needs
@@ -84,11 +86,11 @@ The present loop is **look after yourself → notice someone's routine → choos
 | --- | --- | --- |
 | Hunger | Take and eat a particular food item. Eating consumes it. | The family pantry is finite. No shopping or restocking. |
 | Thirst | Find a vessel, fill it at a reachable sink, drink and try to put it away. | Only water; taps are unlimited. Absence of a cup matters. |
-| Fatigue | Aki uses his bed, Mio her futon; the player can sleep at a home bed or futon marker. | Residents navigate to the bedside; the sprite is drawn on the bedding. No general bed assignment or contested-bed system. |
-| Boredom | Aki reads or rests by the sea; Mio looks for shells or counts flowers. The player can read or watch the tide. | Visits, preferences and distance affect choices. Scenery activities do not create loot. |
+| Fatigue | Aki and Hana use beds; Mio and Sachi use futons; the player can sleep at a home bed or futon marker. | Residents navigate to their assigned bedside; the sprite is drawn on the bedding. No contested-bed system. |
+| Boredom | Aki reads or rests by the sea; Mio looks for shells or counts flowers; Hana and Sachi prefer different garden/shore visits. The player can read or watch the tide. | Visits, preferences and distance affect choices. Scenery activities do not create loot. |
 | Loneliness | Nearby family members can chat. The player can greet them. A familiar meeting place can attract a lonely resident. | No remote lookup of a companion's whereabouts, gossip network or relationship graph. |
 
-All three have the same five needs. The player makes their own choices; there is no autonomous player routine. At present, reaching 100 on a need does not implement injury, starvation or death. A long run with meals is evidence about routines, not proof of survival balance.
+All five people have the same five needs. The player makes their own choices; there is no autonomous player routine. At present, reaching 100 on a need does not implement injury, starvation or death. A long run with meals is evidence about routines, not proof of survival balance.
 
 Aki can fetch the almanac from a remembered place, carry it to a reading spot, advance his page and attempt to return it. Mio has different leisure weights and visit lengths. The player has separate reading progress. The system tracks personal progress, not a magic bookmark shared between readers.
 
@@ -99,7 +101,7 @@ Aki can fetch the almanac from a remembered place, carry it to a reading spot, a
 | WASD · E | Walk freely; interact with a nearby fixture or request short doorway alignment. Movement cancels the assist. |
 | Q / R · mouse | Left/right hand menu; click a fixture or nearby person. Disabled item choices explain why. |
 | Space · 1 / 2 / 3 / 4 | Manual pause; 1× / 2× / 4× / 8×. The player still walks at a comfortable real-time speed. |
-| O · Home | Toggle observation; return to the player. Select or follow Aki/Mio; WASD or middle drag pans, wheel zooms. |
+| O · Home | Toggle observation; return to the player. Select or follow any of the four residents; WASD or middle drag pans, wheel zooms. |
 | Esc | Close the current interaction or open key settings. Remapping supports conflict checks, cancel and reset. |
 | On-screen controls | Talk, hold hands, let go, borrow, read, rest and watch the tide when applicable. Save, Load, weather preview and optional Sound. |
 
@@ -109,7 +111,7 @@ Observation stops player locomotion and physical interaction, not the clock. Ret
 
 **Hydrangeas at Dusk** is the visual direction: three-quarter top-down pixel art, legible faces and building fronts, restrained planting, clear paths, warm window light and a cooler coast. Group detail where someone might tend a garden. Leave enough lawn and sand for a moving figure to be readable. If a character vanishes behind vegetation, improve the cutaway before adding another layer of leaves.
 
-The playable town uses two cottage facades, a furnished cutaway, dual-grid terrain, cedar fences and an independent 18-brush ornament layer. The [locale catalog](images/locale-tilesets.png) adds 145 decorative brushes and 32 surface materials with four variants each. Five cottage textures fit the playable shell. The [hillside lane](images/hillside-lane.png), [grove](images/flowering-grove.png) and [showcase](images/locale-showcase.png) are authoring examples, **not additional playable districts**. A painted supermarket has no interior, cashier or stock until those are separately authored and simulated.
+The playable town uses three cottage facades, furnished cutaways, dual-grid terrain, cedar fences and an independent 18-brush ornament layer. The third cottage reuses the original farmhouse texture; Hana and Sachi have distinct original placeholder sprites recoloured from our Aki figure by `art/source/household_newcomers.py`. Their feet cast shadows, but do not yet push foliage (the breeze shader has only three character uniforms). The [locale catalog](images/locale-tilesets.png) adds 145 decorative brushes and 32 surface materials with four variants each. Five cottage textures fit the playable shell. The [hillside lane](images/hillside-lane.png), [grove](images/flowering-grove.png) and [showcase](images/locale-showcase.png) are authoring examples, **not additional playable districts**. A painted supermarket has no interior, cashier or stock until those are separately authored and simulated.
 
 Auto weather uses morning mist, a 14:00–15:00 shower and drying road puddles until 17:00. Clear, Rain and Mist are preview overrides. Time of day drives light; pause-aware real seconds drive wind and water so 8× does not turn the garden into a storm. A shallow reflection is still road. Sea is still impassable.
 
@@ -142,7 +144,7 @@ Godot authoring: world/town.tscn + cottage children
 
 `WithTown` replaces base rooms with the scene's `interiors` and resolves fixtures, including defaults for additional tables and sinks. The base file still needs to parse. F5 reads the scene and **compiled** supplies, so a new path appears immediately after saving but a changed item seed needs compilation. The runner never opens Godot. Export and compile before comparing the two or committing layout changes. Never hand-fix a generated snapshot to silence a test.
 
-**Stable identifiers:** player `traveller`, Aki `neighbour`, Mio `mio`; homes `engawa_cottage_kitchen` and `next_door`. Furniture IDs are local to a room; portable item IDs are world-wide. `neighbour_cup` is one specific mug, not the definition `mug`. `count: 36` is authoring shorthand for 36 separate pantry items in successive slots, not a hand-sized stack. The family relies on `table`, `kitchen_sink`, `bed` and `futon` in `next_door`. Renaming them is a content change, not just relabelling a node.
+**Stable identifiers:** player `traveller`, Aki `neighbour`, Mio `mio`, Hana `hana`, Sachi `sachi`; homes `engawa_cottage_kitchen`, `next_door` and `third_cottage`. Furniture IDs are local to a room; portable item IDs are world-wide. `neighbour_cup` is one specific mug, not the definition `mug`. `count: 36` is authoring shorthand for 36 separate pantry items in successive slots, not a hand-sized stack. Each resident profile assigns its home, bed, leisure and permitted household owners. Both resident homes need `table`, `kitchen_sink`, `bed` and `futon`. Renaming them is a content change, not just relabelling a node.
 
 ### Space and movement
 
@@ -156,7 +158,7 @@ Godot authoring: world/town.tscn + cottage children
 
 The session begins at Day 1, 08:00. At 1× there are 20 ticks per real second and 50 ticks per game minute: **72,000 ticks or 60 real minutes per day**. At 2×, 4× and 8× a day takes 30, 15 and 7½ real minutes. Fractional progress carries between frames. Manual pause, dialogue, settings and developer pause are distinct reasons. Ending one must not cancel another or change speed.
 
-`Household` advances one shared tick at a time: player needs/activity, possible joint walk and trail sample, Aki, Mio, then following or a social opportunity. Running Aki for a whole afternoon before Mio would change who gets a contested cup. The current order is stable but not a fairness policy for twenty people. Player movement uses real frame time while the world is running. Do not infer fully deterministic input replay from deterministic scenario tests.
+`Household` advances one shared tick at a time: player needs/activity, possible Aki/Mio joint walk and trail sample, then residents in the stable order Aki, Mio, Hana, Sachi, then following or the Aki/Mio social opportunity. Running one person for a whole afternoon before the others would change who gets a contested cup. The current order is stable but not a fairness policy for twenty people. Player movement uses real frame time while the world is running. Do not infer fully deterministic input replay from deterministic scenario tests.
 
 ### Physical actions and hands
 
@@ -175,7 +177,7 @@ An item is **held**, **worn** or **placed** in a particular fixture slot. A stor
 
 ### Behaviour and knowledge
 
-`Resident` is a small task machine, not a general-purpose planner. Hunger and thirst become actionable at 60. Aki and Mio currently start considering sleep at fatigue 84 and 76, respectively. Leisure profiles weigh the shore, garden, recent visits and travel distance. Individual timings and thresholds are tunable; finite searches and personal knowledge are not optional.
+`Resident` is a small task machine, not a general-purpose planner. Hunger and thirst become actionable at 60. Adults and Mio currently start considering sleep at fatigue 84 and 76, respectively. Leisure profiles weigh the shore, garden, recent visits and travel distance. Each resident searches only their own table and cupboard; they may use unowned items or items belonging to their household, not the neighbour's pantry. Individual timings and thresholds are tunable; finite searches and personal knowledge are not optional.
 
 1. Choose a need or pastime. Prefer a remembered location, then plausible alternatives.
 2. Walk there. Inspect only a reachable station part. Looking at the surface does not reveal the contents of closed storage.
@@ -187,20 +189,24 @@ There is no continuous field of view, witness attribution, source-aware hearsay,
 
 ### Persistence
 
-`HouseholdSave` stores version 1, the serialized world definition, clock and fraction, speed and manual pause, bodies, needs, surviving items, water, open cupboards, plans, routes, memories, retries, activities, reading progress, link/trail and loan state. Only edible seeds may be absent as consumed. Restore memories against seed identities before applying the physical snapshot so knowledge does not silently become truth.
+`HouseholdSave` now writes version 2 with a validated resident roster, the serialized world definition, clock and fraction, speed and manual pause, bodies, needs, surviving items, water, open cupboards, plans, routes, memories, retries, activities, reading progress, link/trail and loan state. Only edible seeds may be absent as consumed. Restore memories against original seed identities, even after eating, before applying the physical snapshot so knowledge does not silently become truth. Version 1 remains readable only against its exact original two-resident world definition.
 
-The client writes `user://household-v1.json` via a temporary file and retains the prior file as `.bak` on replacement. Load constructs and validates an independent household before replacing the running scene. The **serialized simulation definition must match**, as must walker speed; there is no layout migration or automatic backup recovery. A new launch starts a fresh morning until Load. Key bindings and mixer levels are separate. Camera, weather preview, menus and dialogue pauses are not world history.
+The client writes `user://household-v2.json` via a temporary file and retains the prior v2 file as `.bak` on replacement. **It does not overwrite `household-v1.json`.** Load constructs and validates an independent household before replacing the running scene. The **serialized simulation definition must match**, as must walker speed; there is no layout migration, automatic backup recovery or automatic v1-to-v2 file import. A new launch starts a fresh morning until Load. Key bindings and mixer levels are separate. Camera, weather preview, menus and dialogue pauses are not world history.
 
 ## Verification
 
 **4.0 reference run:** 44 × 28 cells, two rooms, nine furniture objects, four fixtures, 47 portable items. Local verification with Godot available: **166 simulation tests and 10 integration cases** (one project contract and nine engine launches). These counts describe this checkpoint, not an acceptance target. [How to run the checks](repository-map.md#avoid-the-two-stale-data-traps).
 
+**5.0 first-slice run:** 57 × 28 cells, three rooms, thirteen furniture objects, six fixtures and 91 portable items (including finite 36-item pantries in each resident household). **175 simulation tests and 11 integration cases**, zero build warnings/errors. The third home is connected from the original road without removing the other two cottages. Its isolated Godot case exercises observing, selecting, following, greeting both newcomers, save/reload and preserving the v1 save file. The master image above remains a **4.0 screenshot**, not evidence of the new cottage's appearance.
+
 | Three days without player intervention | Meals | Drinks | Sleeps | Conversations | Walks together |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Aki | 9 | 17 | 3 | 20 | 3 |
 | Mio | 8 | 15 | 3 | 20 | 3 |
+| Hana | 9 | 17 | 3 | 0 | — |
+| Sachi | 9 | 17 | 3 | 0 | — |
 
-Those are the **same three walks**, not six. Aki reached page 134. The pantry is stocked for a demonstration, not an infinite economy. The runner also tests Aki alone for six hours:
+Those are the **same three Aki/Mio walks**, not six; Hana and Sachi have no automatic pair activity yet. Aki reached page 134. Each pantry is finite and stocked for a demonstration, not an infinite economy. The runner also tests Aki alone for six hours:
 
 | Aki's kitchen | Drinks | Meals | Surprises | Checks |
 | --- | ---: | ---: | ---: | ---: |
@@ -230,12 +236,12 @@ The milestones below describe outcomes. The suggested order within them is a pro
 
 ### 5 · The town
 
-- [ ] Replace assumptions about one family, two resident IDs, specific home fixtures and one companion pair with household membership, stable person identities, home assignments and individual sleeping places. Include inspectors, saves and presentation in that change.
+- [x] First pass: resident profiles assign identity, home, sleeping place, leisure and household ownership; the shared tick, inspectors, presentation and v2 saves accept the four-person roster. **Still needed:** authored household membership, general pair/social rules, scalable seeding and migration policy. One automatic pair and one Aki-only mug loan remain.
 - [ ] Handcraft a connected town and usable interiors, including homes, supermarket, bar and church, with the beach and graveyard as destinations. Decorative examples are useful source art, not completed locations.
 - [ ] Populate twenty residents plus the player. Author households, family ties and occupations; generate coherent personal details from a seed. Keep authored constraints intact across seeds.
 - [ ] Handle crowded doorways, temporary occupants, blocked destinations and shared resources. Measure long waits, unreachable targets, exhausted supplies and persistently unmet needs.
 
-**Proposed first step:** add one second household before filling the town. Give it its own table, food and beds. Let someone move a mug in the first house, then reload. If anyone in the second household knows about it, uses the first family's bed by accident or loses their plan, solve that before multiplying residents.
+**First step delivered:** a second household has its own table, food and beds. Tests move Aki's mug without teaching Hana or Sachi, save/reload a four-person day, and compare resumed plans. **Proposed next step:** test congestion where two households meet at a doorway, then design authored membership and destinations before multiplying residents.
 
 **Exit check:** on multiple seeds, every person can reach relevant locations. A linked parent and child meet another entering resident at a narrow doorway and everyone eventually passes without overlap or relocation. A multi-day report identifies unresolved waits and needs. Adding a resident does not require a new hardcoded branch in every system.
 

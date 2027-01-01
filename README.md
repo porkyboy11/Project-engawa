@@ -1,8 +1,8 @@
 # Project Engawa
 
-Project Engawa is a life-simulation prototype set in a contemporary Japanese coastal town. You inherit a cottage by the beach. Your neighbours, Aki and his daughter Mio, live their own lives next door. Twenty residents are the longer-term goal.
+Project Engawa is a life-simulation prototype set in a contemporary Japanese coastal town. You inherit a cottage by the beach. Aki and his daughter Mio live next door; Hana and her grandmother Sachi share another cottage farther east. Twenty residents are the longer-term goal.
 
-**Milestone 4.0 · Living household complete at prototype scale.** The next planned milestone is the town. A painted shop is currently scenery, not a trading business.
+**Milestone 5 underway · First multi-household slice playable.** Four residents share one clock but keep separate homes, supplies and memories. The twenty-resident town, employment and economy are not yet implemented. A painted shop is currently scenery, not a trading business.
 
 - **[Master design & technical document](docs/Project-Engawa.md)** — the vision, design decisions, current build, limits and acceptance checks for what comes next.
 - **[Repository map](docs/repository-map.md)** — where to start, which files to edit, what gets generated and how to verify a change.
@@ -21,7 +21,7 @@ pwsh -File tools/run-godot.ps1
 
 The launcher looks for `ENGAWA_GODOT_PATH`, PATH or the default Windows installation. Set `ENGAWA_GODOT_PATH` to the Godot .NET executable for integration tests on a nonstandard installation. Verification exports the saved town and rebuilds both tracked JSON snapshots. The original sprites are included; a fresh checkout is deliberately silent without the optional recordings.
 
-Walk north with **W** through the blue cottage entrance. Walk south past the fence to the beach. The red cottage is east along the road. **O** toggles observation (WASD or middle drag to pan, wheel to zoom); **Home** returns to your character. **Space** pauses; **1–4** change the calendar speed without speeding up walking. **Esc** opens key settings. Bindings save locally.
+Walk north with **W** through the blue cottage entrance. Walk south past the fence to the beach. The red cottage is east along the road; Hana and Sachi's farmhouse-fronted cottage is farther east and north. **O** toggles observation (WASD or middle drag to pan, wheel to zoom); **Home** returns to your character. Cycle through the four residents in the inspector. **Space** pauses; **1–4** change the calendar speed without speeding up walking. **Esc** opens key settings. Bindings save locally.
 
 **WASD** moves freely, including between tile centres. Release to stop, or change direction immediately. Doors are automatic thresholds; tap **E** while standing just above or below a doorway for a short alignment assist. WASD cancels the assist. To experiment with pace, adjust **Movement → Walking Speed** on the sandbox root before running (default 4 tiles per second).
 
@@ -32,7 +32,11 @@ To preview another character, open `scenes/movement_sandbox.tscn`, select the ro
 - Press **O**, **Follow Aki**, then **4** for 8×. On an undisturbed morning, watch around **08:42**: Aki takes Mio home through the gates. Switch to Mio in the inspector to compare their plans and memories. Watch a little longer to see Aki fetch his tide almanac. It is a real object: if you take it, he can't read it.
 - Walk up to either neighbour and click them or use **Talk**. Conversation pauses time. Try **Hold hands** when both of you have a spare hand and the other person is free. **Let go** ends the walk; a tired, hungry or thirsty companion can also leave. To ask about borrowing the coral mug, bring it to Aki, then put it back on his table when you're done.
 - Stand on sand to watch the tide, hold the almanac to read it, or stand at the bedside marker in the blue cottage to sleep. Walking ends the activity. The weather selector previews **Clear**, **Rain** and **Mist**. **Auto** includes morning mist, an afternoon shower and drying road puddles. The weather is cosmetic.
-- **Save** writes one local slot (`user://household-v1.json`, with the previous save kept as `.bak`). **Load** replaces the current session only after validation. A new run starts a fresh morning until you load. Keep the original simulation layout, supplies and walking speed to resume an old save. Mixer and control settings are independent.
+- **Save** writes the current local slot (`user://household-v2.json`, with the previous v2 save kept as `.bak`). The 4.0 `household-v1.json` is **not overwritten**, but it cannot load into the changed town; keep its original world snapshot if you want to revisit it. **Load** replaces the current session only after validation. A new run starts a fresh morning until you load. Keep the same layout, supplies and walking speed to resume a save. Mixer and control settings are independent.
+
+### Visit the second household
+
+From the road, head east past the red cottage, then north to the farmhouse-fronted home. Hana and Sachi use their own cups, food and sleeping places, and do not learn about Aki's missing mug just because you looked at it. Press **O** to observe either resident, or speak to them in person near the shore. Their grandmother/granddaughter relationship is authored background for now, **not** a simulated family-ties system. Both can accept a walk if awake, available and able to spare a hand. They have no job, shop or special joint routine yet.
 
 ## Aki and the missing mug
 

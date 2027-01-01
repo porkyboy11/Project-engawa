@@ -11,8 +11,10 @@ public partial class MovementSandbox
     private Button hold = null!, nearby = null!, activity = null!, borrow = null!;
     private Resident? speaking;
     private Line2D joined = null!;
+    // The 4.0 household-v1.json is left untouched on disk: multi-household
+    // saves use the version-2 roster format under their own filename.
     private static string SavePath => ProjectSettings.GlobalizePath(OS.GetCmdlineUserArgs().Contains("--check-bindings")
-        ? $"user://household-test-{OS.GetProcessId()}.json" : "user://household-v1.json");
+        ? $"user://household-test-{OS.GetProcessId()}.json" : "user://household-v2.json");
 
     private void SaveGame()
     {
@@ -103,9 +105,34 @@ public partial class MovementSandbox
             audio.Cue("select");
         };
         hud.AddChild(activity);
+        // One shared player-needs label: every adult resident used to create
+        // its own copy at this position.
+        playerNeeds = new Label { Name = "PlayerNeeds", Position = new(550, 445) };
+        playerNeeds.AddThemeFontSizeOverride("font_size", 14);
+        playerNeeds.AddThemeConstantOverride("outline_size", 5);
+        playerNeeds.AddThemeColorOverride("font_outline_color", new Color("112735"));
+        hud.AddChild(playerNeeds);
     }
 
-    private Resident? Nearest() => world.Beside(traveller, resident.Actor) ? resident : world.Beside(traveller, family.Mio.Actor) ? family.Mio : null;
+    private Resident? Nearest()
+    {
+        Resident? best = null;
+        var bestDistance = double.PositiveInfinity;
+        foreach (var candidate in family.Residents)
+        {
+            if (!world.Beside(traveller, candidate.Actor)) continue;
+            var dx = traveller.Body.X - candidate.Actor.Body.X;
+            var dy = traveller.Body.Y - candidate.Actor.Body.Y;
+            var distance = dx * dx + dy * dy;
+            if (best is null || !candidate.Sleeping && best.Sleeping ||
+                candidate.Sleeping == best.Sleeping && distance < bestDistance)
+            {
+                best = candidate;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
 
     private bool Talk(Resident who)
     {
@@ -114,7 +141,8 @@ public partial class MovementSandbox
         threshold = null;
         speaking = who;
         if (!clock.IsPaused) family.StopActivity();
-        borrow.Visible = !who.IsChild && world.Items.Any(i => i.Id == "neighbour_cup" && i.Place is Held { PersonId: "traveller" });
+        // Only Aki owns the coral mug loan; other neighbours never offer it.
+        borrow.Visible = who == family.Aki && world.Items.Any(i => i.Id == "neighbour_cup" && i.Place is Held { PersonId: "traveller" });
         audio.Cue("select");
         speech.Text = who.Name + "\n" + (clock.IsPaused ? "Let’s talk when time is running again." : family.Greet(who).Message);
         hold.Disabled = clock.IsPaused || world.Link != null || !who.Available;
@@ -123,6 +151,9 @@ public partial class MovementSandbox
         dialogue.Visible = true;
         return true;
     }
+
+    private Sprite2D? SpriteFor(string personId) => personId == traveller.Id ? player
+        : viewsById.TryGetValue(personId, out var view) ? view.Sprite : null;
 
     private void EndChat()
     {
@@ -145,8 +176,7 @@ public partial class MovementSandbox
             $"Close book · p.{family.ReadTicks / 150 + 1}" : family.HasBook ? "Read the almanac" : family.AtShore() ? "Watch the tide" : "Sleep";
         joined.Visible = false;
         if (world.Link is not { } link) return;
-        var a = link.Leader == traveller.Id ? player : residentView.Sprite;
-        var b = link.Follower == family.Mio.Actor.Id ? childView.Sprite : residentView.Sprite;
+        if (SpriteFor(link.Leader) is not { } a || SpriteFor(link.Follower) is not { } b) return;
         joined.Visible = a.Visible && b.Visible;
         joined.ZIndex = Math.Max(a.ZIndex, b.ZIndex);
         var direction = a.Position.DirectionTo(b.Position);

@@ -23,8 +23,11 @@ if (document.Supplies is { } supplies)
     Console.WriteLine($"Physical world: {world.Items.Count()} individual items across {world.Stations.Count} fixtures.");
     var family = new Household(document);
     family.AdvanceTicks(3 * 1440 * SimulationClock.DefaultTicksPerGameMinute);
-    foreach (var r in new[] { family.Aki, family.Mio })
-        Console.WriteLine($"{r.Name} after 3 days: meals={r.Meals}, drinks={r.Drinks}, sleeps={r.Naps}, conversations={r.Conversations}, page={r.Page}, joint walks={family.FamilyWalks}; {r.Goal}: {r.Reason}");
+    foreach (var r in family.Residents)
+        Console.WriteLine($"{r.Name} ({r.HomeRoomId}) after 3 days: meals={r.Meals}, drinks={r.Drinks}, " +
+            $"sleeps={r.Naps}, conversations={r.Conversations}, hunger={r.Actor.Needs.Hunger:0}, " +
+            $"thirst={r.Actor.Needs.Thirst:0}, checks={r.Inspections}; {r.Goal}: {r.Reason}");
+    Console.WriteLine($"Aki and Mio joint walks: {family.FamilyWalks}.");
     foreach (var scenario in new[] { "normal", "missing mug", "no cups" })
     {
         var morning = new PhysicalWorld(map, supplies);

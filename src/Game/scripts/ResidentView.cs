@@ -15,31 +15,37 @@ internal sealed class ResidentView
     private readonly Label thought = new();
     private readonly Label report = new() { Name = "ResidentReport" };
     private readonly Button follow = new() { Name = "FollowAki", FocusMode = Control.FocusModeEnum.None };
-    private readonly Label vitalSigns = new() { Name = "PlayerNeeds", Position = new(550, 445) };
+    private readonly IReadOnlyDictionary<string, string> people;
+    private readonly bool tracksMug;
     private long lastReport = -1;
     public Sprite2D Sprite => sprite;
+    public Resident Resident => resident;
+    public string Name => resident.Name;
     public Button Switch { get; } = new() { Flat = true, FocusMode = Control.FocusModeEnum.None };
     private readonly Sprite2D book;
     public bool Following { get; private set; }
     public Vector2 Centre => sprite.Position - Vector2.Down * 8;
 
-    public ResidentView(Resident resident, PhysicalWorld world, Sprite2D sprite, int appearance, CanvasLayer hud)
+    public ResidentView(Resident resident, PhysicalWorld world, Sprite2D sprite, int appearance, CanvasLayer hud,
+        IReadOnlyDictionary<string, string> people)
     {
         this.resident = resident;
         this.world = world;
         this.sprite = sprite;
+        this.people = people;
+        // Only the household that owns the coral mug compares belief with its
+        // actual location. Other residents never see that dollhouse report.
+        tracksMug = resident.Profile.OwnerIds.Contains("neighbour");
+        var first = resident.Actor.Id == ResidentProfiles.Aki.Id;
         sprite.Name = resident.Name;
-        if (resident.IsChild)
-        {
-            report.Name = "MioReport";
-            follow.Name = "FollowMio";
-            vitalSigns.Name = "MioHiddenNeeds";
-            vitalSigns.Visible = false;
-        }
+        report.Name = first ? "ResidentReport" : resident.Name + "Report";
+        follow.Name = "Follow" + resident.Name;
+        Switch.Name = resident.Name + "Switch";
+        if (resident.IsChild) hud.AddChild(new Label { Name = resident.Name + "HiddenNeeds", Visible = false });
         animation = new(sprite, appearance, null);
         book = new() { Texture = GD.Load<Texture2D>("res://assets/original/seaside/almanac.png"), Visible = false, Position = new(5, -7) };
         sprite.AddChild(book);
-        panel.Name = resident.IsChild ? "MioInspector" : "ResidentInspector";
+        panel.Name = first ? "ResidentInspector" : resident.Name + "Inspector";
         panel.Visible = false;
         panel.CustomMinimumSize = new(345, 0);
         var box = new VBoxContainer();
@@ -50,14 +56,14 @@ internal sealed class ResidentView
         box.AddChild(nav);
         follow.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         nav.AddChild(follow);
-        Switch.Text = resident.IsChild ? "Aki  →" : "Mio  →";
+        Switch.Text = "Next  →";
         nav.AddChild(Switch);
         report.AddThemeFontSizeOverride("font_size", 13);
         report.AddThemeColorOverride("font_color", new Color("e4f2ed"));
         report.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         report.CustomMinimumSize = new(278, 0);
         box.AddChild(report);
-        var title = new Label { Text = resident.IsChild ? "MIO    /    AKI’S DAUGHTER" : "AKI    /    MIO’S FATHER" };
+        var title = new Label { Text = TitleFor(resident) };
         title.AddThemeFontSizeOverride("font_size", 13);
         title.AddThemeColorOverride("font_color", new Color("ffdf99"));
         box.AddChild(title);
@@ -70,17 +76,31 @@ internal sealed class ResidentView
         thought.AddThemeColorOverride("font_color", new Color("ffdf99"));
         bubble.AddChild(thought);
         hud.AddChild(bubble);
-        vitalSigns.AddThemeFontSizeOverride("font_size", 14);
-        vitalSigns.AddThemeConstantOverride("outline_size", 5);
-        vitalSigns.AddThemeColorOverride("font_outline_color", new Color("112735"));
-        hud.AddChild(vitalSigns);
         Follow(false);
     }
+
+    private static string TitleFor(Resident resident)
+    {
+        if (resident.Actor.Id == ResidentProfiles.Aki.Id) return $"{resident.Name.ToUpperInvariant()}    /    MIO'S FATHER";
+        if (resident.IsChild) return $"{resident.Name.ToUpperInvariant()}    /    AKI'S DAUGHTER";
+        return $"{resident.Name.ToUpperInvariant()}    /    {Words(resident.HomeRoomId)}";
+    }
+
+    private static string Words(string id) => string.Join(' ', id.Split('_', StringSplitOptions.RemoveEmptyEntries)).ToUpperInvariant();
+
+    private string PersonName(string id) => id == "traveller" ? "Player" : people.TryGetValue(id, out var name) ? name : id;
+
+    private static string RoomName(string id) => id switch
+    {
+        "next_door" => "Home",
+        "engawa_cottage_kitchen" => "Player’s cottage",
+        _ => string.Join(' ', id.Split('_', StringSplitOptions.RemoveEmptyEntries)) is { Length: > 0 } words
+            ? char.ToUpperInvariant(words[0]) + words[1..].ToLowerInvariant() : id
+    };
 
     public void Observe(bool enabled, bool selected = true)
     {
         panel.Visible = enabled && selected;
-        vitalSigns.Visible = !enabled && !resident.IsChild;
         Follow(false);
         lastReport = -1;
     }
@@ -94,7 +114,7 @@ internal sealed class ResidentView
     public bool Hit(Vector2 worldPosition) => new Rect2(sprite.Position - new Vector2(16, resident.IsChild ? 40 : 62),
         new Vector2(32, resident.IsChild ? 44 : 66)).HasPoint(worldPosition);
 
-    public void Update(SimulationClock clock, Person player, long elapsed, bool visibleToCamera)
+    public void Update(SimulationClock clock, long elapsed, bool visibleToCamera)
     {
         var body = resident.Actor.Body;
         if (elapsed > 0) animation.Advance(body, (double)elapsed / SimulationClock.DefaultTicksPerRealSecond);
@@ -115,32 +135,40 @@ internal sealed class ResidentView
             var point = sprite.GetGlobalTransformWithCanvas().Origin;
             bubble.Position = (point - new Vector2(bubble.Size.X / 2, 64 * sprite.GetCanvasTransform().Scale.Y + (resident.IsChild ? 69 : 34))).Round();
         }
-        if (vitalSigns.Visible) vitalSigns.Text = $"Hunger {player.Needs.Hunger:0}  Thirst {player.Needs.Thirst:0}  Tired {player.Needs.Fatigue:0}  Bored {player.Needs.Boredom:0}  Lonely {player.Needs.Loneliness:0}";
         if (!panel.Visible || lastReport == clock.Ticks) return;
         lastReport = clock.Ticks;
         var needs = resident.Actor.Needs;
-        var mug = world.Items.FirstOrDefault(i => i.Id == "neighbour_cup");
-        var belief = resident.Memory.Known.FirstOrDefault(s => s.ItemId == "neighbour_cup");
         var left = world.InHand(resident.Actor, Hand.Left);
         var right = world.InHand(resident.Actor, Hand.Right);
-        var hand = right?.Id == "neighbour_cup" ? right : left ?? right;
         var hands = string.Join(" + ", new[] { left?.Definition.Name, right?.Definition.Name,
             world.Link?.Leader == resident.Actor.Id || world.Link?.Follower == resident.Actor.Id ? "Holding hands" : null }.OfType<string>());
-        var memory = hand?.Id == "neighbour_cup" ? "In my hand" : belief is null ? "Unknown" : belief.Stored ? "Cupboard" : "Home table";
-        var actual = mug?.Place switch
-        {
-            Held h => h.PersonId == player.Id ? "Player’s hand" : h.PersonId == "mio" ? "Mio’s hand" : "Aki’s hand",
-            Placed p => (p.Station.House.Room.Id switch { "next_door" => "Home", "engawa_cottage_kitchen" => "Player’s cottage", _ => p.Station.House.Room.Id }) + (p.Stored ? " cupboard" : " table"),
-            _ => "Unknown"
-        };
         var walking = world.Link?.Follower == resident.Actor.Id;
-        var goal = walking ? world.Link?.Leader == "traveller" ? "Walk with you" : "Walk with Dad" : resident.Goal;
-        report.Text = $"Hunger {needs.Hunger:0.0}    ·    Thirst {needs.Thirst:0.0}\n" +
+        var leader = world.Link?.Leader;
+        var goal = walking ? leader == "traveller" ? "Walk with you"
+            : resident.IsChild && leader == ResidentProfiles.Aki.Id ? "Walk with Dad"
+            : $"Walk with {PersonName(leader ?? "")}" : resident.Goal;
+        var page = resident.Preferences.Reading > 0 ? $"  ·  p.{resident.Page}" : "";
+        var text = $"Hunger {needs.Hunger:0.0}    ·    Thirst {needs.Thirst:0.0}\n" +
             $"Tired {needs.Fatigue:0}  ·  Bored {needs.Boredom:0}  ·  Lonely {needs.Loneliness:0}\n" +
-            $"{resident.Interest}  ·  Chats {resident.Conversations}" + (resident.IsChild ? "" : $"  ·  p.{resident.Page}") + "\n" +
-            $"Goal   {goal}\nPlan   {(walking ? "Follow · holding hands" : resident.Plan)}\n{resident.Reason}\n{resident.Alternative}\n" +
-            $"\nCoral mug   /   belief vs reality\n{resident.Name} thinks   {memory}\nActual   {actual}\nHand   {(hands.Length > 0 ? hands : "Empty")}\n" +
-            $"Last setback   {resident.LastFailure}\nDrinks {resident.Drinks}   ·   Meals {resident.Meals}   ·   Checks {resident.Inspections}";
+            $"{resident.Interest}  ·  Chats {resident.Conversations}{page}\n" +
+            $"Goal   {goal}\nPlan   {(walking ? "Follow · holding hands" : resident.Plan)}\n{resident.Reason}\n{resident.Alternative}\n";
+        if (tracksMug)
+        {
+            var mug = world.Items.FirstOrDefault(i => i.Id == "neighbour_cup");
+            var belief = resident.Memory.Known.FirstOrDefault(s => s.ItemId == "neighbour_cup");
+            var hand = right?.Id == "neighbour_cup" ? right : left ?? right;
+            var memory = hand?.Id == "neighbour_cup" ? "In my hand" : belief is null ? "Unknown" : belief.Stored ? "Cupboard" : "Home table";
+            var actual = mug?.Place switch
+            {
+                Held h => h.PersonId == "traveller" ? "Player’s hand" : h.PersonId == "mio" ? "Mio’s hand" : $"{PersonName(h.PersonId)}’s hand",
+                Placed p => RoomName(p.Station.House.Room.Id) + (p.Stored ? " cupboard" : " table"),
+                _ => "Unknown"
+            };
+            text += $"\nCoral mug   /   belief vs reality\n{resident.Name} thinks   {memory}\nActual   {actual}\nHand   {(hands.Length > 0 ? hands : "Empty")}\n";
+        }
+        else text += $"\nHand   {(hands.Length > 0 ? hands : "Empty")}\n";
+        text += $"Last setback   {resident.LastFailure}\nDrinks {resident.Drinks}   ·   Meals {resident.Meals}   ·   Checks {resident.Inspections}";
+        report.Text = text;
         panel.ResetSize();
     }
 }

@@ -10,6 +10,9 @@ public sealed partial class Household
     public Person Player { get; }
     public Resident Aki { get; }
     public Resident Mio { get; }
+    public Resident? Hana { get; }
+    public Resident? Sachi { get; }
+    public IReadOnlyList<Resident> Residents { get; }
     public CoastalMap Map { get; }
     public int FamilyWalks { get; private set; }
     public int Greetings { get; private set; }
@@ -23,7 +26,8 @@ public sealed partial class Household
     private long nextWalk = 42 * SimulationClock.DefaultTicksPerGameMinute;
     private readonly Queue<Footprint> trail = [];
     private readonly WorldContentDocument content;
-    public Resident? Companion => World.Link is { Leader: "traveller" } link ? link.Follower == "mio" ? Mio : Aki : null;
+    public Resident? Companion => World.Link is { Leader: "traveller" } link
+        ? Residents.FirstOrDefault(r => r.Actor.Id == link.Follower) : null;
 
     public Household(WorldContentDocument content, double speed = 4)
     {
@@ -38,10 +42,25 @@ public sealed partial class Household
                 p.Station.Definition is { RoomId: "next_door", ObjectId: "table" }))
                 BorrowedId = null;
         };
-        Aki = new(Map, World, Player);
-        Mio = new(Map, World, Player, child: true);
+        Aki = new(Map, World, Player, ResidentProfiles.Aki);
+        Mio = new(Map, World, Player, ResidentProfiles.Mio);
         Aki.Peer = Mio;
         Mio.Peer = Aki;
+        var residents = new List<Resident> { Aki, Mio };
+        if (Map.Houses.Any(h => h.Room.Id == ResidentProfiles.ThirdCottageRoomId))
+        {
+            var third = Map.Houses.First(h => h.Room.Id == ResidentProfiles.ThirdCottageRoomId);
+            var furniture = third.Room.Objects.OfType<InteractiveObjectDefinition>().Select(o => o.Id).ToHashSet(StringComparer.Ordinal);
+            if (!new[] { "table", "kitchen_sink", "bed", "futon" }.All(furniture.Contains) ||
+                !World.Stations.Any(s => s.House.Room.Id == third.Room.Id && s.Definition.ObjectId == "table") ||
+                !World.Stations.Any(s => s.House.Room.Id == third.Room.Id && s.Definition.ObjectId == "kitchen_sink"))
+                throw new InvalidDataException("Keep a table, sink, bed and futon in third_cottage for Hana and Sachi.");
+            Hana = new Resident(Map, World, Player, ResidentProfiles.Hana);
+            Sachi = new Resident(Map, World, Player, ResidentProfiles.Sachi);
+            residents.Add(Hana);
+            residents.Add(Sachi);
+        }
+        Residents = residents.ToArray();
     }
 
     public long Advance(double seconds)
@@ -82,18 +101,20 @@ public sealed partial class Household
                 nextWalk = Elapsed + 12 * 60 * SimulationClock.DefaultTicksPerGameMinute;
                 trail.Clear();
             }
-            var leader = World.Link?.Leader == Aki.Actor.Id ? Aki.Actor : Player;
-            var follower = World.Link?.Follower == Mio.Actor.Id ? Mio : Aki;
-            if (World.Link != null) Mark(leader.Body);
-            Aki.Advance(1);
-            Mio.Advance(1);
-            if (World.Link != null)
+            var link = World.Link;
+            var leader = link is null ? null
+                : link.Leader == Player.Id ? Player
+                : Residents.FirstOrDefault(r => r.Actor.Id == link.Leader)?.Actor;
+            var follower = link is null ? null : Residents.FirstOrDefault(r => r.Actor.Id == link.Follower);
+            if (link != null && leader != null) Mark(leader.Body);
+            foreach (var resident in Residents) resident.Advance(1);
+            if (link != null && leader != null && follower != null)
             {
                 Follow(leader, follower);
                 if (leader == Player && (follower.Actor.Needs.Thirsty || follower.Actor.Needs.Hungry || follower.Actor.Needs.Fatigue >= 75))
                     LetGo();
             }
-            else if (Elapsed % 20 == 0) Aki.Socialise(Mio);
+            else if (link is null && Elapsed % 20 == 0) Aki.Socialise(Mio);
         }
     }
 
@@ -123,18 +144,21 @@ public sealed partial class Household
 
     public Outcome Greet(Resident neighbour)
     {
-        if (neighbour != Aki && neighbour != Mio) return new(false, "Unknown neighbour.");
+        if (!Residents.Contains(neighbour)) return new(false, "Unknown neighbour.");
         if (!neighbour.Chat(Player, neighbour.IsChild ? "Have you seen the tide pools?" : Greetings == 0 ? "Good morning, neighbour." : "Nice to see you again."))
             return new(false, "Come closer while they're awake.");
         Greetings++;
-        return new(true, neighbour.IsChild ? "Dad reads about tides. I find the shells!" : neighbour.Reading
-            ? $"I’m on page {neighbour.Page}. The tide will turn soon." : neighbour.Surprises > 0
-            ? "I keep wondering where my things went." : "I like the shore best before everyone wakes up.");
+        return new(true, neighbour == Mio ? "Dad reads about tides. I find the shells!"
+            : neighbour == Hana ? "The garden is quiet in the morning. Sachi likes to watch the tide."
+            : neighbour == Sachi ? "Hana watches the garden. I prefer the sound of the shore."
+            : neighbour.Reading ? $"I'm on page {neighbour.Page}. The tide will turn soon."
+            : neighbour.Surprises > 0 ? "I keep wondering where my things went."
+            : "I like the shore best before everyone wakes up.");
     }
 
     public Outcome Invite(Resident who)
     {
-        if (who != Aki && who != Mio || !who.Available) return new(false, "I'm in the middle of something.");
+        if (!Residents.Contains(who) || !who.Available) return new(false, "I'm in the middle of something.");
         var result = World.Join(Player, who.Actor);
         if (result.Success) { trail.Clear(); Mark(Player.Body); }
         return result;
@@ -162,7 +186,7 @@ public sealed partial class Household
         var lead = leader.Body;
         if (trail.Count > 65 || Math.Abs(body.X - lead.X) > 2.5 || Math.Abs(body.Y - lead.Y) > 2.5)
         {
-            if (leader == Player) LetGo(); else Aki.FinishWalk();
+            if (leader == Player) LetGo(); else Residents.FirstOrDefault(r => r.Actor.Id == leader.Id)?.FinishWalk();
             return;
         }
         var budget = Math.Max(body.Speed, lead.Speed) * 1.35 / SimulationClock.DefaultTicksPerRealSecond;

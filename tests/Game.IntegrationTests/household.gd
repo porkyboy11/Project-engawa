@@ -31,12 +31,12 @@ func run() -> void:
 	var third: Node2D = load("res://world/cottage.tscn").instantiate()
 	third.name = "HillHouse"
 	town.add_child(third)
-	third.position = Vector2(46, 2) * 32
+	third.position = Vector2(46, 12) * 32
 	third.add_furniture("table", Vector2i(1,2))
 	third.add_furniture("kitchen_sink", Vector2i(6,0))
-	for y in range(1, 12):
+	for y in range(12, 21):
 		for x in range(44, 57): town.get_node("Ground").set_cell(Vector2i(x,y),0,Vector2i(0,0))
-	town.get_node("Ornaments").set_cell(Vector2i(45,4),0,Vector2i(1,0))
+	town.get_node("Ornaments").set_cell(Vector2i(45,14),0,Vector2i(1,0))
 	root.add_child(scene)
 	await process_frame
 	check(scene.has_node("hill_house"), "Third visual cottage loads into the playable world")

@@ -17,37 +17,44 @@
         "y": 4
       },
       "roomId": "next_door"
+    },
+    {
+      "origin": {
+        "x": 46,
+        "y": 2
+      },
+      "roomId": "third_cottage"
     }
   ],
   "ground": [
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-    "SSSGGGGGGGGGSSPSGSSSSSGGGGGGSSPSGSSSSSSGGGGG",
-    "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-    "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-    "WWWSSSSSSSSSSSSSSSWWWWWSSSSSSSSSSSSSSSSSWWWW",
-    "WWWWWWSSSSSWWWWWWWWWWWWWWWWSSSSSSSSWWWWWWWWW",
-    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
-    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
-    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.............",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR.............",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR.............",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR.............",
+    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+    "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+    "SSSGGGGGGGGGSSPSGSSSSSGGGGGGSSPSGSSSSSSGGGGG.............",
+    "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.............",
+    "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.............",
+    "WWWSSSSSSSSSSSSSSSWWWWWSSSSSSSSSSSSSSSSSWWWW.............",
+    "WWWWWWSSSSSWWWWWWWWWWWWWWWWSSSSSSSSWWWWWWWWW.............",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.............",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.............",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW............."
   ],
   "interiors": [
     {
@@ -180,37 +187,96 @@
         }
       ],
       "width": 8
+    },
+    {
+      "height": 6,
+      "id": "third_cottage",
+      "objects": [
+        {
+          "height": 3,
+          "id": "bed",
+          "interactionPoint": {
+            "x": 2,
+            "y": 1
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "width": 2
+        },
+        {
+          "height": 1,
+          "id": "kitchen_sink",
+          "interactionPoint": {
+            "x": 7,
+            "y": 1
+          },
+          "position": {
+            "x": 7,
+            "y": 0
+          },
+          "width": 1
+        },
+        {
+          "height": 2,
+          "id": "table",
+          "interactionPoint": {
+            "x": 3,
+            "y": 3
+          },
+          "position": {
+            "x": 4,
+            "y": 3
+          },
+          "width": 2
+        },
+        {
+          "height": 2,
+          "id": "futon",
+          "interactionPoint": {
+            "x": 2,
+            "y": 4
+          },
+          "position": {
+            "x": 0,
+            "y": 3
+          },
+          "width": 2
+        }
+      ],
+      "width": 8
     }
   ],
   "props": [
-    "............................................",
-    "..TL....T....LL.TL..........LL...T........L.",
-    ".......L..LT.T....TL.LL..T..T....L.T....T...",
-    "....T.........LL....T.B..L..T..T............",
-    "LT.L.B..FT......L.L.LF..F...........TF......",
-    "........F.........LLTFTLF...........TF...TL.",
-    ".....LT.F..........L.F..FT...........FT.B...",
-    "..L.....F............F..F............F......",
-    "..T.....F............F.LFL...........F......",
-    "..B.....FL...........F.BF............F.T....",
-    ".......TF............F..F............F.LL..L",
-    ".L....B.FB..........LF..F............FB.....",
-    "L.T.T.L.F.B.B....B.B.F..FB.B.....B.B.F.L..TL",
-    "..L....LF.L.L.....LL.F.LF...L.....L..F...B..",
-    ".....L..FFFFFF.FFFFFFF..FFFFFF.FFFFFFF......",
-    "............................................",
-    "............................................",
-    "............................................",
-    "...T.B.L.LB.L.....B..L...T...L....B.L.LB..T.",
-    "FFFFFFFFFFFF...L.FFFFFFFFFFF.....FFFFFFFFFFF",
-    "...L......................L.....L...........",
-    "............................................",
-    "............................................",
-    "............................................",
-    "............................................",
-    "............................................",
-    "............................................",
-    "............................................"
+    ".........................................................",
+    "..TL....T....LL.TL..........LL...T........L..............",
+    ".......L..LT.T....TL.LL..T..T....L.T....T................",
+    "....T.........LL....T.B..L..T..T.........................",
+    "LT.L.B..FT......L.L.LF..F...........TF...................",
+    "........F.........LLTFTLF...........TF...TL..............",
+    ".....LT.F..........L.F..FT...........FT.B................",
+    "..L.....F............F..F............F...................",
+    "..T.....F............F.LFL...........F...................",
+    "..B.....FL...........F.BF............F.T.................",
+    ".......TF............F..F............F.LL..L.............",
+    ".L....B.FB..........LF..F............FB..................",
+    "L.T.T.L.F.B.B....B.B.F..FB.B.....B.B.F.L..TL.............",
+    "..L....LF.L.L.....LL.F.LF...L.....L..F...B...............",
+    ".....L..FFFFFF.FFFFFFF..FFFFFF.FFFFFFF...................",
+    ".........................................................",
+    ".........................................................",
+    ".........................................................",
+    "...T.B.L.LB.L.....B..L...T...L....B.L.LB..T..............",
+    "FFFFFFFFFFFF...L.FFFFFFFFFFF.....FFFFFFFFFFF.............",
+    "...L......................L.....L........................",
+    ".........................................................",
+    ".........................................................",
+    ".........................................................",
+    ".........................................................",
+    ".........................................................",
+    ".........................................................",
+    "........................................................."
   ],
   "spawn": {
     "x": 14,

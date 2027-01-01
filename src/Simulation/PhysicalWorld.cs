@@ -40,6 +40,7 @@ public sealed partial class PhysicalWorld
 {
     public event Action<Person, Command, PhysicalItem?>? Committed;
     private readonly Dictionary<string, PhysicalItem> items = [];
+    private readonly Dictionary<string, ItemDefinition> seedDefinitions = [];
     private readonly HashSet<Station> open = [];
     private readonly CoastalMap map;
     public IReadOnlyList<Station> Stations { get; }
@@ -63,6 +64,7 @@ public sealed partial class PhysicalWorld
         foreach (var seed in content.Items)
         {
             var definition = definitions[seed.DefinitionId];
+            seedDefinitions[seed.Id] = definition;
             var place = new Placed(fixtures[(seed.RoomId, seed.ObjectId)], seed.Slot, seed.Stored);
             items.Add(seed.Id, new(seed.Id, definition, seed.Owner, place,
                 definition.CapacityMl > 0 ? new Vessel(definition.CapacityMl) : null));
@@ -71,6 +73,8 @@ public sealed partial class PhysicalWorld
             .Select(i => new Sighting(i.Id, i.Definition, ((Placed)i.Place).Station, false, 0)).ToArray();
     }
 
+    // Memories refer to seed identities even after an edible item has been eaten.
+    internal ItemDefinition? SeedDefinition(string id) => seedDefinitions.GetValueOrDefault(id);
     public PhysicalItem? At(ItemPlace place) => items.Values.FirstOrDefault(i => i.Place == place);
     public PhysicalItem? InHand(Person actor, Hand hand) => At(new Held(actor.Id, hand));
     public bool HandFree(Person actor, Hand hand) => InHand(actor, hand) is null && !Linked(actor, hand);

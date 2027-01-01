@@ -36,7 +36,7 @@ experiments/timber_route.gd       Separate fantasy economy experiment, not the g
 | Furnish a room | Cottage children in the town; [furnishing guide](furnish.md). New types also need `world/cottage.gd`, C# validation and art | `WorldContentDocument.cs`, `MovementSandbox.BuildWorld`, `cottages.gd` |
 | Add a portable item or stock a cupboard | [supplies.json](../src/Game/content/authored/supplies.json) and an original sprite. Change `PhysicalContent.cs` only for new capabilities | `PhysicalContentTests`, `PhysicalWorldTests`, `kitchen.gd` |
 | Change walking, reach or transfers | `FreeWalker.cs`, `GridPath.cs`, `PhysicalWorld.cs`, `Vessel.cs`, `Companions.cs` | Movement, path, vessel and item tests; `InteractionHud.cs` presents choices |
-| Change a routine or what someone knows | `Household.cs` orders ticks; `Resident.cs`, `Pastimes.cs`, `Needs.cs`, `ItemMemory.cs` decide behaviour | `ResidentTests`, `HouseholdTests`, `resident.gd`; `ResidentView.cs` explains it |
+| Change a routine or what someone knows | `Household.cs` orders ticks; `ResidentProfiles.cs` assigns homes and household owners; `Resident.cs`, `Pastimes.cs`, `Needs.cs`, `ItemMemory.cs` decide behaviour | `ResidentTests`, `HouseholdTests`, `SecondHouseholdTests`, `resident.gd`, `third_household.gd`; `ResidentView.cs` explains it |
 | Add persistent state | `HouseholdSave.cs` and `PhysicalSnapshots.cs`; clock and walker own their snapshots | Round-trip **and continue** a session. File I/O lives in `HouseholdHud.cs` |
 | Change controls, camera or conversations | `MovementSandbox.cs`, `KeySettings.cs`, `InteractionHud.cs`, `HouseholdHud.cs` | `character.gd`, `route.gd`, `household.gd` |
 | Change a sprite, sky or sound | [Art workflow](art-and-assets.md), `CharacterSprite.cs`, `SeasideLight.cs`, `world/*.gdshader`, [TownAudio](audio.md) | Run F5; inspect the actual picture and mix, not only a headless pass |
@@ -61,7 +61,7 @@ Set `ENGAWA_GODOT_PATH` to the .NET executable if it is not in the default locat
 
 - Commit changed source scenes, original art, `.uid` and `.import` sidecars, and the two tracked snapshots when regenerated. Check `git diff --check` and review the staged paths. Never blanket-stage an artist's working directory.
 - Keep `.godot/`, `bin/`, `obj/`, private attachments, raw recordings, local third-party packs and personal saves out. [Asset rules](art-and-assets.md) apply to screenshots too. Ignored files still need a separate backup.
-- Open Godot's **Project → Open User Data Folder** for `household-v1.json`, its `.bak`, `key_bindings.cfg` and `audio.cfg`. These are **not** starting content. Back up the save and its compatible town before changing a layout.
+- Open Godot's **Project → Open User Data Folder** for `household-v2.json`, its `.bak`, the retained 4.0 `household-v1.json`, `key_bindings.cfg` and `audio.cfg`. These are **not** starting content. Back up saves and their compatible town before changing a layout; v1 is not auto-imported into the new three-cottage world.
 
 ## Handing off a change
 

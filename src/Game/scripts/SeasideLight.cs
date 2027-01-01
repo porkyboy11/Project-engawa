@@ -121,9 +121,14 @@ internal sealed class SeasideLight
         }
         foreach (var (s,length) in shade) s.Offset = new((12-hour)*length*.18f/s.Scale.X, .24f*length/s.Scale.Y);
         foreach (var (person,s) in feet) { s.Position = person.Position; s.Visible = person.Visible; s.ZIndex = Math.Max(-1,person.ZIndex-1); }
-        foliage.SetShaderParameter("traveller",feet[0].Person.Position);
-        foliage.SetShaderParameter("aki",feet[1].Person.Visible ? feet[1].Person.Position : new Vector2(-500,-500));
-        foliage.SetShaderParameter("mio",feet[2].Person.Visible ? feet[2].Person.Position : new Vector2(-500,-500));
+        // Every person receives a foot shadow. The breeze shader only knows the
+        // three original uniforms, so later residents are shadowed but do not
+        // push foliage until that shader grows matching slots.
+        Vector2 VisibleAt(int index) => index < feet.Count && feet[index].Person.Visible
+            ? feet[index].Person.Position : new Vector2(-500,-500);
+        foliage.SetShaderParameter("traveller", feet.Count > 0 ? feet[0].Person.Position : new Vector2(-500,-500));
+        foliage.SetShaderParameter("aki", VisibleAt(1));
+        foliage.SetShaderParameter("mio", VisibleAt(2));
         foliage.SetShaderParameter("clock",seconds);
         sea.SetShaderParameter("clock",seconds);
         puddles.SetShaderParameter("clock",seconds);

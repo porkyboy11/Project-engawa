@@ -8,6 +8,8 @@ public partial class MovementSandbox : Node2D
     [ExportGroup("Character preview")]
     [Export(PropertyHint.Range, "0,10,1")] public int PlayerAppearance { get; set; } = 1;
     [Export(PropertyHint.Range, "0,10,1")] public int NeighbourAppearance { get; set; } = 4;
+    [Export(PropertyHint.Range, "0,10,1")] public int HanaAppearance { get; set; }
+    [Export(PropertyHint.Range, "0,10,1")] public int SachiAppearance { get; set; }
     [Export] public Texture2D? PlayerSheetOverride { get; set; }
 
     [ExportGroup("Movement")]
@@ -33,10 +35,11 @@ public partial class MovementSandbox : Node2D
     private InteractionHud interactions = null!;
     private PhysicalWorld world = null!;
     private Person traveller = null!;
-    private Resident resident = null!;
-    private ResidentView residentView = null!;
-    private ResidentView childView = null!;
+    private readonly List<ResidentView> views = [];
+    private readonly Dictionary<string, ResidentView> viewsById = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> residentNames = new(StringComparer.Ordinal);
     private ResidentView selected = null!;
+    private Label playerNeeds = null!;
     private SeasideLight light = null!;
     private TownAudio audio = null!;
     private int weather;
@@ -78,26 +81,49 @@ public partial class MovementSandbox : Node2D
         bounds = new(map.Width * TileSize, map.Height * TileSize);
         traveller = family.Player;
         walker = traveller.Body;
-        resident = family.Aki;
+        foreach (var person in family.Residents) residentNames[person.Actor.Id] = person.Name;
         BuildWorld(map);
         camera = new() { Name = "Camera", PositionSmoothingEnabled = true, PositionSmoothingSpeed = 18, Zoom = Vector2.One * .75f };
         AddChild(camera);
         AddChild(hud);
-        interactions = new(this, hud, world, traveller, clock);
-        residentView = new(resident, world, Sprite("aki", Vector2.Zero, 0), NeighbourAppearance, hud);
-        childView = new(family.Mio, world, Sprite("mio", Vector2.Zero, 0), 0, hud);
-        selected = residentView;
-        residentView.Switch.Pressed += () => SelectResident(childView);
-        childView.Switch.Pressed += () => SelectResident(residentView);
+        interactions = new(this, hud, world, traveller, clock, residentNames);
+        foreach (var person in family.Residents)
+        {
+            var (art, appearance) = ResidentArt(person);
+            var view = new ResidentView(person, world, Sprite(art, Vector2.Zero, 0), appearance, hud, residentNames);
+            views.Add(view);
+            viewsById[person.Actor.Id] = view;
+        }
+        // Aki and Mio keep their original two-way labels; additional residents
+        // join the same cycle in roster order.
+        for (var i = 0; i < views.Count; i++)
+        {
+            var view = views[i];
+            var next = views[(i + 1) % views.Count];
+            view.Switch.Text = $"{next.Name}  →";
+            view.Switch.Pressed += () => SelectResident(next);
+        }
+        selected = views[0];
         BuildHud();
         BuildFamilyHud();
-        light = new(this, map, roofs, player, residentView.Sprite, childView.Sprite);
+        light = new(this, map, roofs, [player, .. views.Select(view => view.Sprite)]);
         audio = new();
         AddChild(audio);
-        audio.Start(hud, map, world, clock, traveller, [resident.Actor, family.Mio.Actor]);
+        audio.Start(hud, map, world, clock, traveller, [.. family.Residents.Select(resident => resident.Actor)]);
         UpdateView();
         camera.ResetSmoothing();
         GD.Print($"Project Engawa town loaded: {map.Width} × {map.Height}");
+    }
+
+    // Newcomers use distinct original placeholder sprites even in a fresh
+    // checkout without optional local character sheets.
+    private (string Art, int Appearance) ResidentArt(Resident person)
+    {
+        if (person == family.Aki) return ("aki", NeighbourAppearance);
+        if (person == family.Mio) return ("mio", 0);
+        if (person == family.Hana) return ("hana", HanaAppearance);
+        if (person == family.Sachi) return ("sachi", SachiAppearance);
+        return ("aki", Math.Clamp(NeighbourAppearance, 1, 10));
     }
 
     // Keep depths in the canvas range even on a 512-row town.
@@ -141,7 +167,7 @@ public partial class MovementSandbox : Node2D
             }
             var nextDoor = house.Room.Id == "next_door";
             var facade = nextDoor ? "neighbour" : house.Room.Id == "engawa_cottage_kitchen" ? "cottage" : house.Room.Id;
-            var texture = town.Call("house_texture", house.Room.Id).AsGodotObject() as Texture2D;
+            var texture = town.Call("house_texture", house.Room.Id).AsGodotObject() as Texture2D ?? FacadeFallback(facade);
             var roof = Sprite(facade, top - new Vector2(16, 32), Depth((house.Door.Y + 1) * TileSize), texture);
             roof.Name = facade;
             roofs.Add((house, roof, floor));
@@ -149,6 +175,14 @@ public partial class MovementSandbox : Node2D
         player = Sprite("traveller", Vector2.Zero, 0);
         player.Name = "Traveller";
         character = new(player, PlayerAppearance, PlayerSheetOverride);
+    }
+
+    private static Texture2D FacadeFallback(string art)
+    {
+        var path = art == "third_cottage" ? "res://assets/original/locales/cottage_farmhouse.png"
+            : $"res://assets/original/seaside/{art}.png";
+        if (!ResourceLoader.Exists(path)) path = "res://assets/original/seaside/neighbour.png";
+        return GD.Load<Texture2D>(path);
     }
 
     public override void _Process(double delta)
@@ -198,17 +232,21 @@ public partial class MovementSandbox : Node2D
         var centre = new Vector2((float)walker.X, (float)walker.Y) * TileSize;
         player.Position = (centre + Vector2.Down * (float)(TileSize * FreeWalker.HalfSize)).Round();
         player.ZIndex = Depth(player.Position.Y);
-        var hidden = false;
-        var childHidden = false;
         foreach (var (house, roof, floor) in roofs)
         {
             roof.Visible = !observing && !house.Contains(walker.Tile);
             floor.Visible = !roof.Visible;
-            if (roof.Visible && house.Contains(resident.Actor.Body.Tile)) hidden = true;
-            if (roof.Visible && house.Contains(family.Mio.Actor.Body.Tile)) childHidden = true;
         }
-        residentView.Update(clock, traveller, elapsed, !hidden);
-        childView.Update(clock, traveller, elapsed, !childHidden);
+        foreach (var view in views)
+        {
+            var hidden = false;
+            foreach (var (house, roof, _) in roofs)
+                if (roof.Visible && house.Contains(view.Resident.Actor.Body.Tile)) { hidden = true; break; }
+            view.Update(clock, elapsed, !hidden);
+        }
+        playerNeeds.Visible = !observing;
+        if (playerNeeds.Visible)
+            playerNeeds.Text = $"Hunger {traveller.Needs.Hunger:0}  Thirst {traveller.Needs.Thirst:0}  Tired {traveller.Needs.Fatigue:0}  Bored {traveller.Needs.Boredom:0}  Lonely {traveller.Needs.Loneliness:0}";
         UpdateFamilyHud();
         // Leave sight of the beach above the hand HUD on the cottage path.
         if (!observing) camera.Position = centre + Vector2.Down * (42 / camera.Zoom.Y);
@@ -228,7 +266,7 @@ public partial class MovementSandbox : Node2D
             hint.Text = "Borrowed · Return Aki’s coral mug to his table";
             return;
         }
-        hint.Text = observing ? $"{(selected.Following ? selected == childView ? "FOLLOWING MIO" : "FOLLOWING AKI" : "OBSERVING")}    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
+        hint.Text = observing ? $"{(selected.Following ? $"FOLLOWING {selected.Name.ToUpperInvariant()}" : "OBSERVING")}    Drag or pan   ·   {KeySettings.KeyLabel("home_camera")} return   ·   Wheel zoom"
             : interactions.IsOpen ? "Click an action   ·   Walk or Esc to close"
             : DoorInReach() is not null ? $"{KeySettings.KeyLabel("interact")}   Step onto threshold"
             : target is not null ? $"{KeySettings.KeyLabel("interact")}   {target.Definition.Name}   ·   Click to interact"
@@ -239,9 +277,8 @@ public partial class MovementSandbox : Node2D
     {
         observing = enabled;
         interactions.SetObserving(enabled);
-        selected = residentView;
-        residentView.Observe(enabled);
-        childView.Observe(enabled, false);
+        selected = views[0];
+        for (var i = 0; i < views.Count; i++) views[i].Observe(enabled, i == 0);
         threshold = null;
         character.Advance(walker, 0);
         waitForRelease = true;
@@ -306,9 +343,11 @@ public partial class MovementSandbox : Node2D
             var at = GetCanvasTransform().AffineInverse() * mouse.Position;
             if (mouse.ButtonIndex == MouseButton.Left)
             {
-                var hit = childView.Hit(at) && childView.Sprite.Visible ? childView : residentView.Hit(at) && residentView.Sprite.Visible ? residentView : null;
+                ResidentView? hit = null;
+                foreach (var view in views)
+                    if (view.Sprite.Visible && view.Hit(at) && (hit is null || view.Sprite.ZIndex >= hit.Sprite.ZIndex)) hit = view;
                 if (hit != null && observing) { SelectResident(hit); return; }
-                if (hit != null && Talk(hit == childView ? family.Mio : resident)) return;
+                if (hit != null && Talk(hit.Resident)) return;
             }
             if (mouse.ButtonIndex is MouseButton.Left or MouseButton.Right && !clock.IsPaused && !observing)
             {
@@ -341,7 +380,7 @@ public partial class MovementSandbox : Node2D
     {
         settings = new();
         time = new();
-        hint = new();
+        hint = new() { Name = "Hint" };
         var bar = Panel(16, 16);
         var row = new HBoxContainer();
         hud.AddChild(bar);

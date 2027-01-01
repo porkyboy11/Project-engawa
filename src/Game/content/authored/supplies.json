@@ -10,7 +10,9 @@
     { "roomId": "engawa_cottage_kitchen", "objectId": "table", "name": "Table", "surfaceSlots": 4 },
     { "roomId": "engawa_cottage_kitchen", "objectId": "kitchen_sink", "name": "Kitchen sink", "storageSlots": 4, "tap": true },
     { "roomId": "next_door", "objectId": "table", "name": "Table", "surfaceSlots": 4 },
-    { "roomId": "next_door", "objectId": "kitchen_sink", "name": "Kitchen sink", "storageSlots": 40, "tap": true }
+    { "roomId": "next_door", "objectId": "kitchen_sink", "name": "Kitchen sink", "storageSlots": 40, "tap": true },
+    { "roomId": "third_cottage", "objectId": "table", "name": "Table", "surfaceSlots": 4 },
+    { "roomId": "third_cottage", "objectId": "kitchen_sink", "name": "Kitchen sink", "storageSlots": 40, "tap": true }
   ],
   "items": [
     { "id": "blue_cup", "definitionId": "cup", "roomId": "engawa_cottage_kitchen", "objectId": "table", "slot": 0, "owner": "traveller" },
@@ -24,6 +26,15 @@
     { "id": "neighbour_hat", "definitionId": "straw_hat", "roomId": "next_door", "objectId": "kitchen_sink", "slot": 0, "stored": true, "owner": "neighbour" },
     { "id": "neighbour_spare", "definitionId": "cup", "roomId": "next_door", "objectId": "kitchen_sink", "slot": 1, "stored": true, "owner": "neighbour" },
     { "id": "tide_book", "definitionId": "book", "roomId": "next_door", "objectId": "table", "slot": 2, "owner": "neighbour" },
-    { "id": "pantry", "definitionId": "onigiri", "roomId": "next_door", "objectId": "kitchen_sink", "slot": 2, "stored": true, "count": 36 }
+    { "id": "pantry", "definitionId": "onigiri", "roomId": "next_door", "objectId": "kitchen_sink", "slot": 2, "stored": true, "count": 36 },
+    { "id": "hana_cup", "definitionId": "cup", "roomId": "third_cottage", "objectId": "table", "slot": 0, "owner": "hana" },
+    { "id": "sachi_cup", "definitionId": "mug", "roomId": "third_cottage", "objectId": "table", "slot": 1, "owner": "sachi" },
+    { "id": "hana_rice_ball", "definitionId": "onigiri", "roomId": "third_cottage", "objectId": "table", "slot": 2, "owner": "hana" },
+    { "id": "sachi_rice_ball", "definitionId": "onigiri", "roomId": "third_cottage", "objectId": "table", "slot": 3, "owner": "sachi" },
+    { "id": "hana_stored_cup", "definitionId": "cup", "roomId": "third_cottage", "objectId": "kitchen_sink", "slot": 0, "stored": true, "owner": "hana" },
+    { "id": "sachi_stored_cup", "definitionId": "mug", "roomId": "third_cottage", "objectId": "kitchen_sink", "slot": 1, "stored": true, "owner": "sachi" },
+    { "id": "hana_stored_rice_ball", "definitionId": "onigiri", "roomId": "third_cottage", "objectId": "kitchen_sink", "slot": 2, "stored": true, "owner": "hana" },
+    { "id": "sachi_stored_rice_ball", "definitionId": "onigiri", "roomId": "third_cottage", "objectId": "kitchen_sink", "slot": 3, "stored": true, "owner": "sachi" },
+    { "id": "third_pantry", "definitionId": "onigiri", "roomId": "third_cottage", "objectId": "kitchen_sink", "slot": 4, "stored": true, "owner": "hana", "count": 36 }
   ]
 }

@@ -131,6 +131,65 @@
           "height": 2
         }
       ]
+    },
+    {
+      "id": "third_cottage",
+      "width": 8,
+      "height": 6,
+      "objects": [
+        {
+          "id": "bed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "interactionPoint": {
+            "x": 2,
+            "y": 1
+          },
+          "width": 2,
+          "height": 3
+        },
+        {
+          "id": "kitchen_sink",
+          "position": {
+            "x": 7,
+            "y": 0
+          },
+          "interactionPoint": {
+            "x": 7,
+            "y": 1
+          },
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "table",
+          "position": {
+            "x": 4,
+            "y": 3
+          },
+          "interactionPoint": {
+            "x": 3,
+            "y": 3
+          },
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "futon",
+          "position": {
+            "x": 0,
+            "y": 3
+          },
+          "interactionPoint": {
+            "x": 2,
+            "y": 4
+          },
+          "width": 2,
+          "height": 2
+        }
+      ]
     }
   ],
   "supplies": {
@@ -203,6 +262,22 @@
       },
       {
         "roomId": "next_door",
+        "objectId": "kitchen_sink",
+        "name": "Kitchen sink",
+        "surfaceSlots": 0,
+        "storageSlots": 40,
+        "tap": true
+      },
+      {
+        "roomId": "third_cottage",
+        "objectId": "table",
+        "name": "Table",
+        "surfaceSlots": 4,
+        "storageSlots": 0,
+        "tap": false
+      },
+      {
+        "roomId": "third_cottage",
         "objectId": "kitchen_sink",
         "name": "Kitchen sink",
         "surfaceSlots": 0,
@@ -680,69 +755,509 @@
         "stored": true,
         "owner": null,
         "count": 1
+      },
+      {
+        "id": "hana_cup",
+        "definitionId": "cup",
+        "roomId": "third_cottage",
+        "objectId": "table",
+        "slot": 0,
+        "stored": false,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "sachi_cup",
+        "definitionId": "mug",
+        "roomId": "third_cottage",
+        "objectId": "table",
+        "slot": 1,
+        "stored": false,
+        "owner": "sachi",
+        "count": 1
+      },
+      {
+        "id": "hana_rice_ball",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "table",
+        "slot": 2,
+        "stored": false,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "sachi_rice_ball",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "table",
+        "slot": 3,
+        "stored": false,
+        "owner": "sachi",
+        "count": 1
+      },
+      {
+        "id": "hana_stored_cup",
+        "definitionId": "cup",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 0,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "sachi_stored_cup",
+        "definitionId": "mug",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 1,
+        "stored": true,
+        "owner": "sachi",
+        "count": 1
+      },
+      {
+        "id": "hana_stored_rice_ball",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 2,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "sachi_stored_rice_ball",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 3,
+        "stored": true,
+        "owner": "sachi",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_00",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 4,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_01",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 5,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_02",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 6,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_03",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 7,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_04",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 8,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_05",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 9,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_06",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 10,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_07",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 11,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_08",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 12,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_09",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 13,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_10",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 14,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_11",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 15,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_12",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 16,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_13",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 17,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_14",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 18,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_15",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 19,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_16",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 20,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_17",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 21,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_18",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 22,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_19",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 23,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_20",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 24,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_21",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 25,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_22",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 26,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_23",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 27,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_24",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 28,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_25",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 29,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_26",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 30,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_27",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 31,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_28",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 32,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_29",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 33,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_30",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 34,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_31",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 35,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_32",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 36,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_33",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 37,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_34",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 38,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
+      },
+      {
+        "id": "third_pantry_35",
+        "definitionId": "onigiri",
+        "roomId": "third_cottage",
+        "objectId": "kitchen_sink",
+        "slot": 39,
+        "stored": true,
+        "owner": "hana",
+        "count": 1
       }
     ]
   },
   "town": {
     "ground": [
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG",
-      "SSSGGGGGGGGGSSPSGSSSSSGGGGGGSSPSGSSSSSSGGGGG",
-      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-      "WWWSSSSSSSSSSSSSSSWWWWWSSSSSSSSSSSSSSSSSWWWW",
-      "WWWWWWSSSSSWWWWWWWWWWWWWWWWSSSSSSSSWWWWWWWWW",
-      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
-      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
-      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.............",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR.............",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR.............",
+      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR.............",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+      "GGGGGGGGGGGGGGPGGGGGGGGGGGGGGGPGGGGGGGGGGGGG.............",
+      "SSSGGGGGGGGGSSPSGSSSSSGGGGGGSSPSGSSSSSSGGGGG.............",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.............",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.............",
+      "WWWSSSSSSSSSSSSSSSWWWWWSSSSSSSSSSSSSSSSSWWWW.............",
+      "WWWWWWSSSSSWWWWWWWWWWWWWWWWSSSSSSSSWWWWWWWWW.............",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.............",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.............",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW............."
     ],
     "props": [
-      "............................................",
-      "..TL....T....LL.TL..........LL...T........L.",
-      ".......L..LT.T....TL.LL..T..T....L.T....T...",
-      "....T.........LL....T.B..L..T..T............",
-      "LT.L.B..FT......L.L.LF..F...........TF......",
-      "........F.........LLTFTLF...........TF...TL.",
-      ".....LT.F..........L.F..FT...........FT.B...",
-      "..L.....F............F..F............F......",
-      "..T.....F............F.LFL...........F......",
-      "..B.....FL...........F.BF............F.T....",
-      ".......TF............F..F............F.LL..L",
-      ".L....B.FB..........LF..F............FB.....",
-      "L.T.T.L.F.B.B....B.B.F..FB.B.....B.B.F.L..TL",
-      "..L....LF.L.L.....LL.F.LF...L.....L..F...B..",
-      ".....L..FFFFFF.FFFFFFF..FFFFFF.FFFFFFF......",
-      "............................................",
-      "............................................",
-      "............................................",
-      "...T.B.L.LB.L.....B..L...T...L....B.L.LB..T.",
-      "FFFFFFFFFFFF...L.FFFFFFFFFFF.....FFFFFFFFFFF",
-      "...L......................L.....L...........",
-      "............................................",
-      "............................................",
-      "............................................",
-      "............................................",
-      "............................................",
-      "............................................",
-      "............................................"
+      ".........................................................",
+      "..TL....T....LL.TL..........LL...T........L..............",
+      ".......L..LT.T....TL.LL..T..T....L.T....T................",
+      "....T.........LL....T.B..L..T..T.........................",
+      "LT.L.B..FT......L.L.LF..F...........TF...................",
+      "........F.........LLTFTLF...........TF...TL..............",
+      ".....LT.F..........L.F..FT...........FT.B................",
+      "..L.....F............F..F............F...................",
+      "..T.....F............F.LFL...........F...................",
+      "..B.....FL...........F.BF............F.T.................",
+      ".......TF............F..F............F.LL..L.............",
+      ".L....B.FB..........LF..F............FB..................",
+      "L.T.T.L.F.B.B....B.B.F..FB.B.....B.B.F.L..TL.............",
+      "..L....LF.L.L.....LL.F.LF...L.....L..F...B...............",
+      ".....L..FFFFFF.FFFFFFF..FFFFFF.FFFFFFF...................",
+      ".........................................................",
+      ".........................................................",
+      ".........................................................",
+      "...T.B.L.LB.L.....B..L...T...L....B.L.LB..T..............",
+      "FFFFFFFFFFFF...L.FFFFFFFFFFF.....FFFFFFFFFFF.............",
+      "...L......................L.....L........................",
+      ".........................................................",
+      ".........................................................",
+      ".........................................................",
+      ".........................................................",
+      ".........................................................",
+      ".........................................................",
+      "........................................................."
     ],
     "spawn": {
       "x": 14,
@@ -765,6 +1280,13 @@
         "origin": {
           "x": 26,
           "y": 4
+        }
+      },
+      {
+        "roomId": "third_cottage",
+        "origin": {
+          "x": 46,
+          "y": 2
         }
       }
     ]

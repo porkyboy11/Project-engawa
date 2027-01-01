@@ -23,7 +23,7 @@ public class HouseholdTests
             Assert.True(r.Actor.Needs.Boredom < 70);
             Assert.InRange(r.Inspections, 1, 200);
         }
-        Assert.Equal(count - h.Aki.Meals - h.Mio.Meals, h.World.Items.Count());
+        Assert.Equal(count - h.Residents.Sum(r => r.Meals), h.World.Items.Count());
         Assert.Equal("neighbour", h.World.Items.Single(i => i.Id == "tide_book").Owner);
     }
 

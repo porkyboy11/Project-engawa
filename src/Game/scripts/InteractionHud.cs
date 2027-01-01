@@ -10,6 +10,7 @@ internal sealed class InteractionHud
     private readonly Node2D scene;
     private readonly Person person;
     private readonly SimulationClock clock;
+    private readonly IReadOnlyDictionary<string, string> people;
     private readonly Dictionary<string, Sprite2D> props = [];
     private readonly Dictionary<string, Texture2D> icons = [];
     private readonly Dictionary<Hand, Button> hands = [];
@@ -28,12 +29,14 @@ internal sealed class InteractionHud
     private long revision;
     public bool IsOpen => menu.Visible;
 
-    public InteractionHud(Node2D scene, CanvasLayer hud, PhysicalWorld world, Person person, SimulationClock clock)
+    public InteractionHud(Node2D scene, CanvasLayer hud, PhysicalWorld world, Person person, SimulationClock clock,
+        IReadOnlyDictionary<string, string>? people = null)
     {
         this.scene = scene;
         this.world = world;
         this.person = person;
         this.clock = clock;
+        this.people = people ?? new Dictionary<string, string>();
         foreach (var item in world.Items)
         {
             var art = item.Definition.Art;
@@ -251,7 +254,7 @@ internal sealed class InteractionHud
         var hand = handMenu ? active : FreeHand();
         var held = world.InHand(person, hand);
         heading.Text = handMenu ? $"{hand} hand" : focus!.Definition.Name;
-        detail.Text = handMenu ? held is null ? world.Linked(person, hand) ? "Holding hands" : "Empty hand" : Describe(held) + (held.Owner == "neighbour" ? "  ·  Aki’s" : "")
+        detail.Text = handMenu ? held is null ? world.Linked(person, hand) ? "Holding hands" : "Empty hand" : Describe(held) + OwnerLabel(held.Owner)
             : !world.HasFreeHand(person) ? "Both hands full  ·  set something down first" : $"Picking up with your {hand.ToString().ToLowerInvariant()} hand";
         if (handMenu)
         {
@@ -278,6 +281,9 @@ internal sealed class InteractionHud
         menu.Visible = true;
         menu.ResetSize();
     }
+
+    private string OwnerLabel(string? owner) => owner is null || owner == person.Id ? ""
+        : "  ·  " + (people.TryGetValue(owner, out var name) ? name : owner) + "’s";
 
     private void StationActions(Station station, Hand pickup)
     {

@@ -10,6 +10,7 @@ public sealed partial class Resident
     private readonly CoastalMap map;
     private readonly Person? player;
     private readonly Station table, sink;
+    private readonly HashSet<string> owners;
     private readonly Queue<GridPosition> route = new();
     private readonly HashSet<Station> checkedPlaces = [];
     private Task task;
@@ -21,6 +22,8 @@ public sealed partial class Resident
     private long now, nextAction, nextDrinkSearch, nextMealSearch, bubbleUntil, nextStow;
     private string bubble = "";
 
+    public ResidentProfile Profile { get; }
+    public string HomeRoomId => Profile.HomeRoomId;
     public Person Actor { get; }
     public double PreviousX { get; private set; }
     public double PreviousY { get; private set; }
@@ -43,23 +46,38 @@ public sealed partial class Resident
         : "Water at 60 thirst · food at 60 hunger";
 
     public Resident(CoastalMap map, PhysicalWorld world, Person? player = null, bool child = false)
+        : this(map, world, player, child ? ResidentProfiles.Mio : ResidentProfiles.Aki)
     {
+    }
+
+    public Resident(CoastalMap map, PhysicalWorld world, Person? player, ResidentProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(map);
+        ArgumentNullException.ThrowIfNull(world);
+        ArgumentNullException.ThrowIfNull(profile);
         this.map = map;
         this.world = world;
         this.player = player;
-        IsChild = child;
-        shore = child ? NearbyShore(map) : map.Beach;
-        Actor = new(child ? "mio" : "neighbour", new(shore, map.CanEnter, 2.8))
-            { Needs = child ? new(34, 19) : new(hunger: 54, thirst: 55) };
+        Profile = profile;
+        owners = new(profile.OwnerIds ?? [profile.Id], StringComparer.Ordinal);
+        shore = profile.NearbyShoreSlot is { } slot ? NearbyShore(map, slot) : map.Beach;
+        Actor = new(profile.Id, new(shore, map.CanEnter, 2.8))
+            { Needs = new(profile.StartHunger, profile.StartThirst) };
         PreviousX = Actor.Body.X;
         PreviousY = Actor.Body.Y;
-        table = world.Stations.First(s => s.House.Room.Id == "next_door" && s.Definition.ObjectId == "table");
-        sink = world.Stations.First(s => s.House.Room.Id == "next_door" && s.Definition.ObjectId == "kitchen_sink");
-        var bed = table.House.Room.Objects.OfType<InteractiveObjectDefinition>().FirstOrDefault(f => f.Id == (child ? "futon" : "bed"));
-        bedSpot = bed == null ? null : table.House.World(bed.InteractionPoint);
-        garden = new(table.House.Door.X, table.House.Door.Y + 1);
+        var home = map.Houses.FirstOrDefault(h => h.Room.Id == profile.HomeRoomId)
+            ?? throw new InvalidDataException($"Resident '{profile.Id}' needs a home room '{profile.HomeRoomId}'.");
+        table = world.Stations.FirstOrDefault(s => s.House.Room.Id == profile.HomeRoomId && s.Definition.ObjectId == "table")
+            ?? throw new InvalidDataException($"Resident '{profile.Id}' needs a table fixture in '{profile.HomeRoomId}'.");
+        sink = world.Stations.FirstOrDefault(s => s.House.Room.Id == profile.HomeRoomId && s.Definition.ObjectId == "kitchen_sink")
+            ?? throw new InvalidDataException($"Resident '{profile.Id}' needs a kitchen_sink fixture in '{profile.HomeRoomId}'.");
+        var bed = home.Room.Objects.OfType<InteractiveObjectDefinition>().FirstOrDefault(f => f.Id == profile.BedObjectId);
+        bedSpot = bed == null ? null : home.World(bed.InteractionPoint);
+        sleepingSpot = bed == null ? null : home.World(bed.Position);
+        garden = new(home.Door.X, home.Door.Y + 1);
         foreach (var sighting in world.InitialSurfaces.Where(s => s.Station == table)) Memory.Remember(sighting);
-        if (child) { Goal = "Look for shells"; Reason = "I like the tiny pink ones."; }
+        Goal = profile.DefaultGoal;
+        Reason = profile.DefaultReason;
     }
 
     public void Advance(long ticks)
